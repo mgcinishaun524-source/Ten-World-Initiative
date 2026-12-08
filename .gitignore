@@ -1,0 +1,12 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# AI Studio IDE artifacts and unused pasted-image scratch assets
+.aistudio/
+public/assets/aistudio/

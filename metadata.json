@@ -1,0 +1,6 @@
+{
+  "name": "Ten World Initiative",
+  "description": "A Zimbabwe-founded, Africa-focused technology-driven social enterprise working toward reaching 1,000,000 learners across Africa by 2035.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
