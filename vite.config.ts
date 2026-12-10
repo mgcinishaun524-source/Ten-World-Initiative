@@ -33,6 +33,10 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    build: {
+      // Three.js is large; raise the advisory limit to avoid a spurious exit-1.
+      chunkSizeWarningLimit: 1800,
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
