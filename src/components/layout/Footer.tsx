@@ -127,11 +127,11 @@ export function Footer() {
 
         {/* Shoal fish-swarm wordmark — the org name swum by a shoal of sardines.
             ink matches TWI navy on a dark-tinted paper; click to cycle words. */}
-        <div className="mt-10 w-full" style={{ height: 'clamp(160px, 22vw, 280px)' }}>
+        <div className="mt-10 w-full" style={{ height: 'clamp(260px, 38vw, 520px)' }}>
           <Shoal
             words={SHOAL_WORDS}
             interval={4}
-            density={1.2}
+            density={1.6}
             fear={1}
             ink="#102B49"
             paper="#183B63"
