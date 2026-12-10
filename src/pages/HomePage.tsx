@@ -130,6 +130,48 @@ const TRAINING_TRACKS = [
   },
 ];
 
+const TRAINING_CARDS = [
+  {
+    id: 'educator',
+    title: 'Educator Digital Fluency',
+    audience: 'Primary & Secondary Teachers',
+    description:
+      'Hands-on onboarding converting core lesson plans into engaging digital-assisted classes within existing school timetables.',
+    image: SITE_IMAGES.teacherGuidance,
+    points: [
+      'Digital lesson plan conversion',
+      'Device & classroom management',
+      'Confident daily tech adoption',
+    ],
+  },
+  {
+    id: 'youth',
+    title: 'Youth & Learner Digital Skills',
+    audience: 'Participating Student Cohorts',
+    description:
+      'Foundational computing fluency, structured research habits, and real-world digital problem solving.',
+    image: SITE_IMAGES.collaborativeStem,
+    points: [
+      'Foundational computing fluency',
+      'Structured online research',
+      'Real-world problem solving',
+    ],
+  },
+  {
+    id: 'mentorship',
+    title: 'Ongoing Peer Mentorship',
+    audience: 'School Champions & Cluster Leads',
+    description:
+      'Continuous regional peer support and refresher workshops keeping school staff confident term after term.',
+    image: SITE_IMAGES.classroomEngagement,
+    points: [
+      'Regional peer support networks',
+      'Refresher & upskilling workshops',
+      'Term-over-term confidence',
+    ],
+  },
+];
+
 export function HomePage() {
   const { navigate, openActionModal } = useRouter();
   const [activeChallengeId, setActiveChallengeId] = useState(CHALLENGES[0].id);
@@ -1227,6 +1269,55 @@ export function HomePage() {
                   Training Programmes
                 </button>
               </div>
+            </div>
+
+            {/* Three Staggered Floating Cards */}
+            <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start">
+              {TRAINING_CARDS.map((card, idx) => {
+                const offsetClass =
+                  idx === 1
+                    ? 'md:-translate-y-10'
+                    : idx === 0
+                      ? 'md:translate-y-8'
+                      : 'md:translate-y-8';
+                return (
+                  <div key={card.id} className={`transition-transform duration-500 ${offsetClass}`}>
+                    {/* Image Card with Floating White Inset Panel */}
+                    <div className="relative overflow-hidden rounded-[1.5rem] bg-[#EAF4FC] shadow-[0_24px_50px_-20px_rgba(16,43,73,0.28)] border border-[#183B63]/8">
+                      <img
+                        src={card.image.src}
+                        alt={card.image.alt}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="h-[300px] sm:h-[340px] w-full object-cover"
+                      />
+                      {/* Floating White Inset Panel */}
+                      <div className="absolute inset-x-4 bottom-4 sm:inset-x-5 sm:bottom-5 rounded-2xl bg-white/95 backdrop-blur-sm p-5 shadow-[0_18px_40px_-12px_rgba(16,43,73,0.35)]">
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C9A34A]">
+                          {card.audience}
+                        </span>
+                        <h3 className="mt-1.5 text-[15px] font-semibold text-[#102B49] leading-snug">
+                          {card.title}
+                        </h3>
+                        <ul className="mt-3 space-y-1.5">
+                          {card.points.map((point) => (
+                            <li
+                              key={point}
+                              className="flex items-start gap-2 text-[12.5px] text-[#64748B]"
+                            >
+                              <span className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#C9A34A]" />
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                    {/* Title + Description Below Card */}
+                    <h3 className="mt-5 text-lg font-semibold text-[#102B49]">{card.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#64748B]">{card.description}</p>
+                  </div>
+                );
+              })}
             </div>
           </Reveal>
         </div>
