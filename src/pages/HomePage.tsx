@@ -803,14 +803,66 @@ export function HomePage() {
       <section className="py-20 sm:py-28 bg-[#F5F8FC] border-y border-[#183B63]/6">
         <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
           <Reveal>
-            <SectionHeader
-              kicker="How It Works"
-              title="From School Reality to Connected Classroom in Four Steps."
-              description="Click each stage to see how we discover needs, tailor hardware & training, align funding, and sustain performance."
-              align="center"
-            />
+            {/* Notch-Card Header — Earth globe nestled in a semicircular cutout */}
+            <div className="relative mt-16 sm:mt-20">
+              <div className="relative overflow-hidden rounded-[2.25rem] sm:rounded-[2.75rem] bg-[#183B63] px-6 sm:px-10 pt-36 sm:pt-44 pb-12 sm:pb-16 text-center shadow-[0_40px_90px_-40px_rgba(16,43,73,0.55)]">
+                {/* Semicircular Notch — a section-bg circle centred on the card's top edge */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-1/2 -translate-x-1/2 -top-[110px] sm:-top-[140px] h-[220px] w-[220px] sm:h-[280px] sm:w-[280px] rounded-full bg-[#F5F8FC]"
+                />
+                {/* Soft Glow */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-16 -top-10 h-64 w-64 rounded-full bg-[#A9D4F5]/10 blur-[80px]"
+                />
 
-            <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+                <div className="relative z-10 mx-auto max-w-3xl">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C9A34A]">
+                    How It Works
+                  </span>
+                  <h2 className="mt-4 font-[family-name:var(--font-display)] text-[1.7rem] sm:text-[2.35rem] font-bold uppercase leading-[1.14] tracking-[0.005em] text-white text-balance">
+                    From School Reality to Connected Classroom in Four Steps.
+                  </h2>
+                  <p className="mt-5 text-sm sm:text-[15px] leading-[1.75] text-[#A9D4F5]/85 max-w-2xl mx-auto">
+                    Click each stage to see how we discover needs, tailor hardware &amp; training,
+                    align funding, and sustain performance.
+                  </p>
+                  <div className="mt-8 flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        document
+                          .getElementById('how-it-works-steps')
+                          ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                      }
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/35 bg-white/5 hover:bg-white/12 px-7 py-3 min-h-[44px] text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-200 active:scale-[0.97] cursor-pointer whitespace-nowrap"
+                    >
+                      <span>Explore the Process</span>
+                      <ArrowRight className="h-3.5 w-3.5 text-[#A9D4F5]" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Earth Globe Nestled In The Notch */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-0 z-20 h-[190px] w-[190px] sm:h-[240px] sm:w-[240px] -translate-x-1/2 -translate-y-1/2"
+              >
+                <img
+                  src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=photorealistic%20planet%20Earth%20globe%20seen%20from%20space%2C%20vivid%20blue%20oceans%20and%20green%20continents%20with%20soft%20white%20cloud%20swirls%2C%20centered%20and%20filling%20the%20frame%2C%20plain%20pure%20white%20background%2C%20soft%20studio%20lighting%2C%20highly%20detailed%203d%20render&image_size=square_hd"
+                  alt=""
+                  loading="lazy"
+                  className="h-full w-full rounded-full object-cover scale-[1.06] drop-shadow-[0_28px_46px_rgba(16,43,73,0.5)]"
+                />
+              </div>
+            </div>
+
+            <div
+              id="how-it-works-steps"
+              className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center scroll-mt-28"
+            >
               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {HOW_IT_WORKS_STEPS.map((stepItem) => {
                   const isActive = stepItem.id === activeStep.id;
@@ -1349,138 +1401,101 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 8. FUNDING & PARTNERSHIPS — Dual Participation Engine */}
+      {/* 8. FUNDING & PARTNERSHIPS — Organic Two-Panel Participation Engine */}
       <section className="py-20 sm:py-28 bg-[#F5F8FC] border-y border-[#183B63]/6">
         <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
           <Reveal>
-            <SectionHeader
-              kicker="Funding & Partnerships"
-              title="Join the Capital & Partnership Network."
-              description="Whether your organisation underwrites multi-school infrastructure or you personally wish to sponsor equipment, participation is transparent and direct."
-              align="center"
-            />
-
-            <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="rounded-3xl bg-white p-6 sm:p-7 border border-[#183B63]/10 flex flex-col items-center justify-between text-center">
-                  <div className="flex flex-col items-center">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF4FC] text-[#183B63]">
-                      <Wallet className="h-5 w-5" />
-                    </div>
-                    <h3 className="mt-4 text-base font-semibold text-[#183B63]">
-                      Corporate, NGO & Foundation Grants
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[#64748B]">
-                      Finance hardware cohorts, co-invest alongside schools, or sponsor teacher
-                      capacity tracks.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openActionModal({
-                        audience: 'funders',
-                        intent: 'Institutional Funding & Sponsorship',
-                      })
-                    }
-                    className="mt-5 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[#183B63] hover:text-[#C9A34A] cursor-pointer"
-                  >
-                    <span>Fund Access</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-
-                <div className="rounded-3xl bg-white p-6 sm:p-7 border border-[#183B63]/10 flex flex-col items-center justify-between text-center">
-                  <div className="flex flex-col items-center">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF4FC] text-[#183B63]">
-                      <HeartHandshake className="h-5 w-5" />
-                    </div>
-                    <h3 className="mt-4 text-base font-semibold text-[#183B63]">
-                      Individual Sponsors & Hardware Donors
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[#64748B]">
-                      Sponsor school workstations or contribute dependable laptops for vetted school
-                      deployments.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openActionModal({
-                        audience: 'individuals',
-                        intent: 'Equipment Donation & Project Support',
-                      })
-                    }
-                    className="mt-5 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[#183B63] hover:text-[#C9A34A] cursor-pointer"
-                  >
-                    <span>Support or Donate</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              <div className="lg:col-span-6">
-                <EditorialImage
-                  src={SITE_IMAGES.institutionalPartners.src}
-                  alt={SITE_IMAGES.institutionalPartners.alt}
-                  caption={SITE_IMAGES.institutionalPartners.caption}
-                  aspectClass="aspect-[16/10]"
+            <div className="relative grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-[2rem] shadow-[0_28px_70px_-30px_rgba(16,43,73,0.4)]">
+              {/* Left — Organic Image Panel */}
+              <div className="relative min-h-[300px] sm:min-h-[420px] bg-[#EAF4FC]">
+                {/* Organic Accent Blob */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-1/2 top-1/2 h-[92%] w-[86%] -translate-x-1/2 -translate-y-1/2 rotate-[-8deg] rounded-[48%_52%_42%_58%/54%_46%_56%_44%] bg-[#A9D4F5]/70"
                 />
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 9. IMPACT AMBITION — "1,000,000 PEOPLE BY 2035" Explicit Future Horizon */}
-      <section className="relative overflow-hidden bg-[#EAF4FC] py-24 sm:py-32 border-b border-[#A9D4F5]/40">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 top-1/2 -translate-y-1/2 h-[420px] w-[420px] rounded-full bg-[#A9D4F5]/40 blur-[90px]"
-        />
-        <div className="relative mx-auto max-w-[1340px] px-5 sm:px-8">
-          <Reveal>
-            <div className="mx-auto max-w-3xl text-center">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#183B63]/80">
-                Long-Term Ambition · Not a Current Achievement
-              </span>
-              <h2 className="mt-4 flex flex-wrap items-baseline justify-center gap-x-5 gap-y-2">
-                <span className="font-[family-name:var(--font-display)] text-[3.5rem] sm:text-[5rem] lg:text-[6.25rem] font-semibold leading-none tracking-[-0.04em] text-[#183B63] tabular-nums">
-                  1,000,000
-                </span>
-                <span className="text-xl sm:text-2xl font-medium text-[#C9A34A] tabular-nums">
-                  PEOPLE BY 2035
-                </span>
-              </h2>
-              <p className="mt-6 text-xl sm:text-2xl font-medium leading-[1.45] text-[#183B63] max-w-2xl mx-auto">
-                {ORGANISATION.positioning}
-              </p>
-              <p className="mt-4 text-[16px] leading-[1.75] text-[#172B43]/80 max-w-2xl mx-auto">
-                Reaching one million people across Africa by 2035 is our future continental
-                ambition—starting carefully with underserved schools in Zimbabwe and publishing
-                only verified operational metrics as schools onboard.
-              </p>
-            </div>
-
-            <div className="mt-10 mx-auto max-w-xl">
-              <GlassSurface variant="light" className="p-8 sm:p-9 text-center">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C9A34A]">
-                  Impact Transparency Status
-                </span>
-                <h3 className="mt-3 text-xl font-semibold text-[#183B63]">
-                  Baseline Ledger · Verified Data Only
-                </h3>
-                <p className="mt-3 text-sm leading-[1.7] text-[#64748B]">
-                  We never invent deployments or beneficiaries. All reporting slots currently
-                  display clear verification placeholders until audited school commissioning closes.
-                </p>
-                <div className="mt-6 pt-5 border-t border-[#183B63]/10 flex flex-wrap justify-center gap-3">
-                  <IOSButton to="/impact" variant="navy" size="sm">
-                    <span>View Impact Ledger</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#A9D4F5]" />
-                  </IOSButton>
+                {/* Framed Photograph */}
+                <div className="absolute inset-5 sm:inset-8 overflow-hidden rounded-[1.75rem] shadow-[0_22px_46px_-18px_rgba(16,43,73,0.42)]">
+                  <img
+                    src={SITE_IMAGES.institutionalPartners.src}
+                    alt={SITE_IMAGES.institutionalPartners.alt}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
-              </GlassSurface>
+                {/* Circular Photo Badge */}
+                <div className="absolute bottom-6 left-6 z-20 h-16 w-16 overflow-hidden rounded-full ring-4 ring-[#EAF4FC] shadow-[0_14px_30px_-10px_rgba(16,43,73,0.45)] sm:bottom-8 sm:left-8 sm:h-20 sm:w-20">
+                  <img
+                    src={SITE_IMAGES.teacherGuidance.src}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </div>
+
+              {/* Right — Solid Content Panel */}
+              <div className="relative flex flex-col justify-center bg-[#183B63] px-7 py-11 sm:px-12 sm:py-14 text-white">
+                {/* Soft Glow */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#A9D4F5]/12 blur-[70px]"
+                />
+
+                {/* Curved Seam Between The Two Panels */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 60 100"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute inset-y-0 -left-px hidden h-full w-12 text-[#F5F8FC] lg:block"
+                  fill="currentColor"
+                >
+                  <path d="M0 0 H34 C-6 26, -6 74, 34 100 H0 Z" />
+                </svg>
+
+                <div className="relative z-10 max-w-xl">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9A34A]">
+                    Funding &amp; Partnerships
+                  </span>
+                  <h2 className="mt-4 text-[1.75rem] sm:text-[2.15rem] font-semibold leading-[1.14] tracking-[-0.02em] text-white text-balance">
+                    Join the Capital &amp; Partnership Network.
+                  </h2>
+                  <div className="mt-5 h-px w-full bg-white/15" />
+                  <p className="mt-5 text-sm sm:text-[15px] leading-[1.72] text-[#DCE8F5]/90">
+                    Whether your organisation underwrites multi-school infrastructure or you
+                    personally wish to sponsor equipment, participation is transparent and direct.
+                  </p>
+
+                  <div className="mt-7 flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openActionModal({
+                          audience: 'funders',
+                          intent: 'Institutional Funding & Sponsorship',
+                        })
+                      }
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-[#EAF4FC] px-6 py-3 min-h-[44px] text-[12px] font-bold uppercase tracking-[0.1em] text-[#102B49] shadow-[0_14px_28px_-10px_rgba(0,0,0,0.5)] transition-all duration-200 active:scale-[0.97] cursor-pointer whitespace-nowrap"
+                    >
+                      <Wallet className="h-4 w-4" />
+                      <span>Fund Access</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openActionModal({
+                          audience: 'individuals',
+                          intent: 'Equipment Donation & Project Support',
+                        })
+                      }
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-white/12 hover:bg-white/20 border border-white/30 px-6 py-3 min-h-[44px] text-[12px] font-semibold uppercase tracking-[0.1em] text-white transition-all duration-200 active:scale-[0.97] cursor-pointer whitespace-nowrap"
+                    >
+                      <HeartHandshake className="h-4 w-4 text-[#C9A34A]" />
+                      <span>Support or Donate</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
           </Reveal>
         </div>
