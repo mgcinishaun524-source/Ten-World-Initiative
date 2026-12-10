@@ -44,7 +44,7 @@ const HORIZON_PHASES = [
 ];
 
 export function ImpactPage() {
-  const { navigate, openActionModal } = useRouter();
+  const { openActionModal } = useRouter();
   const [selectedMetricId, setSelectedMetricId] = useState(IMPACT_PLACEHOLDERS[0].id);
   const [activePhaseId, setActivePhaseId] = useState<string>(HORIZON_PHASES[2].id);
   const selectedMetric =
@@ -59,22 +59,6 @@ export function ImpactPage() {
           kicker="Our Impact · 2035 Continental Ambition"
           title="Measuring Real Access With Uncompromising Honesty."
           subtitle="Our ambition is to impact 1,000,000 people across Africa by 2035, starting in Zimbabwe. We publish verified metrics only—and label every baseline placeholder transparently."
-          primaryCta={{
-            label: 'Explore Reporting Ledger',
-            href: '#reporting-ledger',
-            onClick: (e) => {
-              e?.preventDefault();
-              document.getElementById('reporting-ledger')?.scrollIntoView({ behavior: 'smooth' });
-            },
-          }}
-          secondaryCta={{
-            label: 'Fund Technology Access',
-            href: '/get-involved',
-            onClick: (e) => {
-              e?.preventDefault();
-              navigate('/get-involved', { state: { tab: 'funders' } });
-            },
-          }}
           particleCount={2800}
           particleColor="#183B63"
           accentColor="#C9A34A"
