@@ -4,7 +4,6 @@ import {
   Search,
   SearchX,
   CheckCircle2,
-  ArrowRight,
   Calendar,
   Clock,
   User,
