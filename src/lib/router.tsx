@@ -9,7 +9,9 @@ export type RoutePath =
   | '/contact'
   | '/approach'
   | '/programmes'
-  | '/partnerships';
+  | '/partnerships'
+  | '/news'
+  | '/news/article';
 
 export type PrimaryRoutePath =
   | '/'
@@ -17,7 +19,8 @@ export type PrimaryRoutePath =
   | '/solutions'
   | '/impact'
   | '/get-involved'
-  | '/contact';
+  | '/contact'
+  | '/news';
 
 export interface RouteMeta {
   path: PrimaryRoutePath;
@@ -69,12 +72,20 @@ export const ROUTES: RouteMeta[] = [
     description:
       'Connect with Ten World Initiative for technology applications, training enquiries, funding partnerships, and general correspondence.',
   },
+  {
+    path: '/news',
+    label: 'News & Blogs',
+    title: 'News & Blogs | Ten World Initiative',
+    description:
+      "Verified field updates, partnership announcements, and editorial stories from Ten World Initiative's digital-access work across Africa.",
+  },
 ];
 
 const PATH_ALIASES: Record<string, PrimaryRoutePath> = {
   '/approach': '/solutions',
   '/programmes': '/solutions',
   '/partnerships': '/get-involved',
+  '/news/article': '/news',
 };
 
 const VALID_PRIMARY_PATHS = new Set<string>(ROUTES.map((r) => r.path));
