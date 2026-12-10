@@ -11,15 +11,23 @@ import {
 import { Reveal, SectionHeader, IOSButton } from '../components/ui/Primitives';
 import { RoutePath, useRouter } from '../lib/router';
 import { NEWS_ARTICLES, NEWS_CATEGORIES, NewsArticle } from '../data/newsContent';
+import HelixRibbonHero from '../components/ui/helix-ribbon-hero';
+import { SITE_IMAGES } from '../data/siteContent';
+
+const HELIX_PROJECTS = NEWS_ARTICLES.map((a) => ({
+  src: a.coverImage,
+  title: a.title,
+}));
+
+const FONT_HREF =
+  'https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;600;700&display=swap';
 
 export function NewsPage() {
   const { navigate } = useRouter();
 
-  // Filter + search state
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // Newsletter state
   const [email, setEmail] = useState<string>('');
   const [submitted, setSubmitted] = useState<boolean>(false);
 
@@ -48,28 +56,34 @@ export function NewsPage() {
 
   return (
     <div className="bg-[#FFFFFF]">
-      {/* ── HERO ─────────────────────────────────────────────────────── */}
-      <div className="relative -mt-[74px] sm:-mt-[84px]">
-        <div className="w-full bg-gradient-to-br from-[#102B49] via-[#183B63] to-[#102B49] pt-32 pb-20 sm:pt-40 sm:pb-28">
-          <div className="max-w-[1340px] mx-auto px-5 sm:px-8">
-            <Reveal>
-              <span className="text-[#C9A34A] text-[11px] font-semibold uppercase tracking-[0.2em]">
-                News &amp; Blogs · Ten World Initiative
-              </span>
-              <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.025em] text-white mt-5">
-                Stories From the Front Lines of Digital Access.
-              </h1>
-              <p className="text-[#A9D4F5]/90 text-lg sm:text-xl leading-relaxed mt-5 max-w-2xl">
-                Verified field updates, partnership milestones, and editorial perspectives from
-                Ten World Initiative's digital-access work across Africa.
-              </p>
-            </Reveal>
-          </div>
-        </div>
-      </div>
+      {/* ── HELIX RIBBON HERO ─────────────────────────────────────────── */}
+      <HelixRibbonHero
+        greeting="News &"
+        name="Blogs."
+        background="#183B63"
+        foreground="#F5F8FC"
+        brand="Ten World Initiative"
+        count="( 8 stories )"
+        bio="Verified updates, partnership announcements, and insights from our work bridging Africa\u2019s digital divide."
+        scrollHint="Scroll to explore"
+        portrait={SITE_IMAGES.heroClassroom.src}
+        portraitAlt={SITE_IMAGES.heroClassroom.alt}
+        cta={{label: 'Read Latest', href: '#news-articles'}}
+        links={[
+          { label: 'Home', href: '/' },
+          { label: 'About', href: '/about' },
+          { label: 'Solutions', href: '/solutions' },
+          { label: 'Impact', href: '/impact' },
+        ]}
+        projects={HELIX_PROJECTS}
+        screens={5}
+        height="100svh"
+        autoPlay={false}
+        fontHref={FONT_HREF}
+      />
 
       {/* ── FEATURED STORIES ─────────────────────────────────────────── */}
-      <section className="py-16 sm:py-24 bg-[#FFFFFF] border-b border-[#183B63]/8">
+      <section id="news-articles" className="py-16 sm:py-24 bg-[#FFFFFF] border-b border-[#183B63]/8">
         <div className="max-w-[1340px] mx-auto px-5 sm:px-8">
           <Reveal>
             <SectionHeader
@@ -190,7 +204,7 @@ export function NewsPage() {
                 <Search className="text-[#64748B] h-4 w-4 shrink-0" />
                 <input
                   type="text"
-                  placeholder="Search articles…"
+                  placeholder="Search articles\u2026"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="flex-1 bg-transparent text-sm text-[#172B43] placeholder:text-[#64748B]/60 outline-none"
@@ -204,10 +218,10 @@ export function NewsPage() {
             {filtered.length === 0 ? (
               <motion.div
                 key="empty"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.3 }}
+                initial={{opacity: 0, y: 12}}
+                animate={{opacity: 1, y: 0}}
+                exit={{opacity: 0}}
+                transition={{duration: 0.3}}
                 className="py-20 text-center"
               >
                 <SearchX className="h-16 w-16 text-[#183B63]/20 mx-auto" />
@@ -229,10 +243,10 @@ export function NewsPage() {
             ) : (
               <motion.div
                 key="grid"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25 }}
+                initial={{opacity: 0}}
+                animate={{opacity: 1}}
+                exit={{opacity: 0}}
+                transition={{duration: 0.25}}
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10"
               >
                 {filtered.map((article) => (
@@ -324,7 +338,7 @@ export function NewsPage() {
               ) : (
                 <div className="flex items-center gap-3 justify-center text-[#C9A34A] mt-8">
                   <CheckCircle2 className="h-5 w-5" />
-                  <span>Subscribed! We'll keep you informed.</span>
+                  <span>Subscribed! We&#39;ll keep you informed.</span>
                 </div>
               )}
             </div>
