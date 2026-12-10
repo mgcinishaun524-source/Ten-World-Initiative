@@ -370,12 +370,58 @@ export function SolutionsPage() {
 
             <div
               aria-hidden="true"
-              className="mx-auto mt-14 flex max-w-4xl flex-col gap-4 sm:flex-row sm:gap-5"
+              className="mx-auto mt-14 flex max-w-5xl flex-col gap-4 sm:flex-row sm:gap-5"
+              style={{ minHeight: 'clamp(480px, 80vh, 760px)' }}
             >
-              <div className="rounded-3xl bg-[#183B63] aspect-[8/9] sm:aspect-auto sm:flex-1 sm:self-stretch sm:min-h-[500px]" />
-              <div className="flex flex-col gap-4 sm:gap-5 sm:flex-1 sm:min-h-[500px]">
-                <div className="rounded-3xl bg-[#183B63] flex-1 min-h-[150px]" />
-                <div className="rounded-3xl bg-[#183B63] flex-1 min-h-[150px]" />
+              {/* Large left card */}
+              <div className="relative rounded-3xl bg-[#183B63] overflow-hidden aspect-[8/9] sm:aspect-auto sm:flex-1 sm:self-stretch">
+                <img
+                  src={SITE_IMAGES.heroClassroom.src}
+                  alt={SITE_IMAGES.heroClassroom.alt}
+                  referrerPolicy="no-referrer"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#102B49]/80 via-[#183B63]/30 to-transparent" />
+                <div className="absolute bottom-0 inset-x-0 p-6 sm:p-8">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A34A]">Digital Learning</p>
+                  <h3 className="mt-1.5 text-lg sm:text-xl font-semibold text-white leading-snug">
+                    Students Collaborating With Technology
+                  </h3>
+                </div>
+              </div>
+
+              {/* Right column — two stacked cards */}
+              <div className="flex flex-col gap-4 sm:gap-5 sm:flex-1">
+                <div className="relative rounded-3xl bg-[#183B63] overflow-hidden flex-1 min-h-[200px] sm:min-h-0">
+                  <img
+                    src={SITE_IMAGES.teacherGuidance.src}
+                    alt={SITE_IMAGES.teacherGuidance.alt}
+                    referrerPolicy="no-referrer"
+                    className="absolute inset-0 h-full w-full object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#102B49]/75 via-transparent to-transparent" />
+                  <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A34A]">Teacher Training</p>
+                    <h3 className="mt-1 text-base font-semibold text-white leading-snug">
+                      Educator-Led Digital Guidance
+                    </h3>
+                  </div>
+                </div>
+                <div className="relative rounded-3xl bg-[#183B63] overflow-hidden flex-1 min-h-[200px] sm:min-h-0">
+                  <img
+                    src={SITE_IMAGES.hardwareLab.src}
+                    alt={SITE_IMAGES.hardwareLab.alt}
+                    referrerPolicy="no-referrer"
+                    className="absolute inset-0 h-full w-full object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#102B49]/75 via-transparent to-transparent" />
+                  <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A34A]">Hardware</p>
+                    <h3 className="mt-1 text-base font-semibold text-white leading-snug">
+                      Classroom-Ready Technology Kits
+                    </h3>
+                  </div>
+                </div>
               </div>
             </div>
           </Reveal>
