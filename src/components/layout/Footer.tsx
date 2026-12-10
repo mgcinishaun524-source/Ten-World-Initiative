@@ -20,8 +20,8 @@ export function Footer() {
   const { openActionModal } = useRouter();
 
   return (
-    <footer className="bg-[#102B49] text-white border-t border-white/10">
-      <div className="mx-auto max-w-[1340px] px-5 sm:px-8 pt-16 pb-12 lg:pt-20 lg:pb-14">
+    <footer className="relative bg-[#102B49] text-white border-t border-white/10">
+      <div className="relative z-10 mx-auto max-w-[1340px] px-5 sm:px-8 pt-16 pb-0 lg:pt-20">
 
         {/* Top grid: brand + links */}
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10 pb-14 border-b border-white/10">
@@ -128,7 +128,7 @@ export function Footer() {
       </div>
 
       {/* Shoal — full-bleed across the entire footer, texture edge to edge */}
-      <div className="relative w-full" style={{ height: 'clamp(260px, 38vw, 520px)' }}>
+      <div className="relative w-full overflow-hidden mt-10" style={{ height: 'clamp(260px, 38vw, 520px)' }}>
         <Shoal
           words={SHOAL_WORDS}
           interval={4}
