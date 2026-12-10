@@ -134,9 +134,9 @@ export function Footer() {
             density={1.6}
             fear={1}
             ink="#102B49"
-            paper="#183B63"
+            paper="#102B49"
             weight={900}
-            className="rounded-2xl cursor-pointer font-[family-name:var(--font-display)]"
+            className="cursor-pointer font-[family-name:var(--font-display)]"
           />
         </div>
 
