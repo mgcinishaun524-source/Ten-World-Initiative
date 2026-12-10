@@ -11,15 +11,19 @@ import {
 import { Reveal, SectionHeader, IOSButton } from '../components/ui/Primitives';
 import { RoutePath, useRouter } from '../lib/router';
 import { NEWS_ARTICLES, NEWS_CATEGORIES, NewsArticle } from '../data/newsContent';
+import HelixRibbonHero from '../components/ui/helix-ribbon-hero';
+
+/* Map every article to a helix project — the cover images ride the ribbon */
+const HELIX_PROJECTS = NEWS_ARTICLES.map((a) => ({
+  src: a.coverImage,
+  title: a.title,
+}));
 
 export function NewsPage() {
   const { navigate } = useRouter();
 
-  // Filter + search state
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
-
-  // Newsletter state
   const [email, setEmail] = useState<string>('');
   const [submitted, setSubmitted] = useState<boolean>(false);
 
@@ -48,28 +52,43 @@ export function NewsPage() {
 
   return (
     <div className="bg-[#FFFFFF]">
-      {/* ── HERO ─────────────────────────────────────────────────────── */}
-      <div className="relative -mt-[74px] sm:-mt-[84px]">
-        <div className="w-full bg-gradient-to-br from-[#102B49] via-[#183B63] to-[#102B49] pt-32 pb-20 sm:pt-40 sm:pb-28">
-          <div className="max-w-[1340px] mx-auto px-5 sm:px-8">
-            <Reveal>
-              <span className="text-[#C9A34A] text-[11px] font-semibold uppercase tracking-[0.2em]">
-                News &amp; Blogs · Ten World Initiative
-              </span>
-              <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.025em] text-white mt-5">
-                Stories From the Front Lines of Digital Access.
-              </h1>
-              <p className="text-[#A9D4F5]/90 text-lg sm:text-xl leading-relaxed mt-5 max-w-2xl">
-                Verified field updates, partnership milestones, and editorial perspectives from
-                Ten World Initiative's digital-access work across Africa.
-              </p>
-            </Reveal>
-          </div>
-        </div>
+
+      {/* ── HELIX RIBBON HERO ─────────────────────────────────────────
+          Sticky scroll-pinned stage. The nav inside the component has
+          -mt to slide under the site Navbar (which is 74px / 84px tall).
+          We compensate with a negative top margin on the outer wrapper. */}
+      <div className="-mt-[74px] sm:-mt-[84px]">
+        <HelixRibbonHero
+          /* TWI branding */
+          background="#183B63"
+          foreground="#F5F8FC"
+          brand="Ten World Initiative"
+          /* Headline: "NEWS &" splits right, "BLOGS." splits left */
+          greeting="News &"
+          name="Blogs."
+          /* Article covers ride the 3D helix ribbon; first 6 land as grid */
+          projects={HELIX_PROJECTS}
+          count={`( ${NEWS_ARTICLES.length} stories )`}
+          bio="Verified field updates, partnership milestones, and editorial perspectives from Ten World Initiative's digital-access work across Africa."
+          scrollHint="Scroll to explore"
+          /* In-hero nav links */
+          links={[
+            { label: 'Home', href: '/' },
+            { label: 'About', href: '/about' },
+            { label: 'Solutions', href: '/solutions' },
+            { label: 'Impact', href: '/impact' },
+          ]}
+          cta={{ label: 'Read Latest', href: '#news-articles' }}
+          /* Anton + Inter Tight for the headline; Google Fonts CDN */
+          fontHref="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;600;700&display=swap"
+          screens={5}
+          height="100svh"
+          autoPlay={false}
+        />
       </div>
 
-      {/* ── FEATURED STORIES ─────────────────────────────────────────── */}
-      <section className="py-16 sm:py-24 bg-[#FFFFFF] border-b border-[#183B63]/8">
+      {/* ── FEATURED STORIES ────────────────────────────────────────── */}
+      <section id="news-articles" className="py-16 sm:py-24 bg-[#FFFFFF] border-b border-[#183B63]/8 scroll-mt-20">
         <div className="max-w-[1340px] mx-auto px-5 sm:px-8">
           <Reveal>
             <SectionHeader
@@ -81,7 +100,6 @@ export function NewsPage() {
 
           <Reveal delay={0.1}>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-10">
-              {/* Primary featured card */}
               {featuredArticles[0] && (
                 <div
                   className="lg:col-span-7 relative min-h-[380px] rounded-3xl overflow-hidden cursor-pointer"
@@ -119,7 +137,6 @@ export function NewsPage() {
                 </div>
               )}
 
-              {/* Secondary featured card */}
               {featuredArticles[1] && (
                 <div
                   className="lg:col-span-5 relative min-h-[380px] rounded-3xl overflow-hidden cursor-pointer"
@@ -165,7 +182,6 @@ export function NewsPage() {
       <section className="py-14 sm:py-20 bg-[#F5F8FC]">
         <div className="max-w-[1340px] mx-auto px-5 sm:px-8">
           <Reveal>
-            {/* Filter row */}
             <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
               {/* Category pills */}
               <div className="flex gap-2 overflow-x-auto pb-2 flex-wrap">
@@ -185,7 +201,7 @@ export function NewsPage() {
                 ))}
               </div>
 
-              {/* Search input */}
+              {/* Search */}
               <div className="flex items-center gap-3 rounded-2xl bg-white border border-[#183B63]/10 px-4 py-2.5 w-full sm:w-72">
                 <Search className="text-[#64748B] h-4 w-4 shrink-0" />
                 <input
@@ -199,7 +215,6 @@ export function NewsPage() {
             </div>
           </Reveal>
 
-          {/* Article grid or empty state */}
           <AnimatePresence mode="wait">
             {filtered.length === 0 ? (
               <motion.div
@@ -212,14 +227,9 @@ export function NewsPage() {
               >
                 <SearchX className="h-16 w-16 text-[#183B63]/20 mx-auto" />
                 <h3 className="text-xl font-semibold text-[#183B63] mt-6">No articles found.</h3>
-                <p className="text-[#64748B] mt-2">
-                  Try a different search term or category.
-                </p>
+                <p className="text-[#64748B] mt-2">Try a different search term or category.</p>
                 <IOSButton
-                  onClick={() => {
-                    setActiveCategory('all');
-                    setSearchQuery('');
-                  }}
+                  onClick={() => { setActiveCategory('all'); setSearchQuery(''); }}
                   variant="outline-navy"
                   className="mt-6"
                 >
@@ -241,7 +251,6 @@ export function NewsPage() {
                     onClick={() => goToArticle(article)}
                     className="bg-white rounded-3xl border border-[#183B63]/10 overflow-hidden shadow-[0_4px_24px_-8px_rgba(24,59,99,0.10)] hover:shadow-[0_12px_36px_-10px_rgba(24,59,99,0.18)] transition-all duration-300 cursor-pointer group"
                   >
-                    {/* Cover image */}
                     <div className="aspect-[16/9] relative overflow-hidden">
                       <img
                         src={article.coverImage}
@@ -253,8 +262,6 @@ export function NewsPage() {
                         {article.category}
                       </span>
                     </div>
-
-                    {/* Body */}
                     <div className="p-5 sm:p-6">
                       <h3 className="font-[family-name:var(--font-display)] text-[16px] font-semibold text-[#183B63] leading-snug line-clamp-2">
                         {article.title}
@@ -262,8 +269,6 @@ export function NewsPage() {
                       <p className="mt-2 text-sm text-[#64748B] leading-relaxed line-clamp-2">
                         {article.excerpt}
                       </p>
-
-                      {/* Footer meta */}
                       <div className="mt-4 pt-4 border-t border-[#183B63]/8 flex items-center gap-3 text-xs text-[#64748B] flex-wrap">
                         <span className="flex items-center gap-1">
                           <User className="h-3.5 w-3.5" />
@@ -302,7 +307,6 @@ export function NewsPage() {
                 align="center"
                 dark
               />
-
               {!submitted ? (
                 <div className="flex flex-col sm:flex-row gap-3 justify-center mt-8">
                   <input
@@ -314,9 +318,7 @@ export function NewsPage() {
                   />
                   <IOSButton
                     variant="gold"
-                    onClick={() => {
-                      if (email) setSubmitted(true);
-                    }}
+                    onClick={() => { if (email) setSubmitted(true); }}
                   >
                     Subscribe
                   </IOSButton>
@@ -324,7 +326,7 @@ export function NewsPage() {
               ) : (
                 <div className="flex items-center gap-3 justify-center text-[#C9A34A] mt-8">
                   <CheckCircle2 className="h-5 w-5" />
-                  <span>Subscribed! We'll keep you informed.</span>
+                  <span>Subscribed! We will keep you informed.</span>
                 </div>
               )}
             </div>
