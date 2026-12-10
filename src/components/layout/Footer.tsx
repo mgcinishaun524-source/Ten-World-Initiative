@@ -44,7 +44,7 @@ const LINK_GROUPS = [
 
 export function Footer() {
   return (
-    <div className="bg-[#102B49] px-4 pb-8 sm:px-8">
+    <div className="bg-[#102B49] px-4 py-4 sm:px-8 sm:py-5">
       <LiquidGlassWordmarkFooter
         wordmark="Ten World"
         brand={ORGANISATION.name}
