@@ -29,7 +29,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     slug: 'munyoro-secondary-school-founding-spark',
     title: 'The Founding Spark: How Munyoro Secondary School Started Everything',
     excerpt:
-      'A single school in rural Zimbabwe set in motion a movement that would evolve into Ten World Initiative's continental ambition to reach one million people by 2035.',
+      "A single school in rural Zimbabwe set in motion a movement that would evolve into Ten World Initiative's continental ambition to reach one million people by 2035.",
     body: `
       <p>In 2021, a conversation between educators at <strong>Munyoro Secondary School</strong> in rural Zimbabwe surfaced a question that felt almost impossible to answer: how could learners prepare for a digital economy when they had never touched a working computer? The school's catchment area had no reliable internet, ageing hardware donated years earlier sat broken in a storeroom, and the government curriculum had already begun referencing technology competencies that students had no way to practise.</p>
       <h3>A Gap That Demanded a System, Not a Donation</h3>
@@ -98,7 +98,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     slug: 'training-teachers-human-capacity',
     title: 'Training the Trainers: Building Human Capacity Alongside Technology',
     excerpt:
-      'Hardware without teacher preparation is hardware that will collect dust. Ten World Initiative's training model puts educators at the centre of every deployment.',
+      "Hardware without teacher preparation is hardware that will collect dust. Ten World Initiative's training model puts educators at the centre of every deployment.",
     body: `
       <p>Every school technology deployment Ten World Initiative has ever conducted has confirmed the same finding: the single biggest predictor of whether learners actually develop digital skills is <strong>teacher confidence and competence</strong>, not the quality of the hardware or the design of the curriculum. A motivated, well-prepared teacher can deliver meaningful digital literacy outcomes on modest equipment. The reverse — well-specified hardware in the hands of a teacher who does not know how to use it — produces almost nothing.</p>
       <h3>The Training Programme Structure</h3>
@@ -190,7 +190,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     slug: 'educator-voices-early-cohort-readiness',
     title: "Educator Voices: What the First Cohort Told Us About Readiness",
     excerpt:
-      'The teachers who went through Ten World Initiative's first training cohort in 2022 had things to say that have shaped every programme decision since.',
+      "The teachers who went through Ten World Initiative's first training cohort in 2022 had things to say that have shaped every programme decision since.",
     body: `
       <p>When Ten World Initiative conducted its first structured evaluation of the teacher training programme in late 2022, the results were instructive in ways that the organisation had not fully anticipated. The headline confidence metrics were positive. But the qualitative feedback — gathered through structured interviews with all 23 participants — pointed to a set of readiness barriers that the initial programme design had underestimated. <strong>Addressing those barriers has been the most important driver of programme improvement</strong> in the two years since.</p>
       <h3>What Teachers Actually Said</h3>

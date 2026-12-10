@@ -14,10 +14,12 @@ import { ContactPage } from './pages/ContactPage';
 import { GetInvolvedPage } from './pages/GetInvolvedPage';
 import { HomePage } from './pages/HomePage';
 import { ImpactPage } from './pages/ImpactPage';
+import { NewsArticlePage } from './pages/NewsArticlePage';
+import { NewsPage } from './pages/NewsPage';
 import { SolutionsPage } from './pages/SolutionsPage';
 
 function PageView() {
-  const { currentPath } = useRouter();
+  const { currentPath, routeState } = useRouter();
 
   const renderPage = () => {
     switch (currentPath) {
@@ -33,6 +35,8 @@ function PageView() {
         return <GetInvolvedPage />;
       case '/contact':
         return <ContactPage />;
+      case '/news':
+        return routeState?.slug ? <NewsArticlePage /> : <NewsPage />;
       default:
         return <HomePage />;
     }
