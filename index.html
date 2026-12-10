@@ -3,46 +3,139 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ten World Initiative | One Million Learners. One Connected Africa.</title>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         BASE URL — change this single constant when moving to a custom domain
+         ═══════════════════════════════════════════════════════════════════ -->
+
+    <!-- Primary meta -->
+    <title>Ten World Initiative | One Million People by 2035</title>
     <meta
       name="description"
-      content="Ten World Initiative is a Zimbabwe-founded, Africa-focused technology-driven social enterprise expanding digital learning access toward one million learners by 2035."
+      content="Zimbabwe-founded social enterprise bridging the digital divide across Africa. Technology Within Everyone's Reach — 1,000,000 people by 2035."
     />
-    <meta property="og:title" content="Ten World Initiative | One Million Learners. One Connected Africa." />
+    <link rel="canonical" href="https://tenworldinitiative.vercel.app" />
+    <meta name="theme-color" content="#183B63" />
+
+    <!-- Open Graph -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:locale"      content="en_GB" />
+    <meta property="og:site_name"   content="Ten World Initiative" />
+    <meta property="og:url"         content="https://tenworldinitiative.vercel.app" />
+    <meta property="og:title"       content="Ten World Initiative | One Million People by 2035" />
     <meta
       property="og:description"
-      content="Expanding access to technology, digital learning and opportunity for underserved schools and communities across Africa."
+      content="Zimbabwe-founded social enterprise bridging the digital divide across Africa. Technology Within Everyone's Reach — 1,000,000 people by 2035."
     />
-    <meta property="og:site_name" content="Ten World Initiative" />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ten World Initiative | One Million Learners. One Connected Africa." />
+    <meta property="og:image"       content="https://tenworldinitiative.vercel.app/og-image.png" />
+    <meta property="og:image:width"  content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Ten World Initiative — One Million People. One Connected Africa."
+    />
+
+    <!-- Twitter / X card -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:title"       content="Ten World Initiative | One Million People by 2035" />
     <meta
       name="twitter:description"
-      content="Expanding access to technology, digital learning and opportunity for underserved schools and communities across Africa."
+      content="Zimbabwe-founded social enterprise bridging the digital divide across Africa. Technology Within Everyone's Reach — 1,000,000 people by 2035."
     />
+    <meta name="twitter:image"       content="https://tenworldinitiative.vercel.app/og-image.png" />
+
+    <!-- Favicon / icons -->
+    <link rel="icon"             type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180"      href="/apple-touch-icon.png" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Structured data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "Ten World Initiative",
-        "description": "A Zimbabwe-founded, Africa-focused technology-driven social enterprise working to expand digital learning access toward one million learners by 2035.",
+        "url": "https://tenworldinitiative.vercel.app",
+        "logo": "https://tenworldinitiative.vercel.app/og-image.png",
+        "description": "A Zimbabwean social enterprise uniting philanthropic purpose with a sustainable operating model to bridge the digital divide across Africa.",
         "foundingLocation": {
           "@type": "Place",
           "name": "Zimbabwe"
         },
-        "slogan": "One Million Learners. One Connected Africa."
+        "slogan": "Technology Within Everyone's Reach."
       }
     </script>
   </head>
   <body class="bg-[#FFFFFF] text-[#172B43] antialiased selection:bg-[#A9D4F5]/40 selection:text-[#102B49]">
     <div id="root"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         noscript fallback — shown to crawlers that don't execute JS and
+         to users with JavaScript disabled. Contains the site's key content
+         so the page is not an empty shell for those agents.
+         ═══════════════════════════════════════════════════════════════════ -->
+    <noscript>
+      <style>
+        .ns-wrap { font-family: Arial, Helvetica, sans-serif; max-width: 860px; margin: 0 auto; padding: 48px 24px; color: #172B43; }
+        .ns-wrap h1 { font-size: 2.4rem; font-weight: 800; color: #183B63; margin: 0 0 16px; }
+        .ns-wrap p  { font-size: 1.05rem; line-height: 1.7; color: #4B5563; margin: 0 0 20px; }
+        .ns-wrap h2 { font-size: 1.3rem; font-weight: 700; color: #183B63; margin: 32px 0 10px; }
+        .ns-wrap ul { padding-left: 20px; color: #4B5563; line-height: 1.8; }
+        .ns-wrap a  { color: #183B63; }
+        .ns-nav     { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+        .ns-nav a   { color: #183B63; font-weight: 600; text-decoration: none; }
+        .ns-badge   { display: inline-block; background: #C9A34A; color: #102B49; font-size: .75rem;
+                      font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+                      padding: 4px 10px; border-radius: 999px; margin-bottom: 20px; }
+      </style>
+      <div class="ns-wrap">
+        <nav class="ns-nav">
+          <a href="/">Home</a>
+          <a href="/about">About</a>
+          <a href="/solutions">Our Solutions</a>
+          <a href="/impact">Our Impact</a>
+          <a href="/get-involved">Get Involved</a>
+          <a href="/contact">Contact</a>
+          <a href="/news">News &amp; Blogs</a>
+        </nav>
+        <div class="ns-badge">Zimbabwe-Founded · Africa-Focused</div>
+        <h1>Technology Within Everyone's Reach.</h1>
+        <p>
+          Ten World Initiative is a Zimbabwe-founded social enterprise uniting philanthropic purpose
+          with a sustainable operating model to bridge the digital divide across Africa.
+          Our ambition: 1,000,000 people by 2035, starting with underserved schools in Zimbabwe.
+        </p>
+        <p>
+          <strong>This site requires JavaScript to display fully.</strong>
+          Please enable JavaScript in your browser or visit us on a supported device.
+        </p>
+        <h2>Our Solutions</h2>
+        <ul>
+          <li>Affordable classroom hardware &amp; technology access</li>
+          <li>Customised school technology packages</li>
+          <li>Digital skills training for educators and learners</li>
+          <li>Continuing technical support and stewardship</li>
+        </ul>
+        <h2>Get Involved</h2>
+        <ul>
+          <li>Schools &amp; institutions — apply for technology access</li>
+          <li>Funders, NGOs &amp; corporates — partnership tracks available</li>
+          <li>Individuals — donate equipment or sponsor a school project</li>
+        </ul>
+        <h2>Contact</h2>
+        <p>
+          Reach us at <a href="/contact">tenworldinitiative.vercel.app/contact</a>.
+        </p>
+      </div>
+    </noscript>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
