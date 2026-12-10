@@ -12,7 +12,6 @@ import { Reveal, SectionHeader, IOSButton } from '../components/ui/Primitives';
 import { RoutePath, useRouter } from '../lib/router';
 import { NEWS_ARTICLES, NEWS_CATEGORIES, NewsArticle } from '../data/newsContent';
 import HelixRibbonHero from '../components/ui/helix-ribbon-hero';
-import { SITE_IMAGES } from '../data/siteContent';
 
 const HELIX_PROJECTS = NEWS_ARTICLES.map((a) => ({
   src: a.coverImage,
@@ -66,8 +65,7 @@ export function NewsPage() {
         count="( 8 stories )"
         bio="Verified updates, partnership announcements, and insights from our work bridging Africa\u2019s digital divide."
         scrollHint="Scroll to explore"
-        portrait={SITE_IMAGES.heroClassroom.src}
-        portraitAlt={SITE_IMAGES.heroClassroom.alt}
+
         cta={{label: 'Read Latest', href: '#news-articles'}}
         links={[
           { label: 'Home', href: '/' },
