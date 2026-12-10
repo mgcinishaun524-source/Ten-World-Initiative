@@ -130,6 +130,48 @@ const TRAINING_TRACKS = [
   },
 ];
 
+const TRAINING_CARDS = [
+  {
+    id: 'educator',
+    title: 'Educator Digital Fluency',
+    audience: 'Primary & Secondary Teachers',
+    description:
+      'Hands-on onboarding converting core lesson plans into engaging digital-assisted classes within existing school timetables.',
+    image: SITE_IMAGES.teacherGuidance,
+    points: [
+      'Digital lesson plan conversion',
+      'Device & classroom management',
+      'Confident daily tech adoption',
+    ],
+  },
+  {
+    id: 'youth',
+    title: 'Youth & Learner Digital Skills',
+    audience: 'Participating Student Cohorts',
+    description:
+      'Foundational computing fluency, structured research habits, and real-world digital problem solving.',
+    image: SITE_IMAGES.collaborativeStem,
+    points: [
+      'Foundational computing fluency',
+      'Structured online research',
+      'Real-world problem solving',
+    ],
+  },
+  {
+    id: 'mentorship',
+    title: 'Ongoing Peer Mentorship',
+    audience: 'School Champions & Cluster Leads',
+    description:
+      'Continuous regional peer support and refresher workshops keeping school staff confident term after term.',
+    image: SITE_IMAGES.classroomEngagement,
+    points: [
+      'Regional peer support networks',
+      'Refresher & upskilling workshops',
+      'Term-over-term confidence',
+    ],
+  },
+];
+
 export function HomePage() {
   const { navigate, openActionModal } = useRouter();
   const [activeChallengeId, setActiveChallengeId] = useState(CHALLENGES[0].id);
@@ -1192,162 +1234,90 @@ export function HomePage() {
 
         <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 pb-16 sm:pb-20">
           <Reveal>
-            <div className="mx-auto max-w-3xl text-center mb-12">
-              <div className="inline-flex items-center justify-center gap-2.5">
-                <span className="inline-flex items-center" aria-hidden="true">
-                  <span className="h-3.5 w-3.5 rounded-full bg-[#C9A34A]" />
-                  <span className="-ml-1.5 h-3.5 w-3.5 rounded-full bg-[#102B49] ring-2 ring-[#F9FBFE]" />
-                </span>
-                <span className="text-[13px] font-medium tracking-[0.02em] text-[#183B63]">
-                  Digital Skills Training
-                </span>
-              </div>
-
+            {/* Left-Aligned Header Block */}
+            <div className="max-w-2xl">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A34A]">
+                Digital Skills Training
+              </span>
               <h2 className="mt-4 text-[2.25rem] sm:text-[3rem] lg:text-[3.35rem] font-semibold leading-[1.09] tracking-[-0.03em] text-[#102B49] text-balance">
                 Empowering Educators and Learners With Real Fluency.
               </h2>
+              <p className="mt-5 text-[16px] leading-[1.7] text-[#64748B] max-w-xl">
+                Structured training tracks that turn classroom devices into confident daily
+                instruction — from educator onboarding and classroom tool integration to learner
+                digital fluency and ongoing peer mentorship.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    openActionModal({
+                      audience: 'schools',
+                      intent: 'Digital Skills Training Request',
+                    })
+                  }
+                  className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#102B49] px-7 py-3.5 min-h-[46px] text-[14px] font-medium text-white shadow-[0_14px_28px_-8px_rgba(16,43,73,0.4)] hover:bg-[#183B63] transition-all duration-200 active:scale-[0.97] cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  <span>Request Training</span>
+                  <ArrowRight className="h-4 w-4 text-[#C9A34A]" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/solutions', { hash: 'digital-skills-training' })}
+                  className="text-[14px] font-medium text-[#102B49] underline decoration-[#183B63]/25 underline-offset-4 hover:decoration-[#C9A34A] hover:text-[#183B63] transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[44px] inline-flex items-center"
+                >
+                  Training Programmes
+                </button>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-              {/* Left Column: Centered Active Track Copy, Primary CTA & Link */}
-              <div className="lg:col-span-6 lg:pr-4 flex flex-col items-center text-center">
-                <div className="max-w-lg rounded-3xl bg-white/80 backdrop-blur-md border border-[#183B63]/10 p-7 sm:p-8 shadow-[0_14px_34px_-14px_rgba(24,59,99,0.1)]">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9A34A]">
-                    {activeTraining.audience}
-                  </span>
-                  <h3 className="mt-2 text-2xl font-semibold text-[#102B49]">
-                    {activeTraining.title}
-                  </h3>
-                  <p className="mt-3 text-[15.5px] leading-[1.68] text-[#64748B]">
-                    {activeTraining.detail}
-                  </p>
-
-                  <div className="mt-7 flex flex-wrap items-center justify-center gap-5">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        openActionModal({
-                          audience: 'schools',
-                          intent: 'Digital Skills Training Request',
-                        })
-                      }
-                      className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#102B49] px-7 py-3.5 min-h-[46px] text-[14px] font-medium text-white shadow-[0_14px_28px_-8px_rgba(16,43,73,0.4)] hover:bg-[#183B63] transition-all duration-200 active:scale-[0.97] cursor-pointer whitespace-nowrap shrink-0"
-                    >
-                      <span>Request Training</span>
-                      <ArrowRight className="h-4 w-4 text-[#C9A34A]" />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => navigate('/solutions', { hash: 'digital-skills-training' })}
-                      className="text-[14px] font-medium text-[#102B49] underline decoration-[#183B63]/25 underline-offset-4 hover:decoration-[#C9A34A] hover:text-[#183B63] transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[44px] inline-flex items-center"
-                    >
-                      Training Programmes
-                    </button>
+            {/* Three Staggered Floating Cards */}
+            <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start">
+              {TRAINING_CARDS.map((card, idx) => {
+                const offsetClass =
+                  idx === 1
+                    ? 'md:-translate-y-10'
+                    : idx === 0
+                      ? 'md:translate-y-8'
+                      : 'md:translate-y-8';
+                return (
+                  <div key={card.id} className={`transition-transform duration-500 ${offsetClass}`}>
+                    {/* Image Card with Floating White Inset Panel */}
+                    <div className="relative overflow-hidden rounded-[1.5rem] bg-[#EAF4FC] shadow-[0_24px_50px_-20px_rgba(16,43,73,0.28)] border border-[#183B63]/8">
+                      <img
+                        src={card.image.src}
+                        alt={card.image.alt}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="h-[300px] sm:h-[340px] w-full object-cover"
+                      />
+                      {/* Floating White Inset Panel */}
+                      <div className="absolute inset-x-4 bottom-4 sm:inset-x-5 sm:bottom-5 rounded-2xl bg-white/95 backdrop-blur-sm p-5 shadow-[0_18px_40px_-12px_rgba(16,43,73,0.35)]">
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C9A34A]">
+                          {card.audience}
+                        </span>
+                        <h3 className="mt-1.5 text-[15px] font-semibold text-[#102B49] leading-snug">
+                          {card.title}
+                        </h3>
+                        <ul className="mt-3 space-y-1.5">
+                          {card.points.map((point) => (
+                            <li
+                              key={point}
+                              className="flex items-start gap-2 text-[12.5px] text-[#64748B]"
+                            >
+                              <span className="mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#C9A34A]" />
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                    {/* Title + Description Below Card */}
+                    <h3 className="mt-5 text-lg font-semibold text-[#102B49]">{card.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#64748B]">{card.description}</p>
                   </div>
-                </div>
-              </div>
-
-              {/* Right Column: Layered Monochrome Photo Collage + Rotating Stamp Seal + Gold Sparkles */}
-              <div className="lg:col-span-6">
-                <div className="relative mx-auto max-w-[540px] flex items-center justify-center gap-3 sm:gap-4 py-4">
-                  {/* Left Vertical Monochrome Frame */}
-                  <div className="relative w-[36%] shrink-0 self-center mt-10">
-                    <div className="aspect-[3/4.1] overflow-hidden rounded-[1.4rem] sm:rounded-[1.75rem] bg-[#EAF4FC] shadow-[0_20px_44px_-16px_rgba(16,43,73,0.2)] border border-[#183B63]/8">
-                      <img
-                        src={SITE_IMAGES.collaborativeStem.src}
-                        alt={SITE_IMAGES.collaborativeStem.alt}
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover grayscale contrast-[1.08]"
-                      />
-                    </div>
-
-                    {/* Circular Scalloped Navy & Gold Stamp Seal */}
-                    <div
-                      aria-hidden="true"
-                      className="absolute -bottom-6 -left-6 sm:-bottom-7 sm:-left-7 z-20 flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-full bg-[#102B49] shadow-[0_14px_30px_-8px_rgba(16,43,73,0.45)] ring-4 ring-[#F9FBFE]"
-                    >
-                      <svg viewBox="0 0 100 100" className="h-full w-full">
-                        <defs>
-                          <path
-                            id="skillsSealPath"
-                            d="M 50, 50 m -34, 0 a 34,34 0 1,1 68,0 a 34,34 0 1,1 -68,0"
-                          />
-                        </defs>
-                        <circle
-                          cx="50"
-                          cy="50"
-                          r="46"
-                          fill="none"
-                          stroke="#C9A34A"
-                          strokeWidth="1.5"
-                          strokeDasharray="3 4"
-                        />
-                        <text
-                          fill="#FFFFFF"
-                          fontSize="7.4"
-                          fontWeight="600"
-                          letterSpacing="2.2"
-                        >
-                          <textPath href="#skillsSealPath">
-                            DIGITAL FLUENCY • TEN WORLD •
-                          </textPath>
-                        </text>
-                        <circle cx="50" cy="50" r="14" fill="#C9A34A" />
-                        <path
-                          d="M45 50h10m-3.5-3.5L55 50l-3.5 3.5"
-                          stroke="#102B49"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          fill="none"
-                        />
-                      </svg>
-                    </div>
-                  </div>
-
-                  {/* Right 3-Slice Stacked Monochrome Collage with Soft Curved Outer Contours */}
-                  <div className="relative w-[62%] flex flex-col gap-2.5 sm:gap-3">
-                    <div className="h-[108px] sm:h-[132px] w-[92%] overflow-hidden rounded-tl-[1.5rem] rounded-tr-[3rem] rounded-br-[1.25rem] rounded-bl-[1.25rem] bg-[#EAF4FC] shadow-[0_14px_30px_-14px_rgba(16,43,73,0.18)] border border-[#183B63]/8">
-                      <img
-                        src={SITE_IMAGES.teacherGuidance.src}
-                        alt={SITE_IMAGES.teacherGuidance.alt}
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover object-top grayscale contrast-[1.08]"
-                      />
-                    </div>
-
-                    <div className="h-[108px] sm:h-[132px] w-full translate-x-2 sm:translate-x-3 overflow-hidden rounded-[1.5rem] rounded-r-[2.5rem] bg-[#EAF4FC] shadow-[0_16px_34px_-14px_rgba(16,43,73,0.2)] border border-[#183B63]/8">
-                      <img
-                        src={SITE_IMAGES.classroomEngagement.src}
-                        alt={SITE_IMAGES.classroomEngagement.alt}
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover object-center grayscale contrast-[1.08]"
-                      />
-                    </div>
-
-                    <div className="h-[108px] sm:h-[132px] w-[92%] overflow-hidden rounded-tl-[1.25rem] rounded-tr-[1.25rem] rounded-br-[3rem] rounded-bl-[1.5rem] bg-[#EAF4FC] shadow-[0_14px_30px_-14px_rgba(16,43,73,0.18)] border border-[#183B63]/8">
-                      <img
-                        src={SITE_IMAGES.heroClassroom.src}
-                        alt={SITE_IMAGES.heroClassroom.alt}
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover object-bottom grayscale contrast-[1.08]"
-                      />
-                    </div>
-
-                    {/* Twin 4-Point Champagne Gold Sparkles at Bottom Right */}
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 64 56"
-                      className="pointer-events-none absolute -bottom-2 -right-1 sm:bottom-1 sm:right-2 h-12 w-14 text-[#C9A34A] drop-shadow-sm z-20"
-                      fill="currentColor"
-                    >
-                      <path d="M40 8 C41.5 21 47 26.5 60 28 C47 29.5 41.5 35 40 48 C38.5 35 33 29.5 20 28 C33 26.5 38.5 21 40 8 Z" />
-                      <path d="M13 28 C14 35 17 38 24 39 C17 40 14 43 13 50 C12 43 9 40 2 39 C9 38 12 35 13 28 Z" />
-                    </svg>
-                  </div>
-                </div>
-              </div>
+                );
+              })}
             </div>
           </Reveal>
         </div>
