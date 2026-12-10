@@ -690,14 +690,8 @@ export function QuantalParticleHero({
       operational results.
     </>
   ),
-  primaryCta = {
-    label: "Explore Reporting Ledger",
-    href: "#reporting-ledger",
-  },
-  secondaryCta = {
-    label: "Partner With Us",
-    href: "/partnerships",
-  },
+  primaryCta = undefined,
+  secondaryCta = undefined,
   footerNotice,
   particleCount = 2800,
   particleColor = "#183B63",
