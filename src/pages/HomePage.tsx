@@ -1234,20 +1234,20 @@ export function HomePage() {
 
         <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 pb-16 sm:pb-20">
           <Reveal>
-            {/* Left-Aligned Header Block */}
-            <div className="max-w-2xl">
+            {/* Centered Header Block — mirrors hero copy layout */}
+            <div className="mx-auto max-w-3xl text-center flex flex-col items-center">
               <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A34A]">
                 Digital Skills Training
               </span>
               <h2 className="mt-4 text-[2.25rem] sm:text-[3rem] lg:text-[3.35rem] font-semibold leading-[1.09] tracking-[-0.03em] text-[#102B49] text-balance">
                 Empowering Educators and Learners With Real Fluency.
               </h2>
-              <p className="mt-5 text-[16px] leading-[1.7] text-[#64748B] max-w-xl">
+              <p className="mt-5 text-[16px] leading-[1.7] text-[#64748B] max-w-2xl mx-auto">
                 Structured training tracks that turn classroom devices into confident daily
                 instruction — from educator onboarding and classroom tool integration to learner
                 digital fluency and ongoing peer mentorship.
               </p>
-              <div className="mt-7 flex flex-wrap items-center gap-5">
+              <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                 <button
                   type="button"
                   onClick={() =>
