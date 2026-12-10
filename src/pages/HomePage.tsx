@@ -472,14 +472,16 @@ export function HomePage() {
             {/* Layered Photography + Centered "1,000,000 PEOPLE BY 2035" Explicit Ambition Panel */}
             <div
               ref={heroMediaRef}
-              className="relative w-full max-w-[1040px] mx-auto pb-4 sm:pb-12 will-change-transform"
+              className="relative w-screen -mx-5 sm:-mx-8 pb-4 sm:pb-12 will-change-transform"
+              style={{ marginLeft: 'calc(-50vw + 50%)', width: '100vw' }}
             >
-              <EditorialImage
-                src={SITE_IMAGES.heroClassroom.src}
-                alt={SITE_IMAGES.heroClassroom.alt}
-                aspectClass="aspect-[16/10] sm:aspect-[16/9]"
-                objectPosition="object-center"
-              />
+              <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] overflow-hidden bg-[#EAF4FC]">
+                <img
+                  src={SITE_IMAGES.heroClassroom.src}
+                  alt={SITE_IMAGES.heroClassroom.alt}
+                  className="absolute inset-0 w-full h-full object-cover object-center"
+                />
+              </div>
 
               <GlassSurface
                 variant="light"

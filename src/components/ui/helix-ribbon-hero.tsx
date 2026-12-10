@@ -424,9 +424,11 @@ export default function HelixRibbonHero({
               </span>
               {letters(restWords.trimStart(), 0.08 + (firstWord.length + 1) * 0.045)}
             </h1>
-            <div ref={portRef} className="hrh-port">
-              {portrait && <img src={portrait} alt={portraitAlt} width={480} height={600} style={{maxWidth: "none"}} draggable={false} />}
-            </div>
+              {portrait && (
+                <div ref={portRef} className="hrh-port">
+                  <img src={portrait} alt={portraitAlt} width={480} height={600} style={{maxWidth: "none"}} draggable={false} />
+                </div>
+              )}
             <div ref={l2Ref} className="hrh-line" aria-hidden="true">
               {letters(name, 0.3)}
             </div>
