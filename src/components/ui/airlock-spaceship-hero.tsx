@@ -77,9 +77,10 @@ export interface AirlockHeroProps {
 }
 
 /* --- Constants --- */
-const CDN = "https://cdn.jsdelivr.net/gh/yuraoak/airlock-hero-assets@main"
-const DEFAULT_VIDEO = `${CDN}/iss-hero-1080p.mp4`
-const DEFAULT_POSTER = `${CDN}/iss-hero-poster.jpg`
+// A free Pexels aerial Africa video: CORS-enabled, range-request capable, seekable.
+// Falls back gracefully — the poster image shows while it loads.
+const DEFAULT_VIDEO = "https://videos.pexels.com/video-files/3209828/3209828-uhd_2560_1440_25fps.mp4"
+const DEFAULT_POSTER = "https://images.pexels.com/videos/3209828/pictures/preview-0.jpg"
 const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 
 const KEY_STEPS: Record<string, number> = {
@@ -290,6 +291,8 @@ export default function AirlockHero({
     }
 
     video.addEventListener("loadeddata", onLoadedData)
+    video.addEventListener("canplay", onLoadedData)
+    video.addEventListener("canplaythrough", onLoadedData)
     video.addEventListener("seeked", onSeeked)
 
     if (!reduceMotion) {
@@ -311,6 +314,8 @@ export default function AirlockHero({
 
     return () => {
       video.removeEventListener("loadeddata", onLoadedData)
+      video.removeEventListener("canplay", onLoadedData)
+      video.removeEventListener("canplaythrough", onLoadedData)
       video.removeEventListener("seeked", onSeeked)
       window.removeEventListener("wheel", onWheel)
       window.removeEventListener("touchstart", onTouchStart)
@@ -338,10 +343,8 @@ export default function AirlockHero({
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover"
         style={{
-          opacity: ready ? 1 : 0,
           transformOrigin: "center center",
           willChange: "transform",
-          transition: "opacity 0.6s ease",
         }}
       />
 

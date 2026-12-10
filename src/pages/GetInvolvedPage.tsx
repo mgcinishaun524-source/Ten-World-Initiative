@@ -218,6 +218,8 @@ export function GetInvolvedPage() {
       {/* 1. AIRLOCK SCROLL-SCRUB HERO */}
       <div className="-mt-[74px] sm:-mt-[84px]">
         <AirlockHero
+          videoSrc="https://videos.pexels.com/video-files/3209828/3209828-uhd_2560_1440_25fps.mp4"
+          posterSrc="https://images.pexels.com/videos/3209828/pictures/preview-0.jpg"
           title="OPEN THE DOOR TO AFRICA'S DIGITAL FUTURE."
           tagline="Choose your pathway. Schools, funders, and individuals — every contribution counts."
           scrollHint="SCROLL TO EXPLORE"
