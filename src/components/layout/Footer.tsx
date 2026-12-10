@@ -125,23 +125,25 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Shoal fish-swarm wordmark — the org name swum by a shoal of sardines.
-            ink matches TWI navy on a dark-tinted paper; click to cycle words. */}
-        <div className="mt-10 w-full" style={{ height: 'clamp(260px, 38vw, 520px)' }}>
-          <Shoal
-            words={SHOAL_WORDS}
-            interval={4}
-            density={1.6}
-            fear={1}
-            ink="#102B49"
-            paper="#102B49"
-            weight={900}
-            className="cursor-pointer font-[family-name:var(--font-display)]"
-          />
-        </div>
+      </div>
 
-        {/* Bottom bar */}
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-white/55">
+      {/* Shoal — full-bleed across the entire footer, texture edge to edge */}
+      <div className="relative w-full" style={{ height: 'clamp(260px, 38vw, 520px)' }}>
+        <Shoal
+          words={SHOAL_WORDS}
+          interval={4}
+          density={1.6}
+          fear={1}
+          ink="#102B49"
+          paper="#102B49"
+          weight={900}
+          className="cursor-pointer font-[family-name:var(--font-display)]"
+        />
+      </div>
+
+      {/* Bottom bar — back inside a constrained container */}
+      <div className="mx-auto max-w-[1340px] px-5 sm:px-8 pb-10">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-white/55 border-t border-white/10 pt-6">
           <p>&copy; {new Date().getFullYear()} {ORGANISATION.name}. All rights reserved.</p>
           <p className="tracking-wide text-[#A9D4F5]/80">{ORGANISATION.positioning}</p>
         </div>
