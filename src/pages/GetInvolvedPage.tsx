@@ -15,6 +15,7 @@ import {
   School,
 } from 'lucide-react';
 import { GlassSurface, IOSButton, Reveal, SectionHeader } from '../components/ui/Primitives';
+import AirlockHero from '../components/ui/airlock-spaceship-hero';
 import { SITE_IMAGES } from '../data/siteContent';
 import { useRouter } from '../lib/router';
 
@@ -214,221 +215,19 @@ export function GetInvolvedPage() {
 
   return (
     <div className="bg-[#FFFFFF]">
-      {/* 1. CHEVRON & DIAMOND EDITORIAL HERO */}
-      <section className="relative -mt-[74px] sm:-mt-[84px] overflow-hidden bg-[linear-gradient(122deg,#EAF4FC_0%,#B7DCF8_34%,#8BC4EE_70%,#6BAEE4_100%)] border-b border-[#183B63]/10">
-        {/* Diagonal Light-Glass Background Stripes (Matching Attached Left-to-Center Ribbons) */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -bottom-24 left-[26%] h-[680px] w-28 rotate-45 bg-white/18" />
-          <div className="absolute -bottom-24 left-[36%] h-[680px] w-16 rotate-45 bg-white/12" />
-          <div className="absolute -top-24 left-[14%] h-[520px] w-24 rotate-45 bg-[#A9D4F5]/30" />
-        </div>
-
-        {/* Full-Bleed Backdrop: Chevron Photo + Three Rounded 45° Diamonds */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none hidden lg:block absolute inset-0"
-        >
-          <svg
-            viewBox="0 0 820 560"
-            preserveAspectRatio="xMidYMid slice"
-            className="h-full w-full opacity-[0.22]"
-          >
-            <defs>
-              <clipPath id="getInvolvedChevronHeroClip">
-                <polygon points="575,0 820,0 820,560 575,560 295,280" />
-              </clipPath>
-              <clipPath id="getInvolvedDiamondTop">
-                <rect x="206" y="84" width="152" height="152" rx="28" transform="rotate(45 282 160)" />
-              </clipPath>
-              <clipPath id="getInvolvedDiamondMid">
-                <rect x="86" y="204" width="152" height="152" rx="28" transform="rotate(45 162 280)" />
-              </clipPath>
-              <clipPath id="getInvolvedDiamondBot">
-                <rect x="206" y="324" width="152" height="152" rx="28" transform="rotate(45 282 400)" />
-              </clipPath>
-            </defs>
-
-            {/* Right-Side Full-Height Chevron-Clipped Feature Photograph */}
-            <image
-              href={SITE_IMAGES.heroClassroom.src}
-              x="280"
-              y="0"
-              width="540"
-              height="560"
-              preserveAspectRatio="xMidYMid slice"
-              clipPath="url(#getInvolvedChevronHeroClip)"
-            />
-
-            {/* Crisp White Diagonal Chevron Seam Line */}
-            <polyline
-              points="575,0 295,280 575,560"
-              fill="none"
-              stroke="#FFFFFF"
-              strokeWidth="12"
-              strokeLinejoin="round"
-            />
-
-            {/* Top-Right Rounded Diamond Inlay */}
-            <image
-              href={SITE_IMAGES.teacherGuidance.src}
-              x="170"
-              y="48"
-              width="224"
-              height="224"
-              preserveAspectRatio="xMidYMid slice"
-              clipPath="url(#getInvolvedDiamondTop)"
-            />
-            <rect
-              x="206"
-              y="84"
-              width="152"
-              height="152"
-              rx="28"
-              transform="rotate(45 282 160)"
-              fill="none"
-              stroke="#FFFFFF"
-              strokeWidth="10"
-            />
-
-            {/* Center-Left Rounded Diamond Inlay */}
-            <image
-              href={SITE_IMAGES.collaborativeStem.src}
-              x="50"
-              y="168"
-              width="224"
-              height="224"
-              preserveAspectRatio="xMidYMid slice"
-              clipPath="url(#getInvolvedDiamondMid)"
-            />
-            <rect
-              x="86"
-              y="204"
-              width="152"
-              height="152"
-              rx="28"
-              transform="rotate(45 162 280)"
-              fill="none"
-              stroke="#FFFFFF"
-              strokeWidth="10"
-            />
-
-            {/* Bottom-Right Rounded Diamond Inlay */}
-            <image
-              href={SITE_IMAGES.hardwareLab.src}
-              x="170"
-              y="288"
-              width="224"
-              height="224"
-              preserveAspectRatio="xMidYMid slice"
-              clipPath="url(#getInvolvedDiamondBot)"
-            />
-            <rect
-              x="206"
-              y="324"
-              width="152"
-              height="152"
-              rx="28"
-              transform="rotate(45 282 400)"
-              fill="none"
-              stroke="#FFFFFF"
-              strokeWidth="10"
-            />
-          </svg>
-        </div>
-
-        {/* Soft Centered Scrim for Copy Legibility */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(62%_72%_at_50%_44%,rgba(255,255,255,0.78)_0%,rgba(234,244,252,0.42)_56%,rgba(234,244,252,0)_100%)]"
+      {/* 1. AIRLOCK SCROLL-SCRUB HERO */}
+      <div className="-mt-[74px] sm:-mt-[84px]">
+        <AirlockHero
+          title="OPEN THE DOOR TO AFRICA'S DIGITAL FUTURE."
+          tagline="Choose your pathway. Schools, funders, and individuals — every contribution counts."
+          scrollHint="SCROLL TO EXPLORE"
+          skipLabel="Skip to Get Involved"
+          theme="ice"
+          scrubDistance={3200}
+          holdDistance={1400}
+          signature={false}
         />
-
-        <div className="relative z-10 mx-auto max-w-[1340px] px-5 sm:px-8 pt-28 pb-10 sm:pt-36 sm:pb-14 lg:pt-36 lg:pb-14">
-          <div className="mx-auto max-w-6xl text-center flex flex-col items-center">
-            <p className="text-[15px] sm:text-[18px] italic font-medium uppercase tracking-[0.14em] text-[#102B49]">
-              Three Ways to Act
-            </p>
-
-            <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2.85rem] sm:text-[3.65rem] xl:text-[4.25rem] font-extrabold uppercase leading-[0.98] tracking-[-0.025em]">
-              <span className="block text-[#102B49]">GET</span>
-              <span className="block text-white drop-shadow-[0_2px_12px_rgba(16,43,73,0.16)]">
-                INVOLVED
-              </span>
-            </h1>
-
-            {/* Short Solid Accent Divider Bar */}
-            <div className="mt-4 h-[2.5px] w-16 bg-[#102B49]" />
-
-            <p className="mt-5 text-[14.5px] sm:text-[15.5px] leading-[1.75] text-[#102B49]/85 max-w-2xl mx-auto">
-              Lead an underserved school application, co-fund classroom cohorts as an
-              institutional partner, or contribute functional technology starting in Zimbabwe.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-              <button
-                type="button"
-                onClick={() =>
-                  document.getElementById('audience-hub')?.scrollIntoView({ behavior: 'smooth' })
-                }
-                className="inline-flex items-center justify-center rounded-full bg-white hover:bg-[#102B49] hover:text-white px-7 py-3 min-h-[44px] text-[12px] font-bold uppercase tracking-[0.12em] text-[#102B49] shadow-[0_12px_26px_-8px_rgba(16,43,73,0.28)] transition-all duration-200 active:scale-[0.97] cursor-pointer whitespace-nowrap"
-              >
-                Choose Pathway
-              </button>
-              <button
-                type="button"
-                onClick={() => openActionModal({ audience: activeTab })}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#102B49]/12 hover:bg-[#102B49] hover:text-white border border-[#102B49]/20 px-5 py-3 min-h-[44px] text-[12px] font-semibold uppercase tracking-[0.1em] text-[#102B49] transition-all duration-200 active:scale-[0.97] cursor-pointer whitespace-nowrap"
-              >
-                <span>Quick Start</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-
-            {/* Centered Strip Info Row (Matching Bottom Icon Contact Strip) */}
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[11.5px] font-medium text-[#102B49]/85">
-              <button
-                type="button"
-                onClick={() => {
-                  handleTabChange('schools');
-                  document.getElementById('audience-hub')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer"
-              >
-                <School className="h-3.5 w-3.5 shrink-0" />
-                <span>Schools Pathway</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  handleTabChange('funders');
-                  document.getElementById('audience-hub')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer"
-              >
-                <Mail className="h-3.5 w-3.5 shrink-0" />
-                <span>Partner Enquiries</span>
-              </button>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 shrink-0" />
-                <span>Zimbabwe · Africa Focus</span>
-              </span>
-            </div>
-          </div>
-
-          {/* Bottom-Center Primary Conversion CTA */}
-          <div className="mt-10 sm:mt-12 flex justify-center">
-            <IOSButton
-              onClick={() =>
-                openActionModal({ audience: 'schools', intent: 'School Technology Application' })
-              }
-              variant="navy"
-              size="lg"
-            >
-              <span>Get Technology</span>
-              <ArrowRight className="h-4 w-4 text-[#A9D4F5]" />
-            </IOSButton>
-          </div>
-        </div>
-      </section>
+      </div>
 
       {/* 2. INTERACTIVE 3-AUDIENCE PARTICIPATION SWITCHER */}
       <section id="audience-hub" className="py-20 sm:py-24 bg-[#F5F8FC] border-b border-[#183B63]/6 scroll-mt-24">
