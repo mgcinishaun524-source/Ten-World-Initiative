@@ -187,12 +187,6 @@ export function AboutPage() {
                   with a focused mandate: ensuring that underserved schools across Africa are not
                   left outside the digital economy.
                 </p>
-                <p>
-                  Too often, rural and peri-urban schools receive fragmented attention—isolated
-                  hardware donations with no funding continuity, no teacher enablement, and no
-                  technical support when systems fail. We exist to replace short-lived interventions
-                  with dependable, school-centred infrastructure and ongoing capability building.
-                </p>
               </div>
             </div>
           </Reveal>
@@ -435,8 +429,7 @@ export function AboutPage() {
                 </h2>
                 <p className="mt-5 text-[16px] leading-[1.78] text-[#172B43]/85">
                   Ten World Initiative pairs an independent philanthropic public presence with a
-                  disciplined operating model designed for endurance. This hybrid structure ensures
-                  that donor capital catalyses long-term infrastructure rather than temporary relief.
+                  disciplined operating model designed for endurance.
                 </p>
               </div>
 
