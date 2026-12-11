@@ -6,7 +6,6 @@ import {
   ChevronLeft,
   ChevronRight,
   GraduationCap,
-  Laptop,
   Network,
   RefreshCw,
   Shield,
@@ -219,121 +218,37 @@ export function SolutionsPage() {
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,39,66,0.86)_0%,rgba(16,43,73,0.7)_48%,rgba(14,39,66,0.9)_100%)]" />
         </div>
 
-        {/* Top-Center Micro-Dot Matrix */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 96 48"
-          className="pointer-events-none hidden lg:block absolute top-28 left-1/2 -translate-x-1/2 h-9 w-20 text-white/30"
-          fill="currentColor"
-        >
-          {[0, 1, 2, 3, 4, 5, 6].map((col) =>
-            [0, 1, 2, 3].map((row) => (
-              <circle key={`${col}-${row}`} cx={8 + col * 13} cy={8 + row * 11} r="1.6" />
-            ))
-          )}
-        </svg>
-
-        <div className="relative z-10 mx-auto max-w-[1340px] px-5 sm:px-8 pt-28 pb-10 sm:pt-36 sm:pb-16 lg:pt-40 lg:pb-20">
-          <div className="mx-auto max-w-6xl text-center flex flex-col items-center">
-            {/* Centered Trio of Horizontal Right-Pointing Triangles */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 46 14"
-              className="h-3.5 w-11 text-[#A9D4F5]/60"
-              fill="currentColor"
-            >
-              <polygon points="10,7 2,2 2,12" />
-              <polygon points="24,7 16,2 16,12" />
-              <polygon points="38,7 30,2 30,12" />
-            </svg>
-
-            <h1 className="mt-5 font-[family-name:var(--font-display)] text-[2.75rem] sm:text-[3.5rem] xl:text-[4.15rem] font-bold uppercase leading-[0.98] tracking-[-0.02em] text-white">
-              OUR SOLUTIONS
+        <div className="relative z-10 mx-auto max-w-[1340px] px-5 sm:px-8 pt-36 pb-20 sm:pt-44 sm:pb-28">
+          <div className="mx-auto max-w-3xl text-center flex flex-col items-center">
+            <h1 className="font-[family-name:var(--font-display)] text-[3rem] sm:text-[4rem] xl:text-[4.75rem] font-bold uppercase leading-[0.95] tracking-[-0.02em] text-white">
+              Our Solutions
             </h1>
-
-            <p className="mt-6 text-[18px] sm:text-[21px] italic font-normal leading-[1.38] text-white/95 text-balance max-w-3xl mx-auto">
-              &ldquo;Affordable hardware, digital skills &amp; lasting support for every school&rdquo;
+            <p className="mt-6 text-[17px] sm:text-[19px] leading-[1.6] text-[#EAF4FC]/80 max-w-xl mx-auto">
+              Affordable hardware, digital skills training, and lasting technical support — starting in Zimbabwe.
             </p>
-
-            <p className="mt-5 text-[14.5px] sm:text-[15.5px] leading-[1.75] text-[#EAF4FC]/85 max-w-2xl mx-auto">
-              Structured classroom technology access, tailored campus kits, educator fluency
-              programmes, and continuous technical stewardship starting with underserved schools
-              in Zimbabwe and scaling across Africa.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <button
                 type="button"
                 onClick={() =>
                   document.getElementById('solutions-suite')?.scrollIntoView({ behavior: 'smooth' })
                 }
-                className="inline-flex items-center justify-center rounded-full bg-white hover:bg-[#EAF4FC] px-7 py-3 min-h-[44px] text-[12px] font-bold uppercase tracking-[0.12em] text-[#102B49] shadow-[0_14px_28px_-8px_rgba(16,43,73,0.4)] transition-all duration-200 active:scale-[0.97] cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center rounded-full bg-white hover:bg-[#EAF4FC] px-7 py-3 min-h-[44px] text-[13px] font-bold uppercase tracking-[0.12em] text-[#102B49] shadow-[0_14px_28px_-8px_rgba(16,43,73,0.4)] transition-all duration-200 active:scale-[0.97] cursor-pointer whitespace-nowrap"
               >
                 Explore Solutions
               </button>
               <button
                 type="button"
-                onClick={() =>
-                  openActionModal({
-                    audience: 'schools',
-                    intent: 'School Technology Application',
-                  })
-                }
-                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/14 hover:bg-white/22 backdrop-blur-md border border-white/30 px-6 py-3 min-h-[44px] text-[12px] font-semibold uppercase tracking-[0.1em] text-white transition-all duration-200 active:scale-[0.97] cursor-pointer whitespace-nowrap"
+                onClick={() => openActionModal({ audience: 'schools', intent: 'School Technology Application' })}
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/14 hover:bg-white/22 backdrop-blur-md border border-white/30 px-6 py-3 min-h-[44px] text-[13px] font-semibold uppercase tracking-[0.1em] text-white transition-all duration-200 active:scale-[0.97] cursor-pointer whitespace-nowrap"
               >
                 <span>Apply Now</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-[#C9A34A]" />
               </button>
             </div>
-
-            {/* Centered Four Circular Quick-Jump Solution Icons */}
-            <div
-              className="mt-8 flex flex-wrap items-center justify-center gap-3"
-              aria-label="Jump to core solutions"
-            >
-              {[
-                {
-                  id: 'technology-access',
-                  label: 'Technology Access',
-                  icon: Laptop,
-                },
-                {
-                  id: 'customised-packages',
-                  label: 'Customised Technology Packages',
-                  icon: Network,
-                },
-                {
-                  id: 'digital-skills-training',
-                  label: 'Digital Skills Training',
-                  icon: GraduationCap,
-                },
-                {
-                  id: 'technical-support',
-                  label: 'Technical Support',
-                  icon: Wrench,
-                },
-              ].map((item) => {
-                const Icon = item.icon;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    title={item.label}
-                    aria-label={`Jump to ${item.label}`}
-                    onClick={() =>
-                      document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' })
-                    }
-                    className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#102B49] shadow-[0_6px_16px_-4px_rgba(16,43,73,0.35)] hover:bg-[#C9A34A] hover:scale-105 transition-all duration-200 cursor-pointer"
-                  >
-                    <Icon className="h-4 w-4" />
-                  </button>
-                );
-              })}
-            </div>
           </div>
 
           {/* Bottom-Center Primary Conversion CTA */}
-          <div className="mt-10 sm:mt-12 flex justify-center">
+          <div className="mt-9 sm:mt-11 flex justify-center">
             <IOSButton
               onClick={() =>
                 openActionModal({ audience: 'schools', intent: 'School Technology Application' })
