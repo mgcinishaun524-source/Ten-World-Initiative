@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { ArrowRight } from "lucide-react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { ParticleTextEffect } from "./interactive-text-particle"
@@ -25,11 +26,12 @@ const TITLE_PARTICLE_COLORS = ["183b63", "1b4573", "102b49", "2b5c91", "c9a34a"]
 gsap.registerPlugin(ScrollTrigger)
 
 export type ArcCardItem = {
-  src: string
+  /** Optional artwork shown large beneath the caption text. */
+  src?: string
   alt?: string
-  /** Shown beside the flat card. Without any titles the caption is left out. */
+  /** Title shown on the card face and beside the flat card. */
   title?: string
-  /** A small line under the title. */
+  /** A small line under the title, reserved for the caption. */
   meta?: string
 }
 
@@ -75,14 +77,15 @@ export function wrapIndex(i: number, n: number): number {
 }
 
 /**
- * Proportions measured off the reference at 680px tall: the flat card is
- * 0.30 of the height wide, its centre 0.284 in from the left, and the hub
- * 0.71 of the height behind it. `u` is that height, shrunk on narrow stages.
+ * Proportions measured off the reference at 680px tall: the flat card's centre
+ * sits 0.284 of the height in from the left, and the hub 0.82 of the height
+ * behind it. `u` is that height, shrunk on narrow stages. The card face is
+ * 0.42 of `u` wide, so the panels read large in the left arc.
  */
 export function geometry(w: number, h: number) {
   const u = Math.min(h, w / 0.47)
-  const cardW = 0.3 * u
-  return { cardW, cardH: cardW / 1.65, radius: 0.71 * u, hubX: 0.284 * u - 0.71 * u, hubY: 0.475 * h }
+  const cardW = 0.42 * u
+  return { cardW, cardH: cardW / 1.62, radius: 0.82 * u, hubX: 0.284 * u - 0.82 * u, hubY: 0.475 * h }
 }
 
 /**
@@ -119,21 +122,36 @@ const CSS =
   ".acc-track{position:relative;background:var(--color-background,#F5F8FC)}" +
   ".acc-stage{position:sticky;top:0;overflow:hidden}" +
   ".acc-card{position:absolute;left:0;top:0;overflow:hidden;will-change:transform;cursor:pointer;" +
-  "box-shadow:0 2px 6px rgba(24,59,99,.08),0 18px 42px -12px rgba(24,59,99,.28);" +
-  "border:1px solid rgba(255,255,255,.72);background:var(--color-border,rgba(24,59,99,.12))}" +
-  ".acc-card>img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;pointer-events:none}" +
+  "display:flex;flex-direction:column;text-align:left;padding:clamp(16px,2.3vh,30px) clamp(16px,2.4vh,30px);" +
+  "box-shadow:0 2px 6px rgba(24,59,99,.10),0 18px 42px -12px rgba(24,59,99,.26);" +
+  "border:1px solid rgba(24,59,99,.10);background:var(--color-holy-white,#FFFFFF);" +
+  "transition:background .35s ease,border-color .35s ease,box-shadow .35s ease}" +
+  ".acc-card-num{font-family:var(--font-mono);font-size:clamp(12px,1.5vh,15px);letter-spacing:.14em;" +
+  "font-variant-numeric:tabular-nums;font-weight:600;color:var(--color-champagne-gold,#C9A34A);margin:0}" +
+  ".acc-card-title{font-family:var(--font-display);margin:6px 0 0;font-size:clamp(20px,3.1vh,34px);" +
+  "line-height:1.06;letter-spacing:-.02em;font-weight:600;color:var(--color-navy-blue,#183B63)}" +
+  ".acc-card-arrow{margin-top:auto;align-self:flex-end;display:flex;color:var(--color-navy-blue,#183B63);opacity:.5;" +
+  "transition:color .35s ease,opacity .35s ease}" +
+  ".acc-card--active{background:var(--color-navy-blue,#183B63);border-color:transparent;" +
+  "box-shadow:0 20px 54px -14px rgba(24,59,99,.55)}" +
+  ".acc-card--active .acc-card-title{color:var(--color-holy-white,#FFFFFF)}" +
+  ".acc-card--active .acc-card-arrow{color:var(--color-holy-white,#FFFFFF);opacity:.9}" +
   ".acc-card:focus-visible{outline:2px solid var(--color-champagne-gold,#C9A34A);outline-offset:3px}" +
-  ".acc-cap{position:absolute;right:6vw;transform:translateY(-50%);text-align:center;color:var(--color-foreground,#183B63);pointer-events:none}" +
+  ".acc-cap{position:absolute;right:6vw;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--color-foreground,#183B63);pointer-events:none}" +
   ".acc-num{font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--color-champagne-gold,#C9A34A);font-weight:600;margin:0 0 12px}" +
   ".acc-title{font-family:var(--font-display);margin:0;font-size:clamp(44px,7vw,112px);line-height:1.02;letter-spacing:-.03em;font-weight:600;color:var(--color-foreground,#183B63)}" +
   ".acc-title-canvas{pointer-events:auto;width:100%;height:clamp(104px,12.4vw,168px);margin:-8px 0}" +
   ".acc-meta{font-family:var(--font-sans);margin:12px 0 0;font-size:15px;line-height:1.6;color:var(--color-muted-foreground,#64748B)}" +
+  ".acc-cap-img{margin:clamp(48px,8vh,104px) 0 0;width:min(60vw,900px,92vh);aspect-ratio:16/9;border-radius:18px;overflow:hidden;" +
+  "border:1px solid rgba(24,59,99,.08);box-shadow:0 26px 64px -26px rgba(24,59,99,.5)}" +
+  ".acc-cap-img img{display:block;width:100%;height:100%;object-fit:cover}" +
   ".acc-cap[data-narrow]{left:0 !important;right:0;top:auto !important;bottom:0;transform:none;padding:56px 20px 24px;" +
   "background:linear-gradient(to top,var(--color-background,#F5F8FC) calc(100% - 56px),transparent)}" +
   ".acc-cap[data-narrow] .acc-num{margin-bottom:6px}" +
   ".acc-cap[data-narrow] .acc-title{font-size:42px}" +
   ".acc-cap[data-narrow] .acc-title-canvas{height:84px;margin:-6px 0}" +
   ".acc-cap[data-narrow] .acc-meta{margin-top:6px;font-size:13px}" +
+  ".acc-cap[data-narrow] .acc-cap-img{display:none}" +
   ".acc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}"
 
 export function ArcCardCarousel({
@@ -170,7 +188,8 @@ export function ArcCardCarousel({
     const el = stageRef.current
     if (!cap || !el) return
     const g = geo.current
-    cap.style.top = g.hubY + "px"
+    // Text sits near the top of the stage so the large image has room below it.
+    cap.style.top = Math.max(20, 0.07 * el.clientHeight) + "px"
     cap.style.left = g.hubX + g.radius + g.cardW / 2 + Math.max(24, 0.06 * el.clientHeight) + "px"
   }, [])
 
@@ -186,6 +205,8 @@ export function ArcCardCarousel({
         "translate3d(" + (c.x - g.cardW / 2).toFixed(2) + "px," + (c.y - g.cardH / 2).toFixed(2) + "px,0) rotate(" + c.rot.toFixed(3) + "deg)"
       // Earlier cards (below) overlap later ones, as in the reference.
       el.style.zIndex = String(Math.round((n - d) * 10))
+      // The card on the equator reads as the selected panel.
+      el.classList.toggle("acc-card--active", Math.abs(d) < 0.5)
     }
     const now = wrapIndex(p, count)
     setIndex((prev) => (prev === now ? prev : now))
@@ -294,7 +315,7 @@ export function ArcCardCarousel({
     const cap = capRef.current
     if (!cap || reduced) return
     const tw = gsap.fromTo(
-      cap.querySelectorAll(".acc-num,.acc-title,.acc-meta"),
+      cap.querySelectorAll(".acc-num,.acc-title,.acc-meta,.acc-cap-img"),
       { y: 14, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.6, ease: "power2.out", stagger: 0.05 },
     )
@@ -341,7 +362,11 @@ export function ArcCardCarousel({
               }
             }}
           >
-            <img src={it.src} alt={it.alt ?? ""} draggable={false} decoding="async" referrerPolicy="no-referrer" />
+            <span className="acc-card-num">{String((i % count) + 1).padStart(2, "0")}</span>
+            {it.title && <span className="acc-card-title">{it.title}</span>}
+            <span className="acc-card-arrow" aria-hidden="true">
+              <ArrowRight size={22} strokeWidth={2} />
+            </span>
           </div>
         ))}
         {showCaption && current && (
@@ -371,6 +396,17 @@ export function ArcCardCarousel({
               )
             )}
             {current.meta && <p className="acc-meta">{current.meta}</p>}
+            {current.src && (
+              <div className="acc-cap-img">
+                <img
+                  src={current.src}
+                  alt={current.alt ?? current.title ?? ""}
+                  draggable={false}
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+            )}
           </div>
         )}
         <p className="acc-sr" aria-live="polite">

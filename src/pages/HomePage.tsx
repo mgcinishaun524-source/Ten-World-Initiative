@@ -32,44 +32,27 @@ import {
 } from '../data/siteContent';
 import { Link, useRouter } from '../lib/router';
 
-const MISSION_ARC_ITEMS: ArcCardItem[] = [
-  {
-    src: SITE_IMAGES.heroClassroom.src,
-    alt: SITE_IMAGES.heroClassroom.alt,
-    title: '1,000,000 People by 2035',
-    meta: 'Target Horizon · Zimbabwe to Connected Africa',
-  },
-  {
-    src: SITE_IMAGES.teacherGuidance.src,
-    alt: SITE_IMAGES.teacherGuidance.alt,
-    title: 'Digital Skills Training',
-    meta: 'Educator Coaching & Classroom Fluency',
-  },
-  {
-    src: SITE_IMAGES.ruralClassroom.src,
-    alt: SITE_IMAGES.ruralClassroom.alt,
-    title: 'Munyoro Origin',
-    meta: 'Founding Spark · From One School to Ten and Beyond',
-  },
-  {
-    src: SITE_IMAGES.hardwareLab.src,
-    alt: SITE_IMAGES.hardwareLab.alt,
-    title: 'Technology Access',
-    meta: 'Customised Packages & Offline Learning Kits',
-  },
-  {
-    src: SITE_IMAGES.collaborativeStem.src,
-    alt: SITE_IMAGES.collaborativeStem.alt,
-    title: 'Student Opportunity',
-    meta: 'STEM Labs & Digital Inquiry Across Africa',
-  },
-  {
-    src: SITE_IMAGES.institutionalPartners.src,
-    alt: SITE_IMAGES.institutionalPartners.alt,
-    title: 'Aligned Partnerships',
-    meta: 'Blended Capital & Commercially Sustainable Access',
-  },
+/**
+ * The four barriers students and schools face, rendered as text-only panels on
+ * the arc wheel with a supporting image that swaps under the caption. Sourced
+ * from CHALLENGES so the wall tells the same story as the rest of the site.
+ */
+const BARRIER_ARC_IMAGES = [
+  SITE_IMAGES.hardwareLab,
+  SITE_IMAGES.ruralClassroom,
+  SITE_IMAGES.teacherGuidance,
+  SITE_IMAGES.collaborativeStem,
 ];
+
+const BARRIER_ARC_ITEMS: ArcCardItem[] = CHALLENGES.map((challenge, index) => {
+  const image = BARRIER_ARC_IMAGES[index % BARRIER_ARC_IMAGES.length];
+  return {
+    title: challenge.title,
+    meta: challenge.summary,
+    src: image.src,
+    alt: image.alt,
+  };
+});
 
 const TECH_PREVIEW_OPTIONS = [
   {
@@ -214,7 +197,6 @@ const PARTNER_LOGOS: Logo[] = [
 
 export function HomePage() {
   const { navigate, openActionModal } = useRouter();
-  const [activeChallengeId, setActiveChallengeId] = useState(CHALLENGES[0].id);
   const [activeTechOptionId, setActiveTechOptionId] = useState(TECH_PREVIEW_OPTIONS[0].id);
   const [activeTrainingId, setActiveTrainingId] = useState(TRAINING_TRACKS[0].id);
 
@@ -330,7 +312,6 @@ export function HomePage() {
     };
   }, [settleHeroImmediate]);
 
-  const activeChallenge = CHALLENGES.find((c) => c.id === activeChallengeId) ?? CHALLENGES[0];
   const activeTechOption =
     TECH_PREVIEW_OPTIONS.find((t) => t.id === activeTechOptionId) ?? TECH_PREVIEW_OPTIONS[0];
   const activeTraining =
@@ -690,107 +671,17 @@ export function HomePage() {
       <MissionArchShowcase />
 
       {/* B2. FULL-SCREEN SCROLL-DRIVEN ARC CARD CAROUSEL */}
-      <section aria-label="Ten World Initiative visual showcase">
+      <section aria-label="Barriers to technology access">
         <ArcCardCarousel
-          items={MISSION_ARC_ITEMS}
+          items={BARRIER_ARC_ITEMS}
           height="100svh"
-          scrollPerCard={0.55}
-          step={14}
-          radius={14}
+          scrollPerCard={0.6}
+          step={16}
+          radius={20}
           caption={true}
           loop={false}
-          ariaLabel="Ten World Initiative mission card wheel"
+          ariaLabel="Barriers to technology access"
         />
-      </section>
-
-      {/* 3. THE DIGITAL DIVIDE, Minimal Text, Visual Clarity */}
-      <section
-        id="digital-divide-section"
-        className="py-20 sm:py-28 bg-[#F5F8FC] border-y border-[#183B63]/6"
-      >
-        <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
-          <Reveal>
-            <div className="flex flex-col items-center text-center gap-4">
-              <SectionHeader
-                kicker="The Digital Divide"
-                title="Talent Is Everywhere. Access Isn't."
-                description="Four structural gaps keep underserved classrooms offline."
-                align="center"
-              />
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#64748B]">
-                Inspect Each Barrier
-              </p>
-            </div>
-
-            <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
-              <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
-                {CHALLENGES.map((item) => {
-                  const selected = item.id === activeChallenge.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setActiveChallengeId(item.id)}
-                      aria-pressed={selected}
-                      className={`group w-full text-left rounded-2xl px-5 py-4 transition-all duration-200 flex items-center justify-between gap-4 cursor-pointer border ${
-                        selected
-                          ? 'bg-[#183B63] text-white border-[#183B63] shadow-[0_14px_30px_-10px_rgba(24,59,99,0.3)]'
-                          : 'bg-white text-[#183B63] border-[#183B63]/8 hover:border-[#183B63]/25'
-                      }`}
-                    >
-                      <div className="flex items-center gap-4 min-w-0">
-                        <span
-                          className={`font-[family-name:var(--font-mono)] text-xs font-medium tabular-nums ${
-                            selected ? 'text-[#C9A34A]' : 'text-[#64748B]'
-                          }`}
-                        >
-                          {item.index}
-                        </span>
-                        <span className="text-[15px] font-medium truncate">{item.title}</span>
-                      </div>
-                      <ArrowRight
-                        className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
-                          selected
-                            ? 'text-[#A9D4F5] translate-x-0.5'
-                            : 'text-[#64748B]/50 group-hover:translate-x-1'
-                        }`}
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="lg:col-span-7 flex flex-col gap-6">
-                <EditorialImage
-                  src={SITE_IMAGES.ruralClassroom.src}
-                  alt={SITE_IMAGES.ruralClassroom.alt}
-                  aspectClass="aspect-[16/9]"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#102B49]/85 via-[#102B49]/25 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white text-center">
-                    <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A34A]">
-                        Barrier {activeChallenge.index}
-                      </span>
-                      <span aria-hidden="true" className="text-white/30">
-                        ·
-                      </span>
-                      <span className="text-[11px] font-medium text-[#A9D4F5]">
-                        {activeChallenge.implication}
-                      </span>
-                    </div>
-                    <h3 className="mt-2 text-2xl sm:text-3xl font-semibold text-white">
-                      {activeChallenge.title}
-                    </h3>
-                    <p className="mt-2 text-sm text-[#EAF4FC]/90 max-w-xl mx-auto">
-                      {activeChallenge.summary}
-                    </p>
-                  </div>
-                </EditorialImage>
-              </div>
-            </div>
-          </Reveal>
-        </div>
       </section>
 
       {/* 4. OUR SOLUTION, Four Pillars + Structured Programmes Bento Collage & Dark 2x2 Grid */}
