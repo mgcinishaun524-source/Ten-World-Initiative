@@ -361,11 +361,6 @@ export function SolutionsPage() {
                 networking, and financing schools need to keep it running. Each solution can be
                 adopted on its own or combined into a single school-wide programme.
               </p>
-              <p className="mt-4 text-[15.5px] sm:text-[16.5px] leading-[1.8] text-[#64748B]">
-                From initial assessment through long-term stewardship, every element is engineered
-                for real classroom conditions — intermittent power, limited bandwidth, and tight
-                budgets included.
-              </p>
             </div>
 
             <div

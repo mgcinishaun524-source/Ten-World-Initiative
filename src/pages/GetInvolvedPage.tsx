@@ -58,7 +58,7 @@ const PARTNERSHIP_TRACKS = [
     title: 'Institutional Partnerships',
     subtitle: 'NGOs, ministries & multi-school education networks',
     description:
-      'Jointly design regional rollout frameworks, school readiness criteria, and shared governance across Zimbabwe and priority African corridors.',
+      'Jointly design regional rollout frameworks and shared governance across Zimbabwe and priority African corridors.',
     outcomes: [
       'Coordinated ten-school and district-level deployment roadmaps',
       'Shared monitoring and transparent commissioning milestones',
@@ -71,7 +71,7 @@ const PARTNERSHIP_TRACKS = [
     title: 'Technology Partnerships',
     subtitle: 'Hardware OEMs, solar & connectivity providers',
     description:
-      'Equip classrooms with resilient laptops, student devices, offline content servers, and clean power calibrated for real school environments.',
+      'Equip classrooms with rugged laptops, offline content servers, and clean power calibrated for real school environments.',
     outcomes: [
       'Institutional procurement pricing and multi-year warranty alignment',
       'Pre-loaded, curriculum-relevant offline digital libraries',
@@ -97,7 +97,7 @@ const PARTNERSHIP_TRACKS = [
     title: 'Education Partnerships',
     subtitle: 'Training colleges & curriculum bodies',
     description:
-      'Strengthen educator digital-skills training, classroom pedagogy, and student digital literacy resources.',
+      'Strengthen educator digital-skills training and student digital literacy resources.',
     outcomes: [
       'Structured teacher onboarding and pedagogical mentorship',
       'Subject-integrated digital lesson guides for educators',
@@ -250,8 +250,7 @@ export function GetInvolvedPage() {
             </ContainerAnimated>
             <ContainerAnimated className="mt-5 text-[16px] leading-[1.78] text-[#64748B] max-w-lg">
               Whether you lead a school, run an organisation, or simply want to contribute — there is a
-              pathway built for you. Apply for technology, become a funding partner, or donate
-              equipment starting in Zimbabwe and scaling across Africa.
+              pathway built for you.
             </ContainerAnimated>
             <ContainerAnimated className="mt-7 flex flex-wrap gap-3">
               <button
@@ -596,7 +595,7 @@ export function GetInvolvedPage() {
             <SectionHeader
               kicker="Action Submission"
               title="Complete Your Application or Partnership Request."
-              description="Pre-filled from your pathway choice above. All submissions are validated and ready for intake routing."
+              description="Pre-filled from your pathway choice above."
               align="center"
             />
 
