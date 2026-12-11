@@ -93,6 +93,13 @@
   }
 }
 
+/* Keep Chillax on every rendered text element, including component-local overrides. */
+html,
+body,
+body * {
+  font-family: "Chillax", -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
 /* Physical Translucent Glassmorphism Materials */
 .glass-nav {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(245, 248, 252, 0.76) 100%);
