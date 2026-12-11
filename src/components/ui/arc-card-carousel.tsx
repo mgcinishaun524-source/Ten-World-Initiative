@@ -8,7 +8,7 @@ import { ParticleTextEffect } from "./interactive-text-particle"
 const TITLE_PARTICLE_COLORS = ["183b63", "1b4573", "102b49", "2b5c91", "c9a34a"]
 
 /**
- * Arc Card Carousel — photo cards hung on the rim of a wheel whose hub sits
+ * Arc Card Carousel: photo cards hung on the rim of a wheel whose hub sits
  * off the left edge, so only a gentle arc of them shows. The card on the
  * wheel's equator lies flat; every card above it tips back and every card
  * below tips forward, each one turned to face the hub.
@@ -125,14 +125,14 @@ const CSS =
   ".acc-card:focus-visible{outline:2px solid var(--color-champagne-gold,#C9A34A);outline-offset:3px}" +
   ".acc-cap{position:absolute;right:6vw;transform:translateY(-50%);text-align:center;color:var(--color-foreground,#183B63);pointer-events:none}" +
   ".acc-num{font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--color-champagne-gold,#C9A34A);font-weight:600;margin:0 0 12px}" +
-  ".acc-title{font-family:var(--font-display);margin:0;font-size:clamp(34px,5.2vw,78px);line-height:1.02;letter-spacing:-.03em;font-weight:600;color:var(--color-foreground,#183B63)}" +
-  ".acc-title-canvas{pointer-events:auto;width:100%;height:clamp(74px,8.8vw,118px);margin:-8px 0}" +
+  ".acc-title{font-family:var(--font-display);margin:0;font-size:clamp(44px,7vw,112px);line-height:1.02;letter-spacing:-.03em;font-weight:600;color:var(--color-foreground,#183B63)}" +
+  ".acc-title-canvas{pointer-events:auto;width:100%;height:clamp(104px,12.4vw,168px);margin:-8px 0}" +
   ".acc-meta{font-family:var(--font-sans);margin:12px 0 0;font-size:15px;line-height:1.6;color:var(--color-muted-foreground,#64748B)}" +
   ".acc-cap[data-narrow]{left:0 !important;right:0;top:auto !important;bottom:0;transform:none;padding:56px 20px 24px;" +
   "background:linear-gradient(to top,var(--color-background,#F5F8FC) calc(100% - 56px),transparent)}" +
   ".acc-cap[data-narrow] .acc-num{margin-bottom:6px}" +
-  ".acc-cap[data-narrow] .acc-title{font-size:30px}" +
-  ".acc-cap[data-narrow] .acc-title-canvas{height:58px;margin:-6px 0}" +
+  ".acc-cap[data-narrow] .acc-title{font-size:42px}" +
+  ".acc-cap[data-narrow] .acc-title-canvas{height:84px;margin:-6px 0}" +
   ".acc-cap[data-narrow] .acc-meta{margin-top:6px;font-size:13px}" +
   ".acc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}"
 
@@ -362,7 +362,7 @@ export function ArcCardCarousel({
                       colors={TITLE_PARTICLE_COLORS}
                       particleDensity={2}
                       animationForce={76}
-                      maxFontSize={narrow ? 34 : 74}
+                      maxFontSize={narrow ? 46 : 112}
                       minFontSize={20}
                       fontWeight={600}
                     />

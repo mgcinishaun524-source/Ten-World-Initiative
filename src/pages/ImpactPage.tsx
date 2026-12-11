@@ -58,7 +58,7 @@ export function ImpactPage() {
         <QuantalParticleHero
           kicker="Our Impact · 2035 Continental Ambition"
           title="Measuring Real Access With Uncompromising Honesty."
-          subtitle="Our ambition is to impact 1,000,000 people across Africa by 2035, starting in Zimbabwe. We publish verified metrics only—and label every baseline placeholder transparently."
+          subtitle="Our ambition is to impact 1,000,000 people across Africa by 2035, starting in Zimbabwe. We publish verified metrics only, and label every baseline placeholder transparently."
           particleCount={2800}
           particleColor="#183B63"
           accentColor="#C9A34A"
@@ -125,7 +125,7 @@ export function ImpactPage() {
                   </div>
                   <div>
                     <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A34A]">
-                      Future Ambition — Not a Current Achievement
+                      Future Ambition: Not a Current Achievement
                     </p>
                     <p className="mt-2 font-[family-name:var(--font-display)] text-[3.4rem] sm:text-[4.25rem] xl:text-[4.75rem] font-semibold leading-none tracking-[-0.04em] text-white tabular-nums">
                       1,000,000
@@ -305,7 +305,6 @@ export function ImpactPage() {
                         <div className="px-1.5 pt-3 pb-1.5">
                           <div className="flex items-baseline justify-between gap-2">
                             <h3 className="text-[15.5px] font-semibold leading-snug text-[#183B63]">{item.metricLabel}</h3>
-                            <span className="font-[family-name:var(--font-mono)] text-xs font-medium text-[#C9A34A] tabular-nums shrink-0">—</span>
                           </div>
                           <p className="mt-1 text-[12px] leading-snug text-[#64748B]">{item.unit} · {item.value}</p>
                         </div>

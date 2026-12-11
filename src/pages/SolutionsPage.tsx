@@ -19,6 +19,7 @@ import {
   Reveal,
   SectionHeader,
 } from '../components/ui/Primitives';
+import { Elias, type EliasBook, type EliasLetter } from '../components/ui/elias-author-hero';
 import { SITE_IMAGES } from '../data/siteContent';
 import { useRouter } from '../lib/router';
 
@@ -78,11 +79,11 @@ const TECH_PACKAGES = [
   {
     id: 'lab',
     name: 'Connected Learning Lab',
-    scale: 'Subject Instruction · 20–40 Stations',
+    scale: 'Subject Instruction · 20 to 40 Stations',
     description:
       'A dedicated multi-station school lab supporting STEM, research, and digital literacy examinations.',
     includes: [
-      '20–40 managed student workstations',
+      '20 to 40 managed student workstations',
       'Teacher presentation & classroom management console',
       'Campus Wi-Fi access point & content caching',
       'Scheduled preventive maintenance visits',
@@ -169,6 +170,80 @@ const OPERATING_STAGES = [
   },
 ];
 
+const SOLUTION_HERO_BOOKS: EliasBook[] = [
+  {
+    label: 'Solution 01',
+    title: 'Technology Access',
+    coverLines: ['TECHNOLOGY', 'ACCESS'],
+    topics: ['Devices', 'Connectivity'],
+    art: 'sunrise',
+    colors: { cover: '#183B63', type: '#FFFFFF', spine: '#102B49' },
+    chapter: 'Where it starts',
+    chapterTitle: 'A device for every learner',
+    text: 'Affordable, education-grade hardware reaches classrooms that have none, so daily digital instruction can begin.',
+  },
+  {
+    label: 'Solution 02',
+    title: 'Customised Technology Packages',
+    coverLines: ['CUSTOM', 'PACKAGES'],
+    topics: ['Pre-configured', 'Offline-ready'],
+    art: 'lamp',
+    colors: { cover: '#2C5E8F', type: '#FFFFFF', spine: '#183B63' },
+    chapter: 'Made to fit',
+    chapterTitle: 'Built around each school',
+    text: 'Each deployment is assembled for the enrolment, subjects and power realities of a single school, then delivered ready to teach.',
+  },
+  {
+    label: 'Solution 03',
+    title: 'Digital Skills Training',
+    coverLines: ['DIGITAL', 'SKILLS'],
+    topics: ['Educators', 'Learners'],
+    art: 'path',
+    colors: { cover: '#5B9BD5', type: '#102B49', spine: '#2C5E8F' },
+    chapter: 'Capacity',
+    chapterTitle: 'Skills that stay in the room',
+    text: 'Teachers are trained on the devices they will actually use, and learners gain the digital literacy the curriculum now expects.',
+  },
+  {
+    label: 'Solution 04',
+    title: 'Technical Support',
+    coverLines: ['TECHNICAL', 'SUPPORT'],
+    topics: ['Uptime', 'Maintenance'],
+    art: 'days',
+    colors: { cover: '#102B49', type: '#FFFFFF', spine: '#0E2742' },
+    chapter: 'Always on',
+    chapterTitle: 'Support that keeps it running',
+    text: 'Scheduled servicing, spare-part reserves and responsive troubleshooting keep every classroom working through the school year.',
+  },
+  {
+    label: 'Solution 05',
+    title: 'Sustainable Technology Access',
+    coverLines: ['SUSTAINABLE', 'ACCESS'],
+    topics: ['Funding', 'Longevity'],
+    art: 'sunrise',
+    colors: { cover: '#C9A34A', type: '#102B49', spine: '#9A7A28' },
+    chapter: 'For the long term',
+    chapterTitle: 'Access that outlives the rollout',
+    text: 'Structured financing and circular lifecycle refresh keep technology usable for years, not only for the first term.',
+  },
+];
+
+const SOLUTION_HERO_LETTER: EliasLetter = {
+  eyebrow: 'A note to our future',
+  greeting: 'Dear tomorrow,',
+  stamp: 'Shared',
+  postmark: 'Opened',
+  seal: 'TWI',
+  sealing: 'Sealing this promise',
+  counter: 'Note',
+  messages: [
+    'By 2035, one million learners will have used a school computer because of this work.',
+    'No learner should be held back by the absence of a device or a signal.',
+    'We will keep hardware alive with training, support and spare parts that last.',
+    'Technology within reach, in every classroom we can reach.',
+  ],
+};
+
 export function SolutionsPage() {
   const { openActionModal, navigate } = useRouter();
   const [financingIndex, setFinancingIndex] = useState(0);
@@ -185,85 +260,30 @@ export function SolutionsPage() {
 
   return (
     <div className="bg-[#FFFFFF]">
-      {/* 1. SOLUTIONS HERO — Centered Editorial Stack Over Full-Bleed Diagonal Capsule Backdrop */}
-      <section className="relative -mt-[74px] sm:-mt-[84px] overflow-hidden bg-[linear-gradient(115deg,#0E2742_0%,#183B63_55%,#31597F_100%)] text-white border-b border-[#183B63]/10">
-        {/* Full-Bleed Diagonal Four-Capsule Masked Classroom Photography */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <svg
-            viewBox="0 0 840 600"
-            preserveAspectRatio="xMidYMid slice"
-            className="h-full w-full opacity-[0.55]"
-          >
-            <defs>
-              <clipPath id="solutionsHeroDiagonalCapsules">
-                <g transform="rotate(-45 420 300)">
-                  <rect x="275" y="72" width="760" height="128" rx="64" />
-                  <rect x="345" y="220" width="780" height="128" rx="64" />
-                  <rect x="225" y="368" width="840" height="128" rx="64" />
-                  <rect x="382" y="516" width="720" height="128" rx="64" />
-                </g>
-              </clipPath>
-            </defs>
-            <image
-              href={SITE_IMAGES.heroClassroom.src}
-              x="0"
-              y="0"
-              width="840"
-              height="600"
-              preserveAspectRatio="xMidYMid slice"
-              clipPath="url(#solutionsHeroDiagonalCapsules)"
-            />
-          </svg>
-          {/* Navy Scrim for Centered-Text Legibility */}
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,39,66,0.86)_0%,rgba(16,43,73,0.7)_48%,rgba(14,39,66,0.9)_100%)]" />
-        </div>
+      {/* 1. SOLUTIONS HERO, Editorial composition (Elias), rebranded to Ten World Initiative */}
+      <Elias
+        name={{ first: 'Ten', last: 'World' }}
+        intro={{
+          roles: ['Our Solutions', 'Schools', 'Africa'],
+          headline: ['Affordable hardware,', 'digital skills and support', 'for every classroom.'],
+          description:
+            'We connect under-resourced schools across Africa with devices, training and the support that keeps them working.',
+        }}
+        books={SOLUTION_HERO_BOOKS}
+        bookCard={{
+          href: '#',
+          open: 'Open the book',
+          close: 'Close and show the next',
+          folio: '01',
+        }}
+        letter={SOLUTION_HERO_LETTER}
+        onGetTechnology={() =>
+          openActionModal({ audience: 'schools', intent: 'School Technology Application' })
+        }
+        className="-mt-[74px] sm:-mt-[84px]"
+      />
 
-        <div className="relative z-10 mx-auto max-w-[1340px] px-5 sm:px-8 pt-36 pb-20 sm:pt-44 sm:pb-28">
-          <div className="mx-auto max-w-3xl text-center flex flex-col items-center">
-            <h1 className="font-[family-name:var(--font-display)] text-[3rem] sm:text-[4rem] xl:text-[4.75rem] font-bold uppercase leading-[0.95] tracking-[-0.02em] text-white">
-              Our Solutions
-            </h1>
-            <p className="mt-6 text-[17px] sm:text-[19px] leading-[1.6] text-[#EAF4FC]/80 max-w-xl mx-auto">
-              Affordable hardware, digital skills training, and lasting technical support — starting in Zimbabwe.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <button
-                type="button"
-                onClick={() =>
-                  document.getElementById('solutions-suite')?.scrollIntoView({ behavior: 'smooth' })
-                }
-                className="inline-flex items-center justify-center rounded-full bg-white hover:bg-[#EAF4FC] px-7 py-3 min-h-[44px] text-[13px] font-bold uppercase tracking-[0.12em] text-[#102B49] shadow-[0_14px_28px_-8px_rgba(16,43,73,0.4)] transition-all duration-200 active:scale-[0.97] cursor-pointer whitespace-nowrap"
-              >
-                Explore Solutions
-              </button>
-              <button
-                type="button"
-                onClick={() => openActionModal({ audience: 'schools', intent: 'School Technology Application' })}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/14 hover:bg-white/22 backdrop-blur-md border border-white/30 px-6 py-3 min-h-[44px] text-[13px] font-semibold uppercase tracking-[0.1em] text-white transition-all duration-200 active:scale-[0.97] cursor-pointer whitespace-nowrap"
-              >
-                <span>Apply Now</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#C9A34A]" />
-              </button>
-            </div>
-          </div>
-
-          {/* Bottom-Center Primary Conversion CTA */}
-          <div className="mt-9 sm:mt-11 flex justify-center">
-            <IOSButton
-              onClick={() =>
-                openActionModal({ audience: 'schools', intent: 'School Technology Application' })
-              }
-              variant="navy"
-              size="lg"
-            >
-              <span>Get Technology</span>
-              <ArrowRight className="h-4 w-4 text-[#A9D4F5]" />
-            </IOSButton>
-          </div>
-        </div>
-      </section>
-
-      {/* SOLUTIONS OVERVIEW — Centered Editorial Intro With Asymmetric Solid-Navy Block Composition */}
+      {/* SOLUTIONS OVERVIEW, Centered Editorial Intro With Asymmetric Solid-Navy Block Composition */}
       <section className="py-20 sm:py-28 bg-[#FFFFFF]">
         <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
           <Reveal>
@@ -300,7 +320,7 @@ export function SolutionsPage() {
                 </div>
               </div>
 
-              {/* Right column — two stacked cards */}
+              {/* Right column, two stacked cards */}
               <div className="flex flex-col gap-4 sm:gap-5 sm:flex-1">
                 <div className="relative rounded-3xl bg-[#183B63] overflow-hidden flex-1 min-h-[200px] sm:min-h-0">
                   <img
@@ -338,7 +358,7 @@ export function SolutionsPage() {
         </div>
       </section>
 
-      {/* 2. SOLUTION 01 — TECHNOLOGY ACCESS (Asymmetric Staggered Carousel Showcase) */}
+      {/* 2. SOLUTION 01, TECHNOLOGY ACCESS (Asymmetric Staggered Carousel Showcase) */}
       <section
         id="technology-access"
         className="py-20 sm:py-28 bg-[#F8FAFD] border-b border-[#183B63]/6 scroll-mt-24"
@@ -414,7 +434,7 @@ export function SolutionsPage() {
                     </div>
                   </div>
 
-                  {/* Second Card — Lower Staggered Position */}
+                  {/* Second Card, Lower Staggered Position */}
                   <button
                     type="button"
                     onClick={() =>
@@ -439,7 +459,7 @@ export function SolutionsPage() {
                     </div>
                   </button>
 
-                  {/* Third Card — Mid-Staggered Position With Inset Mini-Preview Strip */}
+                  {/* Third Card, Mid-Staggered Position With Inset Mini-Preview Strip */}
                   <button
                     type="button"
                     onClick={() =>
@@ -505,7 +525,7 @@ export function SolutionsPage() {
         </div>
       </section>
 
-      {/* 3. SOLUTION 02 — CUSTOMISED TECHNOLOGY PACKAGES */}
+      {/* 3. SOLUTION 02, CUSTOMISED TECHNOLOGY PACKAGES */}
       <section id="customised-packages" className="py-20 sm:py-28 bg-[#FFFFFF] scroll-mt-24">
         <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
           <Reveal>
@@ -593,7 +613,7 @@ export function SolutionsPage() {
         </div>
       </section>
 
-      {/* 4. SOLUTION 03 — DIGITAL SKILLS TRAINING */}
+      {/* 4. SOLUTION 03, DIGITAL SKILLS TRAINING */}
       <section
         id="digital-skills-training"
         className="py-20 sm:py-28 bg-[#F5F8FC] border-y border-[#183B63]/6 scroll-mt-24"
@@ -678,7 +698,7 @@ export function SolutionsPage() {
         </div>
       </section>
 
-      {/* 5. SOLUTION 04 — TECHNICAL SUPPORT (Elevated Center Dark Navy Card Showcase) */}
+      {/* 5. SOLUTION 04, TECHNICAL SUPPORT (Elevated Center Dark Navy Card Showcase) */}
       <section
         id="technical-support"
         className="py-20 sm:py-28 bg-[#EAF4FC]/55 border-b border-[#A9D4F5]/35 scroll-mt-24"
@@ -763,7 +783,7 @@ export function SolutionsPage() {
         </div>
       </section>
 
-      {/* 6. SOLUTION 05 — SUSTAINABLE TECHNOLOGY ACCESS + OPERATING STEPPER */}
+      {/* 6. SOLUTION 05, SUSTAINABLE TECHNOLOGY ACCESS + OPERATING STEPPER */}
       <section id="sustainable-access" className="py-20 sm:py-28 bg-[#FFFFFF] scroll-mt-24">
         <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
           <Reveal>

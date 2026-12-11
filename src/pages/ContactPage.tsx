@@ -404,7 +404,7 @@ export function ContactPage() {
               <div className="flex items-center gap-3">
                 <Clock className="h-6 w-6 text-[#64748B] shrink-0" />
                 <div>
-                  <p className="text-xs font-bold text-[#102B49]">Mon – Friday</p>
+                  <p className="text-xs font-bold text-[#102B49]">Monday to Friday</p>
                   <p className="text-xs text-[#64748B]">Standard School & Partner Desk (CAT)</p>
                 </div>
               </div>
@@ -491,7 +491,7 @@ export function ContactPage() {
           </g>
 
           {/* Subtle Greyscale Street / Corridor Names */}
-          <g fill="#7B8492" fontSize="11" fontFamily="sans-serif" fontWeight="500">
+          <g fill="#7B8492" fontSize="11" fontFamily="Chillax, sans-serif" fontWeight="500">
             <text x="275" y="114">ZIMBABWE PRIORITY CORRIDOR</text>
             <text x="530" y="210">MUNYORO ORIGIN LINK</text>
             <text x="995" y="142">SOUTHERN AFRICA HUB</text>

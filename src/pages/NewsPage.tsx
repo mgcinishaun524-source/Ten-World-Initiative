@@ -13,7 +13,7 @@ import { RoutePath, useRouter } from '../lib/router';
 import { NEWS_ARTICLES, NEWS_CATEGORIES, NewsArticle } from '../data/newsContent';
 import HelixRibbonHero from '../components/ui/helix-ribbon-hero';
 
-/* Map every article to a helix project — the cover images ride the ribbon */
+/* Map every article to a helix project, the cover images ride the ribbon */
 const HELIX_PROJECTS = NEWS_ARTICLES.map((a) => ({
   src: a.coverImage,
   title: a.title,
@@ -79,8 +79,8 @@ export function NewsPage() {
             { label: 'Impact', href: '/impact' },
           ]}
           cta={{ label: 'Read Latest', href: '#news-articles' }}
-          /* Anton + Inter Tight for the headline; Google Fonts CDN */
-          fontHref="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;600;700&display=swap"
+          /* Chillax for the headline; Fontshare CDN */
+          fontHref="https://api.fontshare.com/v2/css?f[]=chillax@400,500,600,700&display=swap"
           screens={5}
           height="100svh"
           autoPlay={false}

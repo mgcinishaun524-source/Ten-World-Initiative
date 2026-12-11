@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 
 /* -------------------------------------------------------------------------- */
-/*  AIRLOCK — a scroll-locked, scrub-driven video hero                        */
+/*  AIRLOCK: a scroll-locked, scrub-driven video hero                         */
 /*                                                                            */
 /*  While the hero owns the screen the page cannot move: the body is pinned   */
 /*  with position:fixed, the same technique modal libraries use, because      */
@@ -78,10 +78,10 @@ export interface AirlockHeroProps {
 
 /* --- Constants --- */
 // A free Pexels aerial Africa video: CORS-enabled, range-request capable, seekable.
-// Falls back gracefully — the poster image shows while it loads.
+// Falls back gracefully: the poster image shows while it loads.
 const DEFAULT_VIDEO = "https://videos.pexels.com/video-files/3209828/3209828-uhd_2560_1440_25fps.mp4"
 const DEFAULT_POSTER = "https://images.pexels.com/videos/3209828/pictures/preview-0.jpg"
-const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+const SANS = "'Chillax', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 
 const KEY_STEPS: Record<string, number> = {
   ArrowDown: 140,
@@ -372,7 +372,7 @@ export default function AirlockHero({
         className="pointer-events-none absolute inset-0 flex items-center justify-center px-[6%] text-center"
       >
         <h1
-          className="inline-block font-extrabold leading-none tracking-[-0.02em]"
+          className="inline-block font-bold leading-none tracking-[-0.02em]"
           style={{
             fontFamily: SANS,
             fontSize: "clamp(30px, 7vw, 96px)",
@@ -444,7 +444,7 @@ export default function AirlockHero({
         </svg>
       </div>
 
-      {/* Skip button — always reachable via keyboard */}
+      {/* Skip button: always reachable via keyboard */}
       <button
         type="button"
         onClick={() => releaseRef.current()}

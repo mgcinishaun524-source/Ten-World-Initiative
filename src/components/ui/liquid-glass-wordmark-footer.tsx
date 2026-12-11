@@ -3,7 +3,7 @@
 /**
  * LiquidGlassWordmarkFooter
  * Three.js-powered 3D glass wordmark footer with liquid/elastic glass physics.
- * Assembled from the original component source (footer_part1–6.txt).
+ * Assembled from the original component source (footer_part1 to 6.txt).
  */
 
 import React, {
@@ -19,9 +19,9 @@ import React, {
   useState,
 } from "react";
 import * as THREE from "three";
-// @ts-ignore – FontLoader lives in the examples/jsm path
+// @ts-ignore: FontLoader lives in the examples/jsm path
 import { FontLoader } from "three/examples/jsm/loaders/FontLoader.js";
-// @ts-ignore – TextGeometry lives in the examples/jsm path
+// @ts-ignore: TextGeometry lives in the examples/jsm path
 import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry.js";
 import { gsap, ScrollTrigger } from "gsap/all";
 import { useGSAP } from "@gsap/react";
@@ -30,7 +30,7 @@ import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /* -------------------------------------------------------------------------- */
-/*  Embedded typeface – Inter-style numerals / Latin subset                   */
+/*  Embedded typeface, Inter-style numerals / Latin subset                    */
 /* -------------------------------------------------------------------------- */
 
 // Stripped-down typeface JSON built from the original footer_part1 glyph data.
@@ -119,7 +119,7 @@ const TYPEFACE_JSON = {
   cssFontStyle: "normal",
 };
 
-// @ts-ignore – FontLoader accepts raw JSON
+// @ts-ignore: FontLoader accepts raw JSON
 const font = new FontLoader().parse(TYPEFACE_JSON);
 
 /* -------------------------------------------------------------------------- */

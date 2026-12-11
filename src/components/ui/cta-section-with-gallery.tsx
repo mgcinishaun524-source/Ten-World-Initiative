@@ -21,8 +21,8 @@ const filterVariants: Variants = {
 }
 
 const areaClasses = [
-  "col-start-2 col-end-3 row-start-1 row-end-3",   // top-right  — tall
-  "col-start-1 col-end-2 row-start-2 row-end-4",   // left-mid   — tall
+  "col-start-2 col-end-3 row-start-1 row-end-3",   // top-right, tall
+  "col-start-1 col-end-2 row-start-2 row-end-4",   // left-mid, tall
   "col-start-1 col-end-2 row-start-4 row-end-6",   // bottom-left
   "col-start-2 col-end-3 row-start-3 row-end-5",   // bottom-right
 ]

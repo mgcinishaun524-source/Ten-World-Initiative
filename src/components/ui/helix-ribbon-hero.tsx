@@ -3,7 +3,7 @@
 import * as React from "react"
 
 /**
- * HelixRibbonHero — a portfolio hero on a flat colour field. The name lands
+ * HelixRibbonHero: a portfolio hero on a flat colour field. The name lands
  * letter by letter beside a small portrait; scrolling pulls the two lines of
  * the name apart while a ribbon of project screenshots, bent around a helix,
  * rises through the screen and spins past. When it has gone, the first six
@@ -46,12 +46,12 @@ export interface HelixRibbonHeroProps {
   /** Type colour. */
   foreground?: string
   autoPlay?: boolean
-  /** Google Fonts stylesheet, or null to bring your own Anton and Inter Tight. */
+  /** Font stylesheet, or null to bring your own Chillax. */
   fontHref?: string | null
   className?: string
 }
 
-const FONT_HREF = "https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;600;700&display=swap"
+const FONT_HREF = "https://api.fontshare.com/v2/css?f[]=chillax@400,500,600,700&display=swap"
 
 // #region motion
 
@@ -117,12 +117,12 @@ export function autoProgress(ms: number) {
 const CSS = [
   ".hrh-root{position:relative;width:100%;isolation:isolate}",
   ".hrh-root img{max-width:none;display:block}",
-  ".hrh-stage{position:sticky;top:0;overflow:hidden;color:var(--hrh-fg);background:var(--hrh-bg);--hrh-g:clamp(16px,2.2vw,32px);font-family:'Inter Tight',ui-sans-serif,system-ui,sans-serif}",
+  ".hrh-stage{position:sticky;top:0;overflow:hidden;color:var(--hrh-fg);background:var(--hrh-bg);--hrh-g:clamp(16px,2.2vw,32px);font-family:'Chillax',ui-sans-serif,system-ui,sans-serif}",
   ".hrh-view{position:absolute;inset:0;perspective-origin:50% 50%}",
   ".hrh-scene{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}",
   ".hrh-screw,.hrh-group{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}",
   ".hrh-slice{position:absolute;left:0;top:0;transform-origin:0 0;background-repeat:no-repeat;backface-visibility:hidden}",
-  ".hrh-line{position:absolute;left:0;top:0;white-space:nowrap;font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;line-height:1;letter-spacing:-0.005em;text-transform:uppercase}",
+  ".hrh-line{position:absolute;left:0;top:0;white-space:nowrap;font-family:'Chillax',Impact,'Arial Narrow',sans-serif;font-weight:700;line-height:1;letter-spacing:-0.005em;text-transform:uppercase}",
   ".hrh-ch{display:inline-block}",
   ".hrh-port{position:absolute;left:0;top:0;overflow:hidden;background:#1c1c1c}",
   ".hrh-root:not([data-ready=true]) .hrh-view,.hrh-root:not([data-ready=true]) .hrh-count,.hrh-root:not([data-ready=true]) .hrh-fade{visibility:hidden}",
@@ -206,7 +206,7 @@ export default function HelixRibbonHero({
     const fonts = typeof document !== "undefined" ? document.fonts : undefined
     const t = window.setTimeout(go, 2500)
     if (fonts) {
-      Promise.all([fonts.load("400 100px Anton"), fonts.load("700 13px 'Inter Tight'")])
+      Promise.all([fonts.load("700 100px 'Chillax'"), fonts.load("600 13px 'Chillax'")])
         .catch(() => undefined)
         .then(go)
     } else go()
@@ -291,7 +291,7 @@ export default function HelixRibbonHero({
       l2.style.fontSize = "100px"
       const w1 = l1.offsetWidth
       const w2 = l2.offsetWidth
-      // Anton's cap height and its baseline in a line-height: 1 box, as
+      // Chillax's cap height and its baseline in a line-height: 1 box, as
       // fractions of the font size (measured from rendered ink).
       const cap = 0.86
       const base = 0.925

@@ -5,7 +5,7 @@ import { Link, ROUTES, useRouter } from '../../lib/router';
 import { ORGANISATION } from '../../data/siteContent';
 
 /**
- * Words the Shoal fish-swarm cycles through — split across two lines so the
+ * Words the Shoal fish-swarm cycles through, split across two lines so the
  * short heavy letterforms fill the canvas nicely.
  * Click anywhere on the canvas to advance to the next word.
  */
@@ -127,7 +127,7 @@ export function Footer() {
 
       </div>
 
-      {/* Shoal — full-bleed across the entire footer, texture edge to edge */}
+      {/* Shoal, full-bleed across the entire footer, texture edge to edge */}
       <div className="relative w-full overflow-hidden mt-10" style={{ height: 'clamp(260px, 38vw, 520px)' }}>
         <Shoal
           words={SHOAL_WORDS}
@@ -141,7 +141,7 @@ export function Footer() {
         />
       </div>
 
-      {/* Bottom bar — back inside a constrained container */}
+      {/* Bottom bar, back inside a constrained container */}
       <div className="mx-auto max-w-[1340px] px-5 sm:px-8 pb-10">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-white/55 border-t border-white/10 pt-6">
           <p>&copy; {new Date().getFullYear()} {ORGANISATION.name}. All rights reserved.</p>

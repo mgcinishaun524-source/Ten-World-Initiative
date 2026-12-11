@@ -52,7 +52,7 @@ const ABOUT_SLIDES: Slide[] = [
     alt: SITE_IMAGES.institutionalPartners.alt,
     title: '1,000,000 People by 2035',
     caption:
-      'Our long-term continental ambition—connecting underserved schools across Zimbabwe and Africa to the digital world.',
+      'Our long-term continental ambition: connecting underserved schools across Zimbabwe and Africa to the digital world.',
   },
 ];
 
@@ -70,7 +70,7 @@ const VALUES = [
   {
     num: '03',
     title: 'Educational Dignity',
-    body: 'Learners and educators deserve dependable, classroom-ready tools—not discarded hardware that creates frustration and downtime.',
+    body: 'Learners and educators deserve dependable, classroom-ready tools, not discarded hardware that creates frustration and downtime.',
   },
   {
     num: '04',
@@ -90,7 +90,7 @@ export function AboutPage() {
 
   return (
     <div className="bg-[#FFFFFF]">
-      {/* 1. DISTINCTIVE ABOUT HERO — Full-Bleed Aperture Iris Carousel */}
+      {/* 1. DISTINCTIVE ABOUT HERO - Full-Bleed Aperture Iris Carousel */}
       <section
         aria-label="About Ten World Initiative Visual Overview"
         className="-mt-[74px] sm:-mt-[84px]"
@@ -123,7 +123,7 @@ export function AboutPage() {
         />
       </section>
 
-      {/* 2. WHO WE ARE — Institutional Identity & Asymmetric Essay */}
+      {/* 2. WHO WE ARE - Institutional Identity & Asymmetric Essay */}
       <section className="py-20 sm:py-28 bg-gradient-to-b from-[#F5F8FC] via-[#FFFFFF] to-[#FFFFFF]">
         <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
           <Reveal>
@@ -203,7 +203,7 @@ export function AboutPage() {
                   02. Our Story & Founding Spark
                 </span>
                 <h2 className="mt-3 text-3xl sm:text-4xl font-semibold leading-[1.14] text-[#183B63]">
-                  From Munyoro Secondary School to Ten Schools—and Beyond.
+                  From Munyoro Secondary School to Ten Schools, and Beyond.
                 </h2>
                 <div className="mt-6 space-y-5 text-[16px] leading-[1.78] text-[#172B43]/85">
                   <p>
@@ -216,7 +216,7 @@ export function AboutPage() {
                     <strong className="font-semibold text-[#183B63]">
                       Munyoro Secondary School
                     </strong>{' '}
-                    to ten schools, the initiative grew into a broader continental thesis—connecting
+                    to ten schools, the initiative grew into a broader continental thesis, connecting
                     ten schools first, and ultimately connecting schools across Africa to the wider
                     digital world.
                   </p>
@@ -276,7 +276,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* 5. WHY DIGITAL INCLUSION MATTERS — Full-Width Photographic Break */}
+      {/* 5. WHY DIGITAL INCLUSION MATTERS - Full-Width Photographic Break */}
       <section className="py-20 sm:py-28 bg-[#FFFFFF]">
         <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
           <Reveal>
@@ -306,7 +306,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* 6. OUR VISION & 7. OUR MISSION — Dual Contrast Panels */}
+      {/* 6. OUR VISION & 7. OUR MISSION - Dual Contrast Panels */}
       <section className="py-12 sm:py-20 bg-[#F5F8FC]">
         <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
           <Reveal>
@@ -351,7 +351,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* 8. OUR VALUES — Interactive Typographic Index */}
+      {/* 8. OUR VALUES - Interactive Typographic Index */}
       <section className="py-20 sm:py-28 bg-[#FFFFFF]">
         <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
           <Reveal>

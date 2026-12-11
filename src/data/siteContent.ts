@@ -2,37 +2,37 @@ export const SITE_IMAGES = {
   heroClassroom: {
     src: '/src/assets/images/hero_learners_laptops_1796708042943.jpg',
     alt: 'Secondary school students collaborating around laptops in a sunlit classroom in Zimbabwe',
-    caption: 'Collaborative digital learning environment — illustrative editorial photography',
+    caption: 'Collaborative digital learning environment, illustrative editorial photography',
   },
   teacherGuidance: {
     src: '/src/assets/images/mission_teacher_guidance_1796708044899.jpg',
     alt: 'Educator guiding two secondary learners on a laptop in a bright classroom',
-    caption: 'Educator-led digital literacy guidance — illustrative editorial photography',
+    caption: 'Educator-led digital literacy guidance, illustrative editorial photography',
   },
   ruralClassroom: {
     src: '/src/assets/images/digital_divide_classroom_1796708046357.jpg',
     alt: 'Sunlit rural secondary school classroom with wooden desks and open windows looking onto acacia trees',
-    caption: 'Rural secondary classroom context — illustrative editorial photography',
+    caption: 'Rural secondary classroom context, illustrative editorial photography',
   },
   hardwareLab: {
     src: '/src/assets/images/approach_hardware_lab_1796708044794.jpg',
     alt: 'Educational laptops, rugged student tablets, and networking router arranged on a clean light architectural surface',
-    caption: 'Structured classroom hardware and connectivity kit — illustrative hardware study',
+    caption: 'Structured classroom hardware and connectivity kit, illustrative hardware study',
   },
   collaborativeStem: {
     src: '/src/assets/images/programmes_collaborative_stem_1796708049486.jpg',
     alt: 'Three students focused together on a digital research project using a laptop and notebooks',
-    caption: 'Peer-to-peer digital study — illustrative editorial photography',
+    caption: 'Peer-to-peer digital study, illustrative editorial photography',
   },
   institutionalPartners: {
     src: '/src/assets/images/partnerships_connected_africa_1796708053756.jpg',
     alt: 'Educators and institutional leaders reviewing educational technology plans around a light timber table',
-    caption: 'Institutional collaboration and planning — illustrative editorial photography',
+    caption: 'Institutional collaboration and planning, illustrative editorial photography',
   },
   classroomEngagement: {
     src: 'https://i.pinimg.com/736x/01/66/e0/0166e0984ae05ca86279f2c996e626e9.jpg',
     alt: 'Learners engaging directly with digital tools in a connected classroom setting',
-    caption: 'Classroom technology participation — illustrative editorial photography',
+    caption: 'Classroom technology participation, illustrative editorial photography',
   },
 } as const;
 
@@ -43,14 +43,14 @@ export const ORGANISATION = {
   originSummary:
     'A Zimbabwean social enterprise uniting philanthropic purpose with a sustainable operating model to bridge the digital divide across Africa.',
   foundingStoryNote:
-    'Rooted in expanding classroom technology from Munyoro Secondary School to ten schools — and connecting communities across Africa to the digital world.',
+    'Rooted in expanding classroom technology from Munyoro Secondary School to ten schools, and connecting communities across Africa to the digital world.',
   ambitionTarget: {
     figure: '1,000,000',
     year: '2035',
     headline: '1,000,000 PEOPLE BY 2035',
-    label: 'Future Institutional Ambition — Not a Current Achievement',
+    label: 'Future Institutional Ambition: Not a Current Achievement',
     disclaimer:
-      'Long-term ambition across Africa, starting with underserved schools in Zimbabwe — not a retrospective achievement.',
+      'Long-term ambition across Africa, starting with underserved schools in Zimbabwe, not a retrospective achievement.',
   },
   vision:
     'An Africa where every learner and community, regardless of geography or circumstance, can reach transformative technology and digital skills.',
@@ -217,7 +217,7 @@ export const SOLUTIONS_CATALOG = [
     title: 'Customised Technology Packages',
     tag: 'Modular Tiers',
     summary:
-      'Turnkey device cohorts—from Starter Classroom Packs to Solar-Ready Campus Labs—calibrated to each school’s enrolment, space, and power profile.',
+      'Turnkey device cohorts, from Starter Classroom Packs to Solar-Ready Campus Labs, calibrated to each school’s enrolment, space, and power profile.',
     highlights: [
       'Classroom Starter (15 units + offline server)',
       'Connected Learning Lab (30 workstations + Wi-Fi)',

@@ -31,14 +31,14 @@ const SCHOOL_OPTIONS = [
   {
     id: 'starter',
     name: 'Foundational Classroom Pack',
-    units: '10–15 devices + offline server',
+    units: '10 to 15 devices + offline server',
     focus: 'Best for schools launching structured daily digital learning.',
     intent: 'School Technology Application (Classroom Pack)',
   },
   {
     id: 'lab',
     name: 'Connected Learning Lab',
-    units: '20–40 stations + campus Wi-Fi',
+    units: '20 to 40 stations + campus Wi-Fi',
     focus: 'Dedicated multi-station computer lab with educator coaching.',
     intent: 'School Technology Application (Connected Lab)',
   },
@@ -113,7 +113,7 @@ const INDIVIDUAL_OPTIONS = [
     subtitle: 'Direct project sponsorship starting in Zimbabwe',
     description:
       'Help underwrite classroom hardware, offline learning servers, and teacher workshops for a specific school community.',
-    intent: 'Individual Sponsorship — Sponsor a School Project',
+    intent: 'Individual Sponsorship: Sponsor a School Project',
   },
   {
     id: 'donate-tech',
@@ -121,7 +121,7 @@ const INDIVIDUAL_OPTIONS = [
     subtitle: 'Clean, functional laptops & learning hardware',
     description:
       'Contribute quality laptops, tablets, or networking equipment vetted for classroom refurbishment and structured placement.',
-    intent: 'Individual Contribution — Donate Technology Equipment',
+    intent: 'Individual Contribution: Donate Technology Equipment',
   },
   {
     id: 'support-training',
@@ -129,7 +129,7 @@ const INDIVIDUAL_OPTIONS = [
     subtitle: 'Champion educators and young learners',
     description:
       'Back hands-on teacher workshops or offer relevant technical advisory skills as our regional trainer network grows.',
-    intent: 'Individual Support — Back Digital Skills Workshops',
+    intent: 'Individual Support: Back Digital Skills Workshops',
   },
 ];
 
@@ -227,7 +227,7 @@ export function GetInvolvedPage() {
           videoSrc="https://videos.pexels.com/video-files/3209828/3209828-uhd_2560_1440_25fps.mp4"
           posterSrc="https://images.pexels.com/videos/3209828/pictures/preview-0.jpg"
           title="OPEN THE DOOR TO AFRICA'S DIGITAL FUTURE."
-          tagline="Choose your pathway. Schools, funders, and individuals — every contribution counts."
+          tagline="Choose your pathway. Schools, funders, and individuals, every contribution counts."
           scrollHint="SCROLL TO EXPLORE"
           skipLabel="Skip to Get Involved"
           theme="ice"
@@ -237,10 +237,10 @@ export function GetInvolvedPage() {
         />
       </div>
 
-      {/* 2. CTA WITH GALLERY — Three pathways, animated stagger */}
+      {/* 2. CTA WITH GALLERY, Three pathways, animated stagger */}
       <section className="py-16 sm:py-24 bg-[#FFFFFF] border-b border-[#183B63]/8">
         <div className="mx-auto max-w-6xl w-full grid grid-cols-1 items-center gap-10 px-5 sm:px-8 md:grid-cols-2">
-          {/* Left — animated copy stack */}
+          {/* Left, animated copy stack */}
           <ContainerStagger>
             <ContainerAnimated className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9A34A]">
               Three Ways to Act
@@ -249,7 +249,7 @@ export function GetInvolvedPage() {
               Get Involved in Bridging Africa's Digital Divide.
             </ContainerAnimated>
             <ContainerAnimated className="mt-5 text-[16px] leading-[1.78] text-[#64748B] max-w-lg">
-              Whether you lead a school, run an organisation, or simply want to contribute — there is a
+              Whether you lead a school, run an organisation, or simply want to contribute, there is a
               pathway built for you.
             </ContainerAnimated>
             <ContainerAnimated className="mt-7 flex flex-wrap gap-3">
@@ -294,7 +294,7 @@ export function GetInvolvedPage() {
             </ContainerAnimated>
           </ContainerStagger>
 
-          {/* Right — staggered gallery grid with TWI images */}
+          {/* Right, staggered gallery grid with TWI images */}
           <GalleryGrid>
             {[
               { src: SITE_IMAGES.heroClassroom.src,          alt: SITE_IMAGES.heroClassroom.alt },

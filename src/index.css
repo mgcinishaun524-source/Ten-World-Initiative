@@ -12,9 +12,9 @@
   --color-text-grey: #64748B;
   --color-dark-text: #172B43;
 
-  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Chillax", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Chillax", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Chillax", ui-monospace, SFMono-Regular, monospace;
 }
 
 @theme inline {

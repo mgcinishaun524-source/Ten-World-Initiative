@@ -11,7 +11,6 @@ import {
   Network,
   School,
   ShieldCheck,
-  Sparkles,
   Users,
   Wallet,
   Wrench,
@@ -79,14 +78,14 @@ const TECH_PREVIEW_OPTIONS = [
   {
     id: 'starter',
     name: 'Classroom Starter Pack',
-    scale: '10–15 Units · Entry Cohort',
+    scale: '10 to 15 Units · Entry Cohort',
     summary: 'Student & teacher laptops paired with an offline digital curriculum server and charging dock.',
     specs: ['Pre-loaded curriculum resources', 'Surge-protected charging bay', 'Multi-term technical cover'],
   },
   {
     id: 'lab',
     name: 'Connected Learning Lab',
-    scale: '20–40 Units · Full Subject Lab',
+    scale: '20 to 40 Units · Full Subject Lab',
     summary: 'Complete classroom computing lab designed for digital literacy, STEM research, and examinations.',
     specs: ['Managed classroom workstations', 'Local campus Wi-Fi & caching', 'Preventative technician visits'],
   },
@@ -282,7 +281,7 @@ export function HomePage() {
 
   return (
     <div className="bg-[#FFFFFF]">
-      {/* PRE-HERO — Fracture Hero + Scroll-Zooming Globe Transition */}
+      {/* PRE-HERO, Fracture Hero + Scroll-Zooming Globe Transition */}
       <div className="relative z-10 -mt-[74px] sm:-mt-[84px]">
         <FractureHero
           brand=""
@@ -378,7 +377,7 @@ export function HomePage() {
         />
       </div>
 
-      {/* 1. HERO SECTION — "Technology Within Everyone's Reach." + "1,000,000 PEOPLE BY 2035" */}
+      {/* 1. HERO SECTION, "Technology Within Everyone's Reach." + "1,000,000 PEOPLE BY 2035" */}
       <section
         id="hero-section"
         ref={heroSectionRef}
@@ -511,7 +510,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. THREE AUDIENCE PATHWAYS — Immediate Action Participation */}
+      {/* 2. THREE AUDIENCE PATHWAYS, Immediate Action Participation */}
       <section className="py-16 sm:py-24 bg-[#FFFFFF] border-t border-[#183B63]/8">
         <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
           <Reveal>
@@ -630,7 +629,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* OUR MISSION — Scroll-Driven Radial Photo Arch & Snow Vanish Showcase */}
+      {/* OUR MISSION, Scroll-Driven Radial Photo Arch & Snow Vanish Showcase */}
       <MissionArchShowcase />
 
       {/* B2. FULL-SCREEN SCROLL-DRIVEN ARC CARD CAROUSEL */}
@@ -647,7 +646,7 @@ export function HomePage() {
         />
       </section>
 
-      {/* 3. THE DIGITAL DIVIDE — Minimal Text, Visual Clarity */}
+      {/* 3. THE DIGITAL DIVIDE, Minimal Text, Visual Clarity */}
       <section
         id="digital-divide-section"
         className="py-20 sm:py-28 bg-[#F5F8FC] border-y border-[#183B63]/6"
@@ -737,7 +736,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. OUR SOLUTION — Four Pillars + Structured Programmes Bento Collage & Dark 2x2 Grid */}
+      {/* 4. OUR SOLUTION, Four Pillars + Structured Programmes Bento Collage & Dark 2x2 Grid */}
       <section className="py-20 sm:py-28 bg-[#FFFFFF]">
         <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
           <Reveal>
@@ -823,14 +822,14 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. HOW IT WORKS — 4 Interactive Execution Steps */}
+      {/* 5. HOW IT WORKS, 4 Interactive Execution Steps */}
       <section className="py-20 sm:py-28 bg-[#F5F8FC] border-y border-[#183B63]/6">
         <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
           <Reveal>
-            {/* Notch-Card Header — Earth globe nestled in a semicircular cutout */}
+            {/* Notch-Card Header, Earth globe nestled in a semicircular cutout */}
             <div className="relative mt-16 sm:mt-20">
               <div className="relative overflow-hidden rounded-[2.25rem] sm:rounded-[2.75rem] bg-[#183B63] px-6 sm:px-10 pt-36 sm:pt-44 pb-12 sm:pb-16 text-center shadow-[0_40px_90px_-40px_rgba(16,43,73,0.55)]">
-                {/* Semicircular Notch — a section-bg circle centred on the card's top edge */}
+                {/* Semicircular Notch, a section-bg circle centred on the card's top edge */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute left-1/2 -translate-x-1/2 -top-[110px] sm:-top-[140px] h-[220px] w-[220px] sm:h-[280px] sm:w-[280px] rounded-full bg-[#F5F8FC]"
@@ -923,7 +922,6 @@ export function HomePage() {
               <div className="lg:col-span-5">
                 <GlassSurface variant="navy" className="p-8 sm:p-10 text-center">
                   <span className="inline-flex items-center justify-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A34A]">
-                    <Sparkles className="h-3.5 w-3.5" />
                     <span>Stage {activeStep.step}</span>
                   </span>
                   <h3 className="mt-3 text-2xl sm:text-3xl font-semibold text-white">
@@ -966,7 +964,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Bento Gallery Showcase — Structured Programmes Built for Real Schools */}
+      {/* Bento Gallery Showcase, Structured Programmes Built for Real Schools */}
       <section className="py-20 sm:py-28 bg-[#FFFFFF]">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
           <Reveal>
@@ -1085,7 +1083,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 6. TECHNOLOGY ACCESS FEATURE — Interactive Package Preview + Apply CTA */}
+      {/* 6. TECHNOLOGY ACCESS FEATURE, Interactive Package Preview + Apply CTA */}
       <section className="py-20 sm:py-28 bg-[#F5F8FC] border-t border-[#183B63]/8">
         <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
           <Reveal>
@@ -1098,7 +1096,7 @@ export function HomePage() {
               </h2>
               <p className="mt-4 text-[16px] leading-[1.7] text-[#64748B]">
                 Select a turnkey tier below to preview included hardware, offline learning tools,
-                and support coverage—then start your school application in seconds.
+                and support coverage, then start your school application in seconds.
               </p>
 
               {/* Interactive Option Selector Pills */}
@@ -1182,7 +1180,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. DIGITAL SKILLS FEATURE — Editorial Collage + Interactive Strip */}
+      {/* 7. DIGITAL SKILLS FEATURE, Editorial Collage + Interactive Strip */}
       <section className="relative overflow-hidden bg-[#F9FBFE] pt-20 sm:pt-24 border-t border-[#183B63]/8">
         {/* Subtle Decorative Micro-Dot Clusters (top-center & bottom-left) */}
         <svg
@@ -1216,7 +1214,7 @@ export function HomePage() {
 
         <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 pb-16 sm:pb-20">
           <Reveal>
-            {/* Centered Header Block — mirrors hero copy layout */}
+            {/* Centered Header Block, mirrors hero copy layout */}
             <div className="mx-auto max-w-3xl text-center flex flex-col items-center">
               <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A34A]">
                 Digital Skills Training
@@ -1226,7 +1224,7 @@ export function HomePage() {
               </h2>
               <p className="mt-5 text-[16px] leading-[1.7] text-[#64748B] max-w-2xl mx-auto">
                 Structured training tracks that turn classroom devices into confident daily
-                instruction — from educator onboarding and classroom tool integration to learner
+                instruction, from educator onboarding and classroom tool integration to learner
                 digital fluency and ongoing peer mentorship.
               </p>
               <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
@@ -1333,12 +1331,12 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 8. FUNDING & PARTNERSHIPS — Organic Two-Panel Participation Engine */}
+      {/* 8. FUNDING & PARTNERSHIPS, Organic Two-Panel Participation Engine */}
       <section className="py-20 sm:py-28 bg-[#F5F8FC] border-y border-[#183B63]/6">
         <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
           <Reveal>
             <div className="relative grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-[2rem] shadow-[0_28px_70px_-30px_rgba(16,43,73,0.4)]">
-              {/* Left — Organic Image Panel */}
+              {/* Left, Organic Image Panel */}
               <div className="relative min-h-[300px] sm:min-h-[420px] bg-[#EAF4FC]">
                 {/* Organic Accent Blob */}
                 <div
@@ -1366,7 +1364,7 @@ export function HomePage() {
                 </div>
               </div>
 
-              {/* Right — Solid Content Panel */}
+              {/* Right, Solid Content Panel */}
               <div className="relative flex flex-col justify-center bg-[#183B63] px-7 py-11 sm:px-12 sm:py-14 text-white">
                 {/* Soft Glow */}
                 <div

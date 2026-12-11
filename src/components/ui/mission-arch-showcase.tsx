@@ -548,7 +548,7 @@ export function MissionArchShowcase() {
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A34A]">
               Our Mission
             </span>
-            <h2 className="mt-3 font-[family-name:'Instrument_Serif',Georgia,serif] font-normal text-[2.65rem] sm:text-[3.5rem] lg:text-[4.25rem] leading-[1.03] tracking-[-0.015em] text-[#102B49]">
+            <h2 className="mt-3 font-[family-name:var(--font-display)] font-normal text-[2.65rem] sm:text-[3.5rem] lg:text-[4.25rem] leading-[1.03] tracking-[-0.015em] text-[#102B49]">
               Technology Should Open
               <br />
               Doors, Not Barriers
@@ -589,7 +589,7 @@ export function MissionArchShowcase() {
               },
             ].map((item) => (
               <div key={item.title} className="py-5 sm:py-2 sm:px-7 text-center">
-                <h3 className="font-[family-name:'Instrument_Serif',Georgia,serif] text-xl sm:text-[1.45rem] font-normal tracking-tight text-[#102B49]">
+                <h3 className="font-[family-name:var(--font-display)] text-xl sm:text-[1.45rem] font-normal tracking-tight text-[#102B49]">
                   {item.title}
                 </h3>
                 <p className="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-[#64748B]">
