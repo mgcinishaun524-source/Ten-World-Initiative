@@ -7,18 +7,16 @@ import {
   GraduationCap,
   HeartHandshake,
   Landmark,
-  Layers,
   Network,
   School,
   ShieldCheck,
-  Users,
   Wallet,
-  Wrench,
 } from 'lucide-react';
 import { FractureHero } from '../components/ui/fracture-hero';
 import { ArcCardCarousel, type ArcCardItem } from '../components/ui/arc-card-carousel';
 import { GeoGlobe, type GeoGlobeHandle } from '../components/ui/geo-globe';
 import { MissionArchShowcase } from '../components/ui/mission-arch-showcase';
+import { LogoCarousel, type Logo } from '../components/ui/logo-carousel';
 import {
   EditorialImage,
   GlassSurface,
@@ -29,7 +27,6 @@ import {
 import {
   AUDIENCE_PATHWAYS,
   CHALLENGES,
-  HOW_IT_WORKS_STEPS,
   ORGANISATION,
   SITE_IMAGES,
 } from '../data/siteContent';
@@ -153,10 +150,71 @@ const TRAINING_CARDS = [
   },
 ];
 
+/** Accent colours that cycle through the How It Works step cards. */
+const STEP_ACCENTS = ['#183B63', '#C9A34A', '#183B63', '#C9A34A'];
+
+/** The four integrated pillars shown in the Our Solution section. */
+const SOLUTION_PILLARS = [
+  {
+    id: 'technology',
+    step: '01',
+    label: 'Technology Access',
+    description:
+      'Customised classroom computers, offline content libraries, and resilient campus networking tailored to real budgets.',
+  },
+  {
+    id: 'skills',
+    step: '02',
+    label: 'Digital Skills',
+    description:
+      'Hands-on educator workshops and student fluency programmes ensuring confident daily adoption.',
+  },
+  {
+    id: 'partnerships',
+    step: '03',
+    label: 'Partnerships',
+    description:
+      'Blending corporate sponsors, foundations, technology OEMs, and community leadership around shared school access.',
+  },
+  {
+    id: 'support',
+    step: '04',
+    label: 'Continuing Support',
+    description:
+      'Ongoing hardware servicing, spare-parts logistics, and preventative maintenance protecting uptime year after year.',
+  },
+];
+
+/**
+ * Partner logo lockups for the carousel. Artwork lives in /public/partners and
+ * renders monochrome, with colour returning on hover so the wall reads evenly.
+ */
+function partnerLogo(name: string, src: string) {
+  function PartnerLogo({ className }: { className?: string }) {
+    return (
+      <img
+        src={src}
+        alt={`${name} logo`}
+        loading="lazy"
+        decoding="async"
+        className={`${className ?? ''} grayscale opacity-75 transition duration-300 hover:grayscale-0 hover:opacity-100`}
+      />
+    );
+  }
+  return PartnerLogo;
+}
+
+const PARTNER_LOGOS: Logo[] = [
+  { name: 'Lenoir Foundation', id: 1, img: partnerLogo('Lenoir Foundation', '/partners/lenoir-foundation.webp') },
+  { name: 'Eleven Labs', id: 2, img: partnerLogo('Eleven Labs', '/partners/eleven-labs.svg') },
+  { name: 'Typespark Africa', id: 3, img: partnerLogo('Typespark Africa', '/partners/typespark-africa.png') },
+  { name: 'Mosaic Technologies', id: 4, img: partnerLogo('Mosaic Technologies', '/src/assets/images/Mosaic.png') },
+  { name: 'Parvitech Enterprices', id: 5, img: partnerLogo('Parvitech Enterprices', '/partners/parvitech-enterprices.avif') },
+];
+
 export function HomePage() {
   const { navigate, openActionModal } = useRouter();
   const [activeChallengeId, setActiveChallengeId] = useState(CHALLENGES[0].id);
-  const [activeStepId, setActiveStepId] = useState(HOW_IT_WORKS_STEPS[0].id);
   const [activeTechOptionId, setActiveTechOptionId] = useState(TECH_PREVIEW_OPTIONS[0].id);
   const [activeTrainingId, setActiveTrainingId] = useState(TRAINING_TRACKS[0].id);
 
@@ -273,7 +331,6 @@ export function HomePage() {
   }, [settleHeroImmediate]);
 
   const activeChallenge = CHALLENGES.find((c) => c.id === activeChallengeId) ?? CHALLENGES[0];
-  const activeStep = HOW_IT_WORKS_STEPS.find((s) => s.id === activeStepId) ?? HOW_IT_WORKS_STEPS[0];
   const activeTechOption =
     TECH_PREVIEW_OPTIONS.find((t) => t.id === activeTechOptionId) ?? TECH_PREVIEW_OPTIONS[0];
   const activeTraining =
@@ -740,225 +797,81 @@ export function HomePage() {
       <section className="py-20 sm:py-28 bg-[#FFFFFF]">
         <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
           <Reveal>
-            <div className="flex flex-col items-center text-center">
-              <SectionHeader
-                kicker="Our Solution"
-                title="Four Integrated Pillars That Make Access Last."
-                description="We combine hardware procurement, digital skills, institutional partnerships, and continuing support into one operating system."
-                align="center"
-              />
-              <div className="mt-7">
-                <IOSButton to="/solutions" variant="pale-blue">
-                  <span>Explore Our Solutions</span>
-                  <ArrowRight className="h-4 w-4" />
-                </IOSButton>
-              </div>
+            {/* Editorial intro, centred heading with an emphasised word */}
+            <div className="mx-auto max-w-3xl text-center">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C9A34A]">
+                Our Solution
+              </span>
+              <h2 className="mt-4 font-[family-name:var(--font-display)] text-[2rem] sm:text-[2.85rem] leading-[1.1] tracking-[-0.01em] text-[#183B63] text-balance">
+                Four integrated <em className="italic">pillars</em> that make access last.
+              </h2>
+              <p className="mt-5 mx-auto max-w-2xl text-[15px] sm:text-base leading-[1.75] text-[#64748B]">
+                We combine hardware procurement, digital skills, institutional partnerships, and
+                continuing support into one operating system.
+              </p>
             </div>
 
-            <div className="mt-12 space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-6">
-                <div className="sm:col-span-7 rounded-3xl bg-[#F5F8FC] p-7 sm:p-8 border border-[#183B63]/8 text-center flex flex-col items-center">
-                  <div className="flex items-center justify-center gap-3">
-                    <span className="font-[family-name:var(--font-mono)] text-sm font-medium text-[#C9A34A] tabular-nums">
-                      01.
+            {/* Four integrated pillars, era92-style cards */}
+            <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {SOLUTION_PILLARS.map((pillar, index) => {
+                const accent = STEP_ACCENTS[index % STEP_ACCENTS.length];
+                return (
+                  <Link
+                    key={pillar.id}
+                    to="/solutions"
+                    style={{ borderTopColor: accent }}
+                    className="group flex h-full flex-col rounded-2xl border-t-[5px] bg-white px-6 pt-7 pb-6 text-left shadow-[0_18px_44px_-32px_rgba(24,59,99,0.5)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_28px_54px_-30px_rgba(24,59,99,0.55)]"
+                  >
+                    <span
+                      className="text-[11.5px] font-semibold uppercase tracking-[0.16em]"
+                      style={{ color: accent }}
+                    >
+                      Pillar {pillar.step}
                     </span>
-                    <Layers className="h-5 w-5 text-[#183B63]/65" />
-                  </div>
-                  <h3 className="mt-4 text-xl font-semibold text-[#183B63]">Technology Access</h3>
-                  <p className="mt-3 text-[15px] leading-[1.7] text-[#64748B] max-w-lg">
-                    Customised classroom computers, offline content libraries, and resilient campus
-                    networking tailored to real budgets.
-                  </p>
-                </div>
-
-                <div className="sm:col-span-5 rounded-3xl bg-[#EAF4FC] p-7 sm:p-8 border border-[#A9D4F5]/50 text-center flex flex-col items-center">
-                  <div className="flex items-center justify-center gap-3">
-                    <span className="font-[family-name:var(--font-mono)] text-sm font-medium text-[#183B63] tabular-nums">
-                      02.
+                    <h3 className="mt-4 font-[family-name:var(--font-display)] text-[1.7rem] leading-[1.12] text-[#183B63]">
+                      {pillar.label}
+                    </h3>
+                    <p className="mt-4 flex-1 text-[14.5px] leading-[1.7] text-[#64748B]">
+                      {pillar.description}
+                    </p>
+                    <span className="mt-6 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#183B63]">
+                      <span>Explore {pillar.label}</span>
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                        style={{ color: accent }}
+                      />
                     </span>
-                    <GraduationCap className="h-5 w-5 text-[#183B63]" />
-                  </div>
-                  <h3 className="mt-4 text-xl font-semibold text-[#183B63]">Digital Skills</h3>
-                  <p className="mt-3 text-[15px] leading-[1.7] text-[#172B43]/80 max-w-md">
-                    Hands-on educator workshops and student fluency programmes ensuring confident
-                    daily adoption.
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-6">
-                <div className="sm:col-span-5 rounded-3xl bg-[#183B63] text-white p-7 sm:p-8 shadow-[0_20px_44px_-14px_rgba(24,59,99,0.3)] text-center flex flex-col items-center">
-                  <div className="flex items-center justify-center gap-3">
-                    <span className="font-[family-name:var(--font-mono)] text-sm font-medium text-[#C9A34A] tabular-nums">
-                      03.
-                    </span>
-                    <Users className="h-5 w-5 text-[#A9D4F5]" />
-                  </div>
-                  <h3 className="mt-4 text-xl font-semibold text-white">Partnerships</h3>
-                  <p className="mt-3 text-[15px] leading-[1.7] text-[#A9D4F5]/90 max-w-md">
-                    Blending corporate sponsors, foundations, technology OEMs, and community
-                    leadership around shared school access.
-                  </p>
-                </div>
-
-                <div className="sm:col-span-7 rounded-3xl bg-[#FFFFFF] p-7 sm:p-8 border border-[#183B63]/12 shadow-[0_12px_32px_-12px_rgba(24,59,99,0.08)] text-center flex flex-col items-center">
-                  <div className="flex items-center justify-center gap-3">
-                    <span className="font-[family-name:var(--font-mono)] text-sm font-medium text-[#C9A34A] tabular-nums">
-                      04.
-                    </span>
-                    <Wrench className="h-5 w-5 text-[#183B63]/65" />
-                  </div>
-                  <h3 className="mt-4 text-xl font-semibold text-[#183B63]">
-                    Continuing Support
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-[1.7] text-[#64748B] max-w-lg">
-                    Ongoing hardware servicing, spare-parts logistics, and preventative maintenance
-                    protecting uptime year after year.
-                  </p>
-                </div>
-              </div>
+                  </Link>
+                );
+              })}
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* 5. HOW IT WORKS, 4 Interactive Execution Steps */}
+      {/* 5. OUR PARTNERS, Monochrome partner logo wall */}
       <section className="py-20 sm:py-28 bg-[#F5F8FC] border-y border-[#183B63]/6">
         <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
           <Reveal>
-            {/* Notch-Card Header, Earth globe nestled in a semicircular cutout */}
-            <div className="relative mt-16 sm:mt-20">
-              <div className="relative overflow-hidden rounded-[2.25rem] sm:rounded-[2.75rem] bg-[#183B63] px-6 sm:px-10 pt-36 sm:pt-44 pb-12 sm:pb-16 text-center shadow-[0_40px_90px_-40px_rgba(16,43,73,0.55)]">
-                {/* Semicircular Notch, a section-bg circle centred on the card's top edge */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-1/2 -translate-x-1/2 -top-[110px] sm:-top-[140px] h-[220px] w-[220px] sm:h-[280px] sm:w-[280px] rounded-full bg-[#F5F8FC]"
-                />
-                {/* Soft Glow */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-16 -top-10 h-64 w-64 rounded-full bg-[#A9D4F5]/10 blur-[80px]"
-                />
-
-                <div className="relative z-10 mx-auto max-w-3xl">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C9A34A]">
-                    How It Works
-                  </span>
-                  <h2 className="mt-4 font-[family-name:var(--font-display)] text-[1.7rem] sm:text-[2.35rem] font-bold uppercase leading-[1.14] tracking-[0.005em] text-white text-balance">
-                    From School Reality to Connected Classroom in Four Steps.
-                  </h2>
-                  <p className="mt-5 text-sm sm:text-[15px] leading-[1.75] text-[#A9D4F5]/85 max-w-2xl mx-auto">
-                    Click each stage to see how we discover needs, tailor hardware &amp; training,
-                    align funding, and sustain performance.
-                  </p>
-                  <div className="mt-8 flex justify-center">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        document
-                          .getElementById('how-it-works-steps')
-                          ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                      }
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/35 bg-white/5 hover:bg-white/12 px-7 py-3 min-h-[44px] text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-all duration-200 active:scale-[0.97] cursor-pointer whitespace-nowrap"
-                    >
-                      <span>Explore the Process</span>
-                      <ArrowRight className="h-3.5 w-3.5 text-[#A9D4F5]" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* Earth Globe Nestled In The Notch */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-0 z-20 h-[190px] w-[190px] sm:h-[240px] sm:w-[240px] -translate-x-1/2 -translate-y-1/2"
-              >
-                <img
-                  src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=photorealistic%20planet%20Earth%20globe%20seen%20from%20space%2C%20vivid%20blue%20oceans%20and%20green%20continents%20with%20soft%20white%20cloud%20swirls%2C%20centered%20and%20filling%20the%20frame%2C%20plain%20pure%20white%20background%2C%20soft%20studio%20lighting%2C%20highly%20detailed%203d%20render&image_size=square_hd"
-                  alt=""
-                  loading="lazy"
-                  className="h-full w-full rounded-full object-cover scale-[1.06] drop-shadow-[0_28px_46px_rgba(16,43,73,0.5)]"
-                />
-              </div>
+            {/* Editorial intro, centred heading with an emphasised word */}
+            <div className="mx-auto max-w-3xl text-center">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C9A34A]">
+                Our Partners
+              </span>
+              <h2 className="mt-4 font-[family-name:var(--font-display)] text-[2rem] sm:text-[2.85rem] leading-[1.1] tracking-[-0.01em] text-[#183B63] text-balance">
+                Backed by <em className="italic">partners</em> who share the mission.
+              </h2>
+              <p className="mt-5 mx-auto max-w-2xl text-[15px] sm:text-base leading-[1.75] text-[#64748B]">
+                Foundations, corporate sponsors, technology manufacturers, and community
+                organisations work alongside us to turn goodwill into durable classroom
+                infrastructure. Their support carried us from a single rural secondary school to a
+                growing network of connected institutions across Africa.
+              </p>
             </div>
 
-            <div
-              id="how-it-works-steps"
-              className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center scroll-mt-28"
-            >
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {HOW_IT_WORKS_STEPS.map((stepItem) => {
-                  const isActive = stepItem.id === activeStep.id;
-                  return (
-                    <button
-                      key={stepItem.id}
-                      type="button"
-                      onClick={() => setActiveStepId(stepItem.id)}
-                      className={`group text-center rounded-3xl p-6 transition-all duration-200 cursor-pointer border ${
-                        isActive
-                          ? 'bg-white border-[#C9A34A] shadow-[0_20px_40px_-14px_rgba(24,59,99,0.14)]'
-                          : 'bg-white/65 border-[#183B63]/10 hover:bg-white hover:border-[#183B63]/25'
-                      }`}
-                    >
-                      <div className="flex items-center justify-center gap-2.5">
-                        <span className="font-[family-name:var(--font-mono)] text-xs font-medium text-[#C9A34A] tabular-nums">
-                          Step {stepItem.step}
-                        </span>
-                        <span aria-hidden="true" className="text-[#183B63]/25">
-                          ·
-                        </span>
-                        <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#64748B]">
-                          {stepItem.role}
-                        </span>
-                      </div>
-                      <h3 className="mt-4 text-lg font-semibold text-[#183B63] group-hover:text-[#102B49]">
-                        {stepItem.label}
-                      </h3>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="lg:col-span-5">
-                <GlassSurface variant="navy" className="p-8 sm:p-10 text-center">
-                  <span className="inline-flex items-center justify-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A34A]">
-                    <span>Stage {activeStep.step}</span>
-                  </span>
-                  <h3 className="mt-3 text-2xl sm:text-3xl font-semibold text-white">
-                    {activeStep.label}
-                  </h3>
-                  <p className="mt-4 text-[15.5px] leading-[1.72] text-[#A9D4F5]/90">
-                    {activeStep.description}
-                  </p>
-                  <div className="mt-6 pt-5 border-t border-white/15">
-                    <span className="block text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#C9A34A]">
-                      Direct Output
-                    </span>
-                    <p className="mt-1.5 text-sm font-medium text-white">{activeStep.deliverable}</p>
-                  </div>
-                  <div className="mt-8 flex flex-wrap justify-center gap-3">
-                    <IOSButton
-                      onClick={() =>
-                        openActionModal({
-                          audience: activeStep.id === 'funding' ? 'funders' : 'schools',
-                          intent:
-                            activeStep.id === 'funding'
-                              ? 'Institutional Funding & Sponsorship'
-                              : 'School Technology Application',
-                        })
-                      }
-                      variant="gold"
-                      size="sm"
-                    >
-                      <span>Start Step {activeStep.step}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </IOSButton>
-                    <IOSButton to="/solutions" variant="glass" size="sm">
-                      <span>See Solutions</span>
-                    </IOSButton>
-                  </div>
-                </GlassSurface>
-              </div>
+            {/* Partner logo carousel, monochrome lockups */}
+            <div className="mt-14 flex justify-center">
+              <LogoCarousel columnCount={3} logos={PARTNER_LOGOS} />
             </div>
           </Reveal>
         </div>
