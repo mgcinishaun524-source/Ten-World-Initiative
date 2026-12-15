@@ -188,7 +188,7 @@ function partnerLogo(name: string, src: string) {
 }
 
 const PARTNER_LOGOS: Logo[] = [
-  { name: 'Lenoir Foundation', id: 1, img: partnerLogo('Lenoir Foundation', '/partners/lenoir-foundation.webp') },
+  { name: 'LeNoir Foundation', id: 1, img: partnerLogo('LeNoir Foundation', '/src/assets/images/Lenoir logo.png') },
   { name: 'Eleven Labs', id: 2, img: partnerLogo('Eleven Labs', '/partners/eleven-labs.svg') },
   { name: 'Typespark Africa', id: 3, img: partnerLogo('Typespark Africa', '/partners/typespark-africa.png') },
   { name: 'Mosaic Technologies', id: 4, img: partnerLogo('Mosaic Technologies', '/src/assets/images/Mosaic.png') },
