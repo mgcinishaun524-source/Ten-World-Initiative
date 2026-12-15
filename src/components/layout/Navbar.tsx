@@ -46,26 +46,11 @@ export function Navbar() {
               className="flex items-center gap-2.5 text-[#183B63] whitespace-nowrap shrink-0 group"
               aria-label="Ten World Initiative Home"
             >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 28 28"
-                fill="none"
-                aria-hidden="true"
-                className="shrink-0 transition-transform duration-300 group-hover:scale-105"
-              >
-                <rect x="2" y="2" width="24" height="24" rx="7" fill="#183B63" />
-                <circle cx="14" cy="14" r="6.5" stroke="#A9D4F5" strokeWidth="1.5" />
-                <path
-                  d="M8.5 14H19.5M14 7.5V20.5"
-                  stroke="#C9A34A"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <span className="font-[family-name:var(--font-display)] text-[15px] sm:text-[16px] font-semibold tracking-[-0.02em] text-[#183B63]">
-                Ten World Initiative
-              </span>
+              <img
+                src="/src/assets/logo.png"
+                alt="Ten World Initiative"
+                className="h-8 sm:h-9 w-auto shrink-0 transition-transform duration-300 group-hover:scale-[1.03]"
+              />
             </Link>
 
             {/* Zone 2: Concise 6-Item Single-Line Navigation */}

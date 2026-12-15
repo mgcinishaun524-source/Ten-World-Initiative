@@ -1,0 +1,28 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Data layer and routing foundation. Create src/data/newsContent.ts with the NewsArticle type, NEWS_CATEGORIES, and 8 NEWS_ARTICLES. Extend src/lib/router.tsx to add '/news' and '/news/article' to RoutePath, '/news' to PrimaryRoutePath, a new ROUTES entry, and a PATH_ALIASES entry. These two files are the dependency for FEAT-002's pages and must be committed first.",
+  "status": "completed",
+  "steps": [
+    "Create src/data/newsContent.ts. Export the NewsArticle interface: { id: string; slug: string; title: string; excerpt: string; body: string; category: 'impact'|'technology'|'partnerships'|'education'|'organisation'; tags: string[]; author: string; authorRole: string; publishedAt: string; readTime: string; featured: boolean; coverImage: string; }",
+    "In newsContent.ts, export NEWS_CATEGORIES as a const array: [{ id: 'all', label: 'All' }, { id: 'impact', label: 'Impact' }, { id: 'technology', label: 'Technology' }, { id: 'partnerships', label: 'Partnerships' }, { id: 'education', label: 'Education' }, { id: 'organisation', label: 'Organisation' }]",
+    "In newsContent.ts, export NEWS_ARTICLES as NewsArticle[] with 8 articles. Articles 1 and 2 have featured:true. Topics: (1) Munyoro Secondary School founding spark — slug 'munyoro-secondary-school-founding-spark', category 'impact', featured true, cover '/src/assets/images/hero_learners_laptops_1796708042943.jpg'; (2) Zimbabwe's digital divide rural schools — slug 'zimbabwe-digital-divide-rural-schools', category 'impact', featured true, cover '/src/assets/images/hero_learners_laptops_1796708042943.jpg'; (3) Hardware approach — slug 'hardware-approach-classroom-technology', category 'technology', cover '/src/assets/images/approach_hardware_lab_1796708044794.jpg'; (4) Training teachers — slug 'training-teachers-human-capacity', category 'education', cover '/src/assets/images/mission_teacher_guidance_1796708044899.jpg'; (5) 2035 ambition — slug 'our-2035-ambition-one-million-africa', category 'organisation', cover 'https://i.pinimg.com/736x/01/66/e0/0166e0984ae05ca86279f2c996e626e9.jpg'; (6) Offline-first connectivity — slug 'offline-first-classroom-connectivity', category 'technology', cover '/src/assets/images/programmes_collaborative_stem_1796708049486.jpg'; (7) Partnership tracks — slug 'building-partnership-tracks-funders-ngos', category 'partnerships', cover '/src/assets/images/partnerships_connected_africa_1796708053756.jpg'; (8) Educator voices — slug 'educator-voices-early-cohort-readiness', category 'education', cover '/src/assets/images/digital_divide_classroom_1796708046357.jpg'. Each body field must be a valid HTML string with 3-5 <p> tags, at least one <h3>, and <strong> for emphasis — write real substantive paragraphs about the topic, not placeholder text.",
+    "Modify src/lib/router.tsx: add '\\'/news\\'' and '\\'/news/article\\'' to the RoutePath union type literal. Add '\\'/news\\'' to the PrimaryRoutePath union type literal.",
+    "Modify src/lib/router.tsx ROUTES array: append { path: '/news', label: 'News & Blogs', title: 'News & Blogs | Ten World Initiative', description: 'Verified field updates, partnership announcements, and editorial stories from Ten World Initiative\\'s digital-access work across Africa.' } as the last entry (before the closing bracket).",
+    "Modify src/lib/router.tsx PATH_ALIASES object: add the entry '\\'/news/article\\': \\'/news\\'' so direct-URL access to /news/article falls back to the listing page, matching the existing '/approach': '/solutions' pattern.",
+    "Run the build to verify: $env:VITE_CONFIG_NATIVE_IGNORE_WARNING='true'; node node_modules/vite/bin/vite.js build — must exit 0."
+  ],
+  "acceptance_criteria": [
+    "src/data/newsContent.ts exists and exports NewsArticle interface, NEWS_CATEGORIES array (6 items), and NEWS_ARTICLES array (8 items, 2 with featured:true)",
+    "src/lib/router.tsx RoutePath union includes '/news' and '/news/article'",
+    "src/lib/router.tsx PrimaryRoutePath union includes '/news'",
+    "src/lib/router.tsx ROUTES array has 7 entries (6 existing + News & Blogs)",
+    "src/lib/router.tsx PATH_ALIASES has entry '/news/article': '/news'",
+    "Production build exits 0 with no TypeScript errors"
+  ],
+  "verification": [
+    "$env:VITE_CONFIG_NATIVE_IGNORE_WARNING='true'; node node_modules/vite/bin/vite.js build"
+  ],
+  "blocked_reason": null,
+  "findings": "Build passed: vite v8.4.2, 2133 modules transformed, exit 0. Committed as 4bf9d62. FEAT-002 notes: (1) NewsArticle type is in src/data/newsContent.ts — import from there. (2) RoutePath now includes '/news' and '/news/article'; PrimaryRoutePath includes '/news'. (3) Navigate to an article via navigate('/news/article' as RoutePath, { state: { slug: article.slug } }) — routeState.slug will carry the slug. (4) PATH_ALIASES maps '/news/article' -> '/news', so normalizePath returns '/news' for both paths; App.tsx /news case should check routeState?.slug to decide whether to render NewsArticlePage or NewsPage. (5) ROUTES now has 7 entries — the navbar will show 'News & Blogs' automatically once Navbar.tsx iterates ROUTES. (6) All 8 article cover images confirmed present in src/assets/images/ except article 5 which uses an external pinimg URL — no asset work needed."
+}

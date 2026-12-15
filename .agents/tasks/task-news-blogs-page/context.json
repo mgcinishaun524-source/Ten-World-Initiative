@@ -1,0 +1,32 @@
+{
+  "project_type": "Vite + React 19 SPA, TypeScript strict, Tailwind CSS v4, single-page custom SPA router (no React Router)",
+  "language": "TypeScript (strict mode, tsx extension for components)",
+  "build_system": "Vite 8 with @tailwindcss/vite plugin and @vitejs/plugin-react. No separate tsc step — TypeScript errors surface at Vite build. Quirk: must set env var VITE_CONFIG_NATIVE_IGNORE_WARNING=true to suppress unrelated warning.",
+  "test_framework": "None — this project has no test runner. Verification is the production build.",
+  "build_command": "VITE_CONFIG_NATIVE_IGNORE_WARNING=true node node_modules/vite/bin/vite.js build",
+  "test_command": "VITE_CONFIG_NATIVE_IGNORE_WARNING=true node node_modules/vite/bin/vite.js build",
+  "verification_instructions": "Run the build command above from the workspace root (c:\\Users\\thula\\Downloads\\ten-world-initiative). Exit code 0 = success. On Windows PowerShell, set the env var inline: $env:VITE_CONFIG_NATIVE_IGNORE_WARNING='true'; node node_modules/vite/bin/vite.js build",
+  "snapshot_or_generated_files": null,
+  "environment_constraints": "Windows/PowerShell workspace. Use $env:VITE_CONFIG_NATIVE_IGNORE_WARNING='true'; node ... for the build command on this machine. Never use shell && syntax that depends on bash; use semicolons or separate commands in PowerShell.",
+  "contribution_requirements": "No CONTRIBUTING.md found. Keep all changes inside the workspace root c:\\Users\\thula\\Downloads\\ten-world-initiative. No new npm packages — use only existing deps: react, tailwindcss, motion/react, lucide-react, clsx, tailwind-merge.",
+  "key_patterns": "Pages live in src/pages/. Data in src/data/. UI primitives (Reveal, GlassSurface, SectionHeader, IOSButton, EditorialImage) all in src/components/ui/Primitives.tsx — always import from there. Navbar/Footer in src/components/layout/. Router in src/lib/router.tsx — custom SPA, string-exact path matching, no URL params. Navigation via useRouter().navigate(). Hero sections on pages with sticky Navbar use -mt-[74px] sm:-mt-[84px] on the first div. All pages export a named function component. App.tsx switch statement dispatches pages by currentPath.",
+  "relevant_files": [
+    "src/App.tsx",
+    "src/lib/router.tsx",
+    "src/data/siteContent.ts",
+    "src/components/ui/Primitives.tsx",
+    "src/pages/ImpactPage.tsx",
+    "src/pages/AboutPage.tsx",
+    "src/components/layout/Navbar.tsx",
+    "src/components/layout/Footer.tsx",
+    "src/index.css"
+  ],
+  "directory_structure": "src/pages/ — one file per page; src/data/ — siteContent.ts (all shared data), newsContent.ts (new); src/components/ui/ — Primitives.tsx (shared), other specialist UI components; src/components/layout/ — Navbar.tsx, Footer.tsx; src/lib/ — router.tsx; src/assets/images/ — 7 jpg images used as /src/assets/images/*.jpg paths",
+  "key_patterns_extended": {
+    "router_slug_pattern": "Article slug passed via routeState: navigate('/news/article' as RoutePath, { state: { slug: article.slug } }). PATH_ALIASES maps '/news/article' -> '/news'. App.tsx /news case renders NewsArticlePage when routeState?.slug exists, else NewsPage.",
+    "hero_pattern": "Pages with particle hero use QuantalParticleHero from components/ui/quantal-hero. News page uses a plain CSS gradient editorial hero (no particle) to avoid Three.js weight.",
+    "image_paths": "Local images: '/src/assets/images/hero_learners_laptops_1796708042943.jpg', '/src/assets/images/mission_teacher_guidance_1796708044899.jpg', '/src/assets/images/digital_divide_classroom_1796708046357.jpg', '/src/assets/images/approach_hardware_lab_1796708044794.jpg', '/src/assets/images/programmes_collaborative_stem_1796708049486.jpg', '/src/assets/images/partnerships_connected_africa_1796708053756.jpg'. External: 'https://i.pinimg.com/736x/01/66/e0/0166e0984ae05ca86279f2c996e626e9.jpg'",
+    "design_tokens": "bg cotton-white #F5F8FC, white #FFFFFF, navy #183B63, deep-navy #102B49, sky-blue #A9D4F5, champagne gold #C9A34A, text-grey #64748B, pale-blue #EAF4FC. Fonts: var(--font-display) Plus Jakarta Sans, var(--font-sans) DM Sans, var(--font-mono) JetBrains Mono.",
+    "glass_classes": "glass-nav, glass-panel, glass-panel-blue, glass-panel-navy — defined in src/index.css"
+  }
+}

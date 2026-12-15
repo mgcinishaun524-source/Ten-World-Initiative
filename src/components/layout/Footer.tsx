@@ -28,14 +28,13 @@ export function Footer() {
 
           {/* Brand */}
           <div className="lg:col-span-5">
-            <Link to="/" className="inline-flex items-center gap-3 text-white">
-              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                <rect x="2" y="2" width="24" height="24" rx="7" fill="#183B63" stroke="#A9D4F5" strokeOpacity="0.4" />
-                <circle cx="14" cy="14" r="6.5" stroke="#A9D4F5" strokeWidth="1.5" />
-                <path d="M8.5 14H19.5M14 7.5V20.5" stroke="#C9A34A" strokeWidth="1.5" strokeLinecap="round" />
-              </svg>
-              <span className="font-[family-name:var(--font-display)] text-lg font-semibold tracking-[-0.02em]">
-                {ORGANISATION.name}
+            <Link to="/" className="inline-flex items-center text-white">
+              <span className="inline-flex rounded-2xl bg-white px-4 py-2.5 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5)]">
+                <img
+                  src="/src/assets/logo.png"
+                  alt={ORGANISATION.name}
+                  className="h-9 w-auto"
+                />
               </span>
             </Link>
             <p className="mt-4 text-base font-medium text-[#A9D4F5]">

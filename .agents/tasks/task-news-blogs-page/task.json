@@ -1,0 +1,7 @@
+{
+  "task_id": "task-news-blogs-page",
+  "task_description": "Build a complete standalone News & Blogs page for the Ten World Initiative website, with a /news listing page, article detail page sharing the /news primary route via routeState slug, router wiring, and auto-updated Navbar via ROUTES array.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}
