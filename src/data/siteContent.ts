@@ -39,15 +39,15 @@ export const SITE_IMAGES = {
 export const ORGANISATION = {
   name: 'Ten World Initiative',
   positioning: "Technology Within Everyone's Reach.",
-  tagline: "Technology Within Everyone's Reach. 1,000,000 People by 2035.",
+  tagline: "Technology Within Everyone's Reach.",
   originSummary:
     'A Zimbabwean social enterprise uniting philanthropic purpose with a sustainable operating model to bridge the digital divide across Africa.',
   foundingStoryNote:
     'Rooted in expanding classroom technology from Munyoro Secondary School to ten schools, and connecting communities across Africa to the digital world.',
   ambitionTarget: {
-    figure: '1,000,000',
+    figure: '1 Million',
     year: '2035',
-    headline: '1,000,000 PEOPLE BY 2035',
+    headline: '1 MILLION PEOPLE. ONE CONNECTED AFRICA.',
     label: 'Future Institutional Ambition: Not a Current Achievement',
     disclaimer:
       'Long-term ambition across Africa, starting with underserved schools in Zimbabwe, not a retrospective achievement.',
@@ -82,7 +82,7 @@ export const AUDIENCE_PATHWAYS: AudiencePathway[] = [
       'Educator digital skills training',
       'Continuing technical support',
     ],
-    ctaLabel: 'Apply for Technology',
+    ctaLabel: 'Apply for a Tech Package',
     route: '/get-involved',
     presetIntent: 'School Technology Application',
   },
@@ -98,7 +98,7 @@ export const AUDIENCE_PATHWAYS: AudiencePathway[] = [
       'Establish institutional partnerships',
       'Transparent commissioning oversight',
     ],
-    ctaLabel: 'Fund Technology Access',
+    ctaLabel: 'Become a Partner',
     route: '/get-involved',
     presetIntent: 'Institutional Funding & Sponsorship',
   },
@@ -114,7 +114,7 @@ export const AUDIENCE_PATHWAYS: AudiencePathway[] = [
       'Support educator workshops',
       'Follow verified field updates',
     ],
-    ctaLabel: 'Support Digital Inclusion',
+    ctaLabel: 'Get Involved',
     route: '/get-involved',
     presetIntent: 'Equipment Donation & Project Support',
   },
@@ -124,33 +124,33 @@ export const CHALLENGES = [
   {
     id: 'affordability',
     index: '01',
-    title: 'Prohibitive hardware costs',
+    title: 'High upfront technology costs',
     summary:
-      'Retail computer prices lock schools out of dependable laptops and digital equipment.',
+      'Technology purchases can place dependable devices beyond the reach of schools and families.',
     implication: 'Solved with institutional procurement & structured financing.',
   },
   {
     id: 'infrastructure',
     index: '02',
-    title: 'Power & connectivity gaps',
+    title: 'Limited devices and connectivity',
     summary:
-      'Unreliable electricity and limited bandwidth disrupt conventional online classrooms.',
+      'Limited access to devices and reliable connectivity restrict learning and participation.',
     implication: 'Solved with offline-first content servers & solar-ready setups.',
   },
   {
     id: 'training',
     index: '03',
-    title: 'Educator support gaps',
+    title: 'Digital skills gaps',
     summary:
-      'Donated devices sit unused when teachers lack structured training and confidence.',
+      'People need practical skills and confidence to use technology effectively.',
     implication: 'Solved with practical on-site teacher workshops & coaching.',
   },
   {
     id: 'maintenance',
     index: '04',
-    title: 'Short-lived hardware pilots',
+    title: 'Insufficient technical support',
     summary:
-      'Without spare parts and local technicians, minor device faults sideline entire labs.',
+      'Without practical support, devices and learning opportunities can become difficult to sustain.',
     implication: 'Solved with continuing technical stewardship built in.',
   },
 ];
@@ -189,7 +189,7 @@ export const HOW_IT_WORKS_STEPS = [
     label: 'Provide technology and support',
     role: 'Lifelong Uptime',
     description:
-      'Commission classroom infrastructure, deliver hands-on educator onboarding, and maintain spare-parts and technical support year after year.',
+      'Commission classroom infrastructure, deliver hands-on educator onboarding, and provide the approved technical support commitments.',
     deliverable: 'Sustained daily digital learning & accountable reporting.',
   },
 ];
@@ -217,11 +217,13 @@ export const SOLUTIONS_CATALOG = [
     title: 'Customised Technology Packages',
     tag: 'Modular Tiers',
     summary:
-      'Turnkey device cohorts, from Starter Classroom Packs to Solar-Ready Campus Labs, calibrated to each school’s enrolment, space, and power profile.',
+      'Choose from Teacher Essentials, Smart Classroom, Digital Learning Lab, Mobile Learning and Smart Administration, configured around institutional needs.',
     highlights: [
-      'Classroom Starter (15 units + offline server)',
-      'Connected Learning Lab (30 workstations + Wi-Fi)',
-      'Resilient Campus Hub (solar-ready + regional mesh)',
+      'Teacher Essentials',
+      'Smart Classroom',
+      'Digital Learning Lab',
+      'Mobile Learning',
+      'Smart Administration',
     ],
     ctaLabel: 'Configure a School Package',
     presetAudience: 'schools' as const,
@@ -347,7 +349,7 @@ export const PROJECT_LOCATIONS = [
     region: 'Connected Africa Corridor (2035)',
     status: 'Long-Term Continental Ambition',
     focus:
-      'Working alongside global funders, technology providers, and ministries toward our 1,000,000-people-by-2035 digital inclusion ambition.',
+      'Working alongside partners toward meaningful technology access for one million people across Africa by 2035.',
     schoolsFocus: 'Continental Digital Inclusion',
   },
 ];

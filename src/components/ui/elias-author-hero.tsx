@@ -149,7 +149,7 @@ export interface EliasProps {
   splash?: Partial< EliasSplash >
   /** Forces reduced motion on or off; by default the visitor's prefers-reduced-motion setting is used */
   reducedMotion?: boolean
-  /** Called when the hero's "Get Technology" button is pressed; omit to hide the button */
+  /** Called when the hero's technology package button is pressed; omit to hide the button */
   onGetTechnology?: () => void
   /** Extra classes for the outer wrapper */
   className?: string
@@ -1810,7 +1810,7 @@ const HeroSection = () => {
             <SocialLinks />
             {ON_GET_TECHNOLOGY && (
               <div className='ea-cta-block'>
-                <InkButton label='Get Technology' onClick={ON_GET_TECHNOLOGY} />
+                <InkButton label='Apply for a Tech Package' onClick={ON_GET_TECHNOLOGY} />
               </div>
             )}
           </m.div>
@@ -2394,7 +2394,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   grid-area: socials;
 }
 
-/* The "Get Technology" call to action: centred under the social links on small screens */
+/* The technology package call to action: centred under the social links on small screens */
 .ea-cta-block {
   grid-area: cta;
   display: flex;

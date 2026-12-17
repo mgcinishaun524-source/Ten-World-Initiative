@@ -1239,7 +1239,7 @@ export function LiquidGlassWordmarkFooter({
   refractionTargetRef,
   refractionOverlay,
   title = "Technology Within Everyone's Reach.",
-  description = "A Zimbabwean social enterprise working toward 1,000,000 people impacted across Africa by 2035.",
+  description = "A Zimbabwean social enterprise working toward meaningful technology access for one million people across Africa by 2035.",
   groups,
   copyright,
   onSubscribe,

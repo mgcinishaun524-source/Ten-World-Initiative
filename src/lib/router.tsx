@@ -33,21 +33,21 @@ export const ROUTES: RouteMeta[] = [
   {
     path: '/',
     label: 'Home',
-    title: "Ten World Initiative | Technology Within Everyone's Reach.",
+    title: "Ten World Initiative | Technology Within Everyone's Reach",
     description:
-      'A Zimbabwean social enterprise working toward 1,000,000 people impacted across Africa by 2035 through affordable technology, digital skills, and technical support.',
+      'Ten World Initiative connects schools and communities across Africa with accessible technology packages, practical training and partnerships.',
   },
   {
     path: '/about',
-    label: 'About',
+    label: 'About Us',
     title: 'About | Ten World Initiative',
     description:
       'Who Ten World Initiative is, the Munyoro Secondary School origin story, our vision, mission, social enterprise operating model, and 2035 ambition.',
   },
   {
     path: '/solutions',
-    label: 'Our Solutions',
-    title: 'Our Solutions | Ten World Initiative',
+    label: 'Tech Packages',
+    title: 'Technology Packages | Ten World Initiative',
     description:
       'Explore customised school technology packages, digital skills training, continuing technical support, and sustainable technology access.',
   },
@@ -56,12 +56,12 @@ export const ROUTES: RouteMeta[] = [
     label: 'Our Impact',
     title: 'Our Impact & 2035 Ambition | Ten World Initiative',
     description:
-      'Our 1,000,000-people-by-2035 continental ambition, project locations starting in Zimbabwe, baseline verification ledger, and impact transparency.',
+      'Ten World Initiative aims to enable meaningful access to technology and digital opportunities for one million people across Africa by 2035.',
   },
   {
     path: '/get-involved',
-    label: 'Get Involved',
-    title: 'Get Involved | Ten World Initiative',
+    label: 'Partnerships',
+    title: 'Partnerships | Ten World Initiative',
     description:
       'Apply for school technology, fund digital access as an institutional partner, or donate hardware and sponsor projects as an individual supporter.',
   },
@@ -77,7 +77,7 @@ export const ROUTES: RouteMeta[] = [
     label: 'News & Blogs',
     title: 'News & Blogs | Ten World Initiative',
     description:
-      "Verified field updates, partnership announcements, and editorial stories from Ten World Initiative's digital-access work across Africa.",
+      "Editorial stories, programme perspectives and updates from Ten World Initiative's work across Africa.",
   },
 ];
 

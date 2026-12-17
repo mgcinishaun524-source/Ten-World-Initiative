@@ -29,25 +29,39 @@ type AudienceTab = 'schools' | 'funders' | 'individuals';
 
 const SCHOOL_OPTIONS = [
   {
-    id: 'starter',
-    name: 'Foundational Classroom Pack',
-    units: '10 to 15 devices + offline server',
-    focus: 'Best for schools launching structured daily digital learning.',
-    intent: 'School Technology Application (Classroom Pack)',
+    id: 'teacher',
+    name: 'Teacher Essentials',
+    units: 'Laptop and teacher toolkit',
+    focus: 'For everyday technology-enabled teaching.',
+    intent: 'Tech Package Enquiry (Teacher Essentials)',
+  },
+  {
+    id: 'classroom',
+    name: 'Smart Classroom',
+    units: 'Laptop, projector and sound',
+    focus: 'For technology-enabled classroom instruction.',
+    intent: 'Tech Package Enquiry (Smart Classroom)',
   },
   {
     id: 'lab',
-    name: 'Connected Learning Lab',
-    units: '20 to 40 stations + campus Wi-Fi',
-    focus: 'Dedicated multi-station computer lab with educator coaching.',
-    intent: 'School Technology Application (Connected Lab)',
+    name: 'Digital Learning Lab',
+    units: 'Starter 5 · Standard 10 · Premium 20',
+    focus: 'For computer learning facilities.',
+    intent: 'Tech Package Enquiry (Digital Learning Lab)',
   },
   {
-    id: 'solar',
-    name: 'Campus Resilience Hub',
-    units: 'Solar-ready + local mesh network',
-    focus: 'Built for rural campuses navigating power and connectivity gaps.',
-    intent: 'School Technology Application (Solar Campus Hub)',
+    id: 'mobile',
+    name: 'Mobile Learning',
+    units: '10, 20 or 30 learner tablets',
+    focus: 'For flexible and mobile digital learning.',
+    intent: 'Tech Package Enquiry (Mobile Learning)',
+  },
+  {
+    id: 'administration',
+    name: 'Smart Administration',
+    units: 'Two devices and office systems',
+    focus: 'For school administration and digital operations.',
+    intent: 'Tech Package Enquiry (Smart Administration)',
   },
 ];
 
@@ -73,9 +87,9 @@ const PARTNERSHIP_TRACKS = [
     description:
       'Equip classrooms with rugged laptops, offline content servers, and clean power calibrated for real school environments.',
     outcomes: [
-      'Institutional procurement pricing and multi-year warranty alignment',
-      'Pre-loaded, curriculum-relevant offline digital libraries',
-      'Spare-parts availability and technician certification',
+      'Supplier options assessed around institutional needs',
+      'Minimum six-month warranty and first three months of technical support',
+      'Installation and practical training included in the package process',
     ],
   },
   {
@@ -84,11 +98,11 @@ const PARTNERSHIP_TRACKS = [
     title: 'Funding & Sponsorship',
     subtitle: 'Corporates, foundations & catalytic capital',
     description:
-      'Co-finance hardware access, sponsor training workshops, or establish blended capital facilities that unlock technology without fragility.',
+      'Co-finance hardware access, sponsor training workshops or support carefully assessed partnership programmes.',
     outcomes: [
-      'Blended capital structures stretching every dollar further',
-      'Clear unit-level visibility into school commissioning',
-      'Enduring infrastructure paired with school participation',
+      'Agreed sponsorship scope',
+      'Clear programme and partner commitments',
+      'Technology access paired with practical participation',
     ],
   },
   {
@@ -246,7 +260,7 @@ export function GetInvolvedPage() {
               Three Ways to Act
             </ContainerAnimated>
             <ContainerAnimated className="mt-3 font-[family-name:var(--font-display)] text-[2rem] sm:text-[2.6rem] font-semibold leading-[1.1] tracking-[-0.025em] text-[#183B63]">
-              Get Involved in Bridging Africa's Digital Divide.
+              Your Partnership. Their Opportunity.
             </ContainerAnimated>
             <ContainerAnimated className="mt-5 text-[16px] leading-[1.78] text-[#64748B] max-w-lg">
               Whether you lead a school, run an organisation, or simply want to contribute, there is a
@@ -424,7 +438,7 @@ export function GetInvolvedPage() {
                       </label>
                       <label className="flex items-center justify-between rounded-2xl bg-[#F5F8FC] px-4 py-3.5 border border-[#183B63]/10 cursor-pointer">
                         <span className="text-sm font-medium text-[#183B63]">
-                          Include Continuing Technical Support Cover
+                          Include the First Three Months of Technical Support
                         </span>
                         <input
                           type="checkbox"
@@ -606,13 +620,13 @@ export function GetInvolvedPage() {
                     <CheckCircle2 className="h-7 w-7 text-[#C9A34A]" />
                   </div>
                   <h3 className="mt-5 text-2xl font-semibold text-[#183B63]">
-                    Submission Recorded
+                    Request Details Validated
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-[#64748B]">
                     Thank you, <strong className="text-[#183B63]">{formData.fullName}</strong>.
                     Your request for{' '}
                     <strong className="text-[#183B63]">{formData.enquiryFocus}</strong> has been
-                    captured and queued for follow-up.
+                    passed validation. This website has no configured submission destination yet, so the details were not sent.
                   </p>
                   <div className="mt-7">
                     <IOSButton

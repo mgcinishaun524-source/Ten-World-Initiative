@@ -195,13 +195,13 @@ export function GetStartedModal() {
                   <CheckCircle2 className="h-7 w-7 text-[#C9A34A]" />
                 </div>
                 <h3 className="mt-5 text-2xl font-semibold text-[#183B63]">
-                  Action Request Captured
+                  Request Details Validated
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-[#64748B] max-w-md mx-auto">
                   Thank you, <strong className="text-[#183B63]">{fullName}</strong>. Your{' '}
-                  <strong className="text-[#183B63]">{intent}</strong> submission under{' '}
-                  <strong className="text-[#183B63]">{config.label}</strong> is validated and ready
-                  for Ten World Initiative follow-up.
+                  <strong className="text-[#183B63]">{intent}</strong>                   request under{' '}
+                  <strong className="text-[#183B63]">{config.label}</strong> passed validation.
+                  This website has no configured submission destination yet, so the details were not sent.
                 </p>
                 <div className="mt-8 flex flex-wrap justify-center gap-3">
                   <button

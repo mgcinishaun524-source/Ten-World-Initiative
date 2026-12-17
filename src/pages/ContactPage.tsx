@@ -147,7 +147,7 @@ export function ContactPage() {
               variant="glass"
               size="lg"
             >
-              <span>Get Technology</span>
+              <span>Apply for a Tech Package</span>
               <ArrowRight className="h-4 w-4 text-[#C9A34A]" />
             </IOSButton>
           </div>
@@ -231,11 +231,11 @@ export function ContactPage() {
                     <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-[#102B49] shadow-sm">
                       <CheckCircle2 className="h-7 w-7 text-[#C9A34A]" />
                     </div>
-                    <h2 className="mt-5 text-2xl font-bold text-[#102B49]">Message Sent</h2>
+                    <h2 className="mt-5 text-2xl font-bold text-[#102B49]">Message Details Validated</h2>
                     <p className="mt-3 text-sm leading-relaxed text-[#64748B]">
                       Thank you, <strong className="text-[#102B49]">{formData.fullName}</strong>.
                       Your <strong className="text-[#102B49]">{formData.enquiryType}</strong>{' '}
-                      message has been captured for review by Ten World Initiative.
+                      message passed validation. This website has no configured submission destination yet, so the message was not sent.
                     </p>
                     <div className="mt-7">
                       <button

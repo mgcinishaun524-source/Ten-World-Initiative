@@ -69,13 +69,13 @@ export function NewsPage() {
           /* Article covers ride the 3D helix ribbon; first 6 land as grid */
           projects={HELIX_PROJECTS}
           count={`( ${NEWS_ARTICLES.length} stories )`}
-          bio="Verified field updates, partnership milestones, and editorial perspectives from Ten World Initiative's digital-access work across Africa."
+          bio="Editorial perspectives on technology access, digital skills and partnerships across Africa."
           scrollHint="Scroll to explore"
           /* In-hero nav links */
           links={[
             { label: 'Home', href: '/' },
-            { label: 'About', href: '/about' },
-            { label: 'Solutions', href: '/solutions' },
+            { label: 'About Us', href: '/about' },
+            { label: 'Tech Packages', href: '/solutions' },
             { label: 'Impact', href: '/impact' },
           ]}
           cta={{ label: 'Read Latest', href: '#news-articles' }}
@@ -326,7 +326,7 @@ export function NewsPage() {
               ) : (
                 <div className="flex items-center gap-3 justify-center text-[#C9A34A] mt-8">
                   <CheckCircle2 className="h-5 w-5" />
-                  <span>Subscribed! We will keep you informed.</span>
+                  <span>Subscription requires a configured mailing service.</span>
                 </div>
               )}
             </div>

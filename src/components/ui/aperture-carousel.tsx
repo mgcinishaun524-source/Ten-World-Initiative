@@ -154,7 +154,7 @@ const DEFAULT_SLIDES: Slide[] = [
   },
   {
     title: "Continental Horizon",
-    caption: "A long-term commitment toward one million learners by 2035.",
+    caption: "A long-term commitment toward one million people across Africa by 2035.",
     palette: "mist",
     seed: 11,
   },

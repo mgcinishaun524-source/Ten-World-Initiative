@@ -86,7 +86,7 @@ export function Navbar() {
             <div className="flex items-center gap-2.5 shrink-0">
               <div className="hidden sm:block">
                 <IOSButton onClick={() => openActionModal()} variant="navy" size="sm">
-                  <span>Get Started</span>
+                  <span>Get Involved</span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-[#C9A34A]" />
                 </IOSButton>
               </div>
@@ -160,7 +160,7 @@ export function Navbar() {
                   variant="navy"
                   className="w-full justify-center"
                 >
-                  <span>Get Started</span>
+                  <span>Get Involved</span>
                   <ArrowUpRight className="h-4 w-4 text-[#C9A34A]" />
                 </IOSButton>
               </div>

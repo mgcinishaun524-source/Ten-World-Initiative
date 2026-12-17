@@ -36,9 +36,9 @@ const HORIZON_PHASES = [
   {
     id: 'continental',
     phase: 'Phase III · 2035 Continental Horizon',
-    title: 'Toward 1,000,000 Learners Across Africa',
+    title: 'Toward 1 Million People Across Africa',
     focus:
-      'Expanding cross-border institutional, OEM, and education partnerships to reach one million learners by 2035.',
+      'Expanding cross-border partnerships to support meaningful access for one million people across Africa by 2035.',
     status: '2035 Target Ambition',
   },
 ];
@@ -58,7 +58,7 @@ export function ImpactPage() {
         <QuantalParticleHero
           kicker="Our Impact · 2035 Continental Ambition"
           title="Measuring Real Access With Uncompromising Honesty."
-          subtitle="Our ambition is to impact 1,000,000 people across Africa by 2035, starting in Zimbabwe. We publish verified metrics only, and label every baseline placeholder transparently."
+          subtitle="Ten World Initiative aspires to enable meaningful access to technology and digital opportunities for one million people across Africa by 2035."
           particleCount={2800}
           particleColor="#183B63"
           accentColor="#C9A34A"
@@ -77,13 +77,13 @@ export function ImpactPage() {
             variant="navy"
             size="lg"
           >
-            <span>Get Technology</span>
+            <span>Apply for a Tech Package</span>
             <ArrowRight className="h-4 w-4 text-[#A9D4F5]" />
           </IOSButton>
         </div>
       </div>
 
-      {/* 2. ONE MILLION LEARNERS BY 2035 */}
+      {/* 2. 2035 ambition */}
       <section className="py-16 sm:py-24 bg-[#FFFFFF] border-b border-[#183B63]/8">
         <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
           {/* ── centred section heading ── */}
@@ -93,7 +93,7 @@ export function ImpactPage() {
                 2035 Continental Target
               </p>
               <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#183B63]">
-                One Million Learners Across Africa.
+                1 Million People. One Connected Africa.
               </h2>
               <p className="mt-3 text-[16px] leading-[1.72] text-[#64748B] max-w-2xl mx-auto">
                 Our continental ambition, grounded in a phased, verified rollout starting in Zimbabwe.
@@ -128,7 +128,7 @@ export function ImpactPage() {
                       Future Ambition: Not a Current Achievement
                     </p>
                     <p className="mt-2 font-[family-name:var(--font-display)] text-[3.4rem] sm:text-[4.25rem] xl:text-[4.75rem] font-semibold leading-none tracking-[-0.04em] text-white tabular-nums">
-                      1,000,000
+                      1 Million
                     </p>
                     <p className="mt-2.5 text-lg sm:text-xl font-medium text-[#A9D4F5] tabular-nums">
                       People by 2035
@@ -146,7 +146,7 @@ export function ImpactPage() {
                     <div className="relative z-10 space-y-2.5">
                       {HORIZON_PHASES.map((hp, idx) => {
                         const isSelected = hp.id === activePhase.id;
-                        const shortLabel = idx === 0 ? 'Zimbabwe Foundation' : idx === 1 ? 'Network Expansion' : '1,000,000 People';
+                        const shortLabel = idx === 0 ? 'Zimbabwe Foundation' : idx === 1 ? 'Network Expansion' : '1 Million People';
                         const rightCode = idx === 0 ? 'PHASE I' : idx === 1 ? 'PHASE II' : '2035 TARGET';
                         return (
                           <button
@@ -199,7 +199,7 @@ export function ImpactPage() {
                     </div>
                     <div className="mt-5 grid grid-cols-3 gap-4 sm:gap-6">
                       <div>
-                        <p className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#183B63] tabular-nums">1,000,000</p>
+                        <p className="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#183B63] tabular-nums">1 Million</p>
                         <p className="mt-1 text-xs font-medium text-[#64748B]">People Target</p>
                       </div>
                       <div>

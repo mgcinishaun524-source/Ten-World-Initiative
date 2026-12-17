@@ -585,7 +585,7 @@ export function MissionArchShowcase() {
               },
               {
                 title: 'Continental Scale',
-                body: 'Anchored in Zimbabwe with a 2035 horizon toward one million learners.',
+                body: 'Anchored in Zimbabwe with a 2035 horizon toward one million people.',
               },
             ].map((item) => (
               <div key={item.title} className="py-5 sm:py-2 sm:px-7 text-center">

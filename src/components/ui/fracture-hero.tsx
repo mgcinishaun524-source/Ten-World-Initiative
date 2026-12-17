@@ -412,7 +412,7 @@ export function FractureHero({
 
           <div className="fxh-body">
             {eyebrow && <p className="fxh-eyebrow">{eyebrow}</p>}
-            <h1 className="fxh-title">{title}</h1>
+            <h2 className="fxh-title">{title}</h2>
             {subtitle && <p className="fxh-sub">{subtitle}</p>}
             {(primaryAction || secondaryAction) && (
               <div className="fxh-actions">

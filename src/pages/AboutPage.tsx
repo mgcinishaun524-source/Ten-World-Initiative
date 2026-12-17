@@ -50,7 +50,7 @@ const ABOUT_SLIDES: Slide[] = [
   {
     image: SITE_IMAGES.institutionalPartners.src,
     alt: SITE_IMAGES.institutionalPartners.alt,
-    title: '1,000,000 People by 2035',
+    title: '1 Million People. One Connected Africa.',
     caption:
       'Our long-term continental ambition: connecting underserved schools across Zimbabwe and Africa to the digital world.',
   },
@@ -59,28 +59,28 @@ const ABOUT_SLIDES: Slide[] = [
 const VALUES = [
   {
     num: '01',
-    title: 'Equity of Access',
-    body: 'Geography or household income should never dictate whether a learner touches a computer before adulthood. We prioritise underserved communities first.',
+    title: 'Accessibility',
+    body: 'Making technology more accessible, affordable and impactful for underserved communities.',
   },
   {
     num: '02',
-    title: 'Long-Term Stewardship',
-    body: 'Technology in schools succeeds only when supported over years, not weeks. Maintenance, training, and parts planning sit at the centre of every deployment.',
+    title: 'Inclusion',
+    body: 'Geography or circumstance should not limit access to technology and digital opportunity.',
   },
   {
     num: '03',
-    title: 'Educational Dignity',
-    body: 'Learners and educators deserve dependable, classroom-ready tools, not discarded hardware that creates frustration and downtime.',
+    title: 'Collaboration',
+    body: 'Connecting schools, partners and communities around practical digital inclusion initiatives.',
   },
   {
     num: '04',
-    title: 'Financial Realism',
-    body: 'By blending institutional capital with structured, school-friendly payment arrangements, our model is designed to scale responsibly without perpetual fragility.',
+    title: 'Empowerment',
+    body: 'Building practical skills and confidence so people can use technology with purpose.',
   },
   {
     num: '05',
-    title: 'Institutional Integrity',
-    body: 'We publish clear ambitions, distinguish targets from verified outcomes, and maintain rigorous accountability to partner schools and funders alike.',
+    title: 'Sustainability',
+    body: 'Supporting responsible delivery, practical training and considered technology stewardship.',
   },
 ];
 
@@ -116,7 +116,7 @@ export function AboutPage() {
               variant="navy"
               size="lg"
             >
-              <span>Get Technology</span>
+              <span>Apply for a Tech Package</span>
               <ArrowRight className="h-4 w-4 text-[#A9D4F5]" />
             </IOSButton>
           }
@@ -159,7 +159,7 @@ export function AboutPage() {
                     <div>
                       <dt className="text-xs text-[#64748B]">2035 Ambition</dt>
                       <dd className="mt-0.5 font-semibold text-[#183B63] tabular-nums">
-                        1,000,000 People
+                        1 Million People
                       </dd>
                     </div>
                   </dl>
@@ -248,7 +248,7 @@ export function AboutPage() {
                       {
                         step: 'Stage III',
                         title: 'Connecting More Schools to the World',
-                        desc: 'Scaling across Zimbabwe and Africa through institutional partnerships toward one million learners by 2035.',
+                        desc: 'Scaling across Zimbabwe and Africa through institutional partnerships toward one million people by 2035.',
                       },
                     ].map((stage, idx) => (
                       <div
@@ -457,7 +457,7 @@ export function AboutPage() {
                   </h3>
                   <ul className="mt-4 space-y-2.5 text-sm text-[#64748B]">
                     <li>· Structured, flexible school payment arrangements</li>
-                    <li>· Funded continuing maintenance & spare parts</li>
+                    <li>· Practical maintenance and support options</li>
                     <li>· Built to scale reliably across regions</li>
                   </ul>
                 </div>
@@ -479,7 +479,7 @@ export function AboutPage() {
                   </span>
                   <div className="mt-4 flex items-baseline gap-4">
                     <span className="font-[family-name:var(--font-display)] text-5xl sm:text-6xl font-semibold tracking-tight tabular-nums">
-                      1,000,000
+                      1 Million
                     </span>
                     <span className="text-lg text-[#A9D4F5]">People by 2035 (Ambition)</span>
                   </div>

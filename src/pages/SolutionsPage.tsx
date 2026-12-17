@@ -25,81 +25,132 @@ import { useRouter } from '../lib/router';
 
 const FINANCING_OPTIONS = [
   {
-    id: 'grant',
-    label: 'Institutional Funding',
-    shortTag: 'Institutional',
-    audience: 'Philanthropic foundations, CSR programmes & development funds',
+    id: 'purchase',
+    label: 'Direct Purchase',
+    shortTag: 'Direct Purchase',
+    audience: 'Institutions purchasing a selected package upfront',
     structure:
-      'Catalytic grants and capital subsidies cover hardware acquisition, local networking, and educator training.',
-    outcome: 'Eliminates prohibitive upfront barriers.',
+      'The institution purchases the selected technology package directly.',
+    outcome: 'A clear route for institutions ready to acquire equipment.',
     imageSrc: SITE_IMAGES.hardwareLab.src,
     imageAlt: SITE_IMAGES.hardwareLab.alt,
     previewNote: 'Pre-Configured Hardware & Offline Kits',
   },
   {
-    id: 'blended',
-    label: 'Blended Co-Investment',
-    shortTag: 'Co-Investment',
-    audience: 'Partner institutions + community education stakeholders',
+    id: 'flexipay',
+    label: 'FlexiPay',
+    shortTag: 'FlexiPay',
+    audience: 'Institutions seeking agreed payment arrangements',
     structure:
-      'Combines institutional subsidy with predictable multi-term school contributions aligned to academic calendars.',
-    outcome: 'Stretches donor impact across more schools.',
+      'Payment arrangements are agreed separately and remain subject to supplier approval and financing terms.',
+    outcome: 'Potentially manageable payments, subject to approved terms.',
     imageSrc: SITE_IMAGES.institutionalPartners.src,
     imageAlt: SITE_IMAGES.institutionalPartners.alt,
     previewNote: 'Shared Governance & Multi-Term Terms',
   },
   {
-    id: 'flexible',
-    label: 'Flexible Payment Arrangements',
-    shortTag: 'Flexible Terms',
-    audience: 'Schools with modest operational capacity',
+    id: 'grow',
+    label: 'Build As You Grow',
+    shortTag: 'Grow',
+    audience: 'Schools beginning with essential equipment',
     structure:
-      'Structured, school-friendly payment schedules replacing lump-sum retail purchases, bundling hardware and uptime care.',
-    outcome: 'Preserves school cashflow while guaranteeing uptime.',
+      'Start with essential equipment and expand gradually as needs and resources allow.',
+    outcome: 'A staged route that grows with the institution.',
     imageSrc: SITE_IMAGES.heroClassroom.src,
     imageAlt: SITE_IMAGES.heroClassroom.alt,
-    previewNote: 'Managed Classrooms & Full Support',
+    previewNote: 'Start with essentials and expand',
+  },
+  {
+    id: 'sponsor',
+    label: 'Sponsor a School',
+    shortTag: 'Sponsor',
+    audience: 'Businesses, NGOs, foundations and individuals',
+    structure:
+      'Partners support selected technology packages for eligible schools and communities.',
+    outcome: 'Technology access through partnership and sponsorship.',
+    imageSrc: SITE_IMAGES.institutionalPartners.src,
+    imageAlt: SITE_IMAGES.institutionalPartners.alt,
+    previewNote: 'Partner-supported technology access',
   },
 ];
 
 const TECH_PACKAGES = [
   {
-    id: 'classroom',
-    name: 'Foundational Classroom Pack',
-    scale: 'Starter Cohort · 15 Devices',
+    id: 'teacher',
+    name: 'Teacher Essentials',
+    scale: 'One Teacher · Everyday Teaching',
     description:
       'Designed for schools taking their first structured step into daily digital instruction.',
     includes: [
-      '15 education-grade student & teacher laptops',
-      'Offline-first curriculum & digital library server',
-      'Protective storage & charging cart',
-      'Educator onboarding & technical support cover',
+      'One laptop',
+      'Laptop bag',
+      'Wireless mouse',
+      'Office productivity software',
+      'Digital teaching resources',
+      'AI for educators training',
+      'Technical support and warranty',
+    ],
+  },
+  {
+    id: 'classroom',
+    name: 'Smart Classroom',
+    scale: 'One Classroom · Technology-Enabled Instruction',
+    description:
+      'A dedicated multi-station school lab supporting STEM, research, and digital literacy examinations.',
+    includes: [
+      'One teacher laptop',
+      'Projector',
+      'Projection screen',
+      'Speaker system',
+      'Educational software or offline learning resources',
+      'Interactive teaching training',
+      'Installation and technical support',
     ],
   },
   {
     id: 'lab',
-    name: 'Connected Learning Lab',
-    scale: 'Subject Instruction · 20 to 40 Stations',
-    description:
-      'A dedicated multi-station school lab supporting STEM, research, and digital literacy examinations.',
-    includes: [
-      '20 to 40 managed student workstations',
-      'Teacher presentation & classroom management console',
-      'Campus Wi-Fi access point & content caching',
-      'Scheduled preventive maintenance visits',
-    ],
-  },
-  {
-    id: 'campus',
-    name: 'Campus Resilience Hub',
-    scale: 'Off-Grid & Multi-Classroom Infrastructure',
+    name: 'Digital Learning Lab',
+    scale: 'Starter 5 · Standard 10 · Premium 20',
     description:
       'Built for off-grid or power-constrained schools requiring energy and connectivity independence.',
     includes: [
-      'Solar-ready power backup integration',
-      'Multi-room local mesh networking',
-      'Low-bandwidth gateway readiness',
-      'Dedicated regional technical stewardship',
+      '5, 10 or 20 learner computers',
+      'One teacher laptop',
+      'Multifunction printer',
+      'Networking and educational software',
+      'Teacher training and technical support',
+      'Projector for Standard and Premium configurations',
+    ],
+  },
+  {
+    id: 'mobile',
+    name: 'Mobile Learning',
+    scale: '10, 20 or 30 Learner Tablets',
+    description:
+      'Designed to support flexible digital learning.',
+    includes: [
+      'Learner tablets with protective covers',
+      'Teacher laptop',
+      'Charging and secure storage',
+      'Age-appropriate applications',
+      'Offline learning content',
+      'Teacher training and technical support',
+    ],
+  },
+  {
+    id: 'administration',
+    name: 'Smart Administration',
+    scale: 'School Operations and Administration',
+    description:
+      'Designed to support school administration and digital operations.',
+    includes: [
+      'Two laptops or desktops',
+      'Multifunction printer, scanner and copier',
+      'External backup drive',
+      'Office productivity software',
+      'Optional school administration software',
+      'Data management and backup training',
+      'Technical support',
     ],
   },
 ];
@@ -212,8 +263,8 @@ const SOLUTION_HERO_BOOKS: EliasBook[] = [
     art: 'days',
     colors: { cover: '#102B49', type: '#FFFFFF', spine: '#0E2742' },
     chapter: 'Always on',
-    chapterTitle: 'Support that keeps it running',
-    text: 'Scheduled servicing, spare-part reserves and responsive troubleshooting keep every classroom working through the school year.',
+    chapterTitle: 'Approved support after deployment',
+    text: 'The approved package commitment includes the first three months of technical support after deployment.',
   },
   {
     label: 'Solution 05',
@@ -237,7 +288,7 @@ const SOLUTION_HERO_LETTER: EliasLetter = {
   sealing: 'Sealing this promise',
   counter: 'Note',
   messages: [
-    'By 2035, one million learners will have used a school computer because of this work.',
+    'By 2035, meaningful technology access can reach one million people across Africa.',
     'No learner should be held back by the absence of a device or a signal.',
     'We will keep hardware alive with training, support and spare parts that last.',
     'Technology within reach, in every classroom we can reach.',
@@ -532,8 +583,8 @@ export function SolutionsPage() {
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <SectionHeader
                 kicker="02 · Customised Technology Packages"
-                title="Modular Configurations Sized for Each School."
-                description="Select a package tier to inspect specifications calibrated to classroom size, budget, and local power."
+                title="Technology Solutions Built Around Your Needs."
+                description="Explore proposed configurations. Final specifications and quotations depend on institutional needs, supplier availability and assessment."
               />
               <div
                 role="tablist"
@@ -613,6 +664,43 @@ export function SolutionsPage() {
         </div>
       </section>
 
+      {/* Approved package service standards */}
+      <section className="py-16 sm:py-20 bg-[#183B63] text-white">
+        <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
+          <Reveal>
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-5">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A34A]">
+                  Approved Package Standards
+                </span>
+                <h2 className="mt-3 text-3xl sm:text-4xl font-semibold leading-tight text-white">
+                  Included Support, Clearly Stated.
+                </h2>
+                <p className="mt-4 text-[15px] leading-[1.75] text-[#A9D4F5]/90">
+                  Needs assessment is completed before purchase. Installation, practical training,
+                  and the approved support commitments are included as described below.
+                </p>
+              </div>
+              <div className="lg:col-span-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {[
+                  ['Minimum six-month warranty', 'Warranty commitment for approved packages'],
+                  ['First three months included', 'Technical support period after deployment'],
+                  ['Installation included', 'Included in the package quotation'],
+                  ['Practical training included', 'Hands-on use and setup guidance'],
+                  ['Optional annual maintenance', 'Where available, subject to an agreed plan'],
+                  ['Three-month impact assessment', 'Proposed programme feature, where ready to implement'],
+                ].map(([title, detail]) => (
+                  <div key={title} className="rounded-2xl border border-white/12 bg-white/[0.06] p-5">
+                    <h3 className="text-sm font-semibold text-white">{title}</h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#A9D4F5]/85">{detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* 4. SOLUTION 03, DIGITAL SKILLS TRAINING */}
       <section
         id="digital-skills-training"
@@ -636,7 +724,7 @@ export function SolutionsPage() {
                   <span>03 · Digital Skills Training</span>
                 </div>
                 <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-[#183B63]">
-                  Building Educator Confidence & Practical Learner Fluency.
+                  Access Technology. Build Skills. Unlock Opportunity.
                 </h2>
                 <p className="mt-4 text-[16px] leading-[1.75] text-[#64748B]">
                   Equipment creates opportunity only when teachers and learners know how to use it
@@ -688,7 +776,7 @@ export function SolutionsPage() {
                     }
                     variant="navy"
                   >
-                    <span>Request Digital Training</span>
+                    <span>Apply for a Tech Course</span>
                     <ArrowRight className="h-4 w-4 text-[#C9A34A]" />
                   </IOSButton>
                 </div>
@@ -707,8 +795,8 @@ export function SolutionsPage() {
           <Reveal>
             <SectionHeader
               kicker="04 · Technical Support"
-              title="Preventative Care & Continuing Technical Stewardship."
-              description="Built into every deployment so routine faults never sideline an entire classroom."
+              title="The First Three Months of Technical Support."
+              description="A clear approved support commitment included with eligible technology packages."
               align="center"
             />
 
@@ -737,17 +825,17 @@ export function SolutionsPage() {
                     Core Commitment
                   </span>
                   <h3 className="mt-2.5 text-xl sm:text-2xl font-semibold text-white">
-                    Continuing Technical Support
+                    First Three Months of Technical Support
                   </h3>
                   <p className="mt-3.5 text-[15px] leading-[1.75] text-[#A9D4F5]/90">
-                    Scheduled termly diagnostics, remote and on-site troubleshooting, managed
-                    spare-parts logistics, and hardware lifecycle care protecting uptime year after
-                    year.
+                    The approved commitment provides technical support for the first three months
+                    after deployment. Further care and optional annual maintenance can be arranged
+                    where available.
                   </p>
                 </div>
                 <div className="mt-8 pt-5 border-t border-white/15 flex items-center justify-between gap-3">
                   <span className="text-xs font-medium text-[#C9A34A]">
-                    Uptime built in from day one
+                    Approved Support Commitment
                   </span>
                   <button
                     type="button"
@@ -771,11 +859,11 @@ export function SolutionsPage() {
                   Layer 02
                 </span>
                 <h3 className="mt-2 text-xl font-semibold text-[#183B63]">
-                  Spare-Parts & Asset Health
+                  Package Warranty & Support
                 </h3>
                 <p className="mt-3 text-[15px] leading-[1.72] text-[#64748B]">
-                  Dedicated replacement battery, charger, and component reserves alongside clear
-                  warranty protocols for participating schools.
+                  Package quotations include a minimum six-month warranty. The approved technical
+                  support commitment covers the first three months after deployment.
                 </p>
               </GlassSurface>
             </div>

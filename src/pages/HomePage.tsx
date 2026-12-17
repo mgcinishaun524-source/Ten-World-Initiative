@@ -16,7 +16,6 @@ import { FractureHero } from '../components/ui/fracture-hero';
 import { ArcCardCarousel, type ArcCardItem } from '../components/ui/arc-card-carousel';
 import { GeoGlobe, type GeoGlobeHandle } from '../components/ui/geo-globe';
 import { MissionArchShowcase } from '../components/ui/mission-arch-showcase';
-import { LogoCarousel, type Logo } from '../components/ui/logo-carousel';
 import {
   EditorialImage,
   GlassSurface,
@@ -57,24 +56,38 @@ const BARRIER_ARC_ITEMS: ArcCardItem[] = CHALLENGES.map((challenge, index) => {
 const TECH_PREVIEW_OPTIONS = [
   {
     id: 'starter',
-    name: 'Classroom Starter Pack',
-    scale: '10 to 15 Units · Entry Cohort',
-    summary: 'Student & teacher laptops paired with an offline digital curriculum server and charging dock.',
-    specs: ['Pre-loaded curriculum resources', 'Surge-protected charging bay', 'Multi-term technical cover'],
+    name: 'Teacher Essentials',
+    scale: 'Laptop toolkit for everyday teaching',
+    summary: 'A practical starting point for teachers integrating technology into daily lessons.',
+    specs: ['Laptop and laptop bag', 'Wireless mouse and productivity software', 'Teaching resources and practical training'],
+  },
+  {
+    id: 'classroom',
+    name: 'Smart Classroom',
+    scale: 'Technology-enabled classroom instruction',
+    summary: 'A laptop, projector and audio setup for engaging, practical classroom delivery.',
+    specs: ['Teacher laptop and projection', 'Educational software or offline resources', 'Installation and interactive teaching training'],
   },
   {
     id: 'lab',
-    name: 'Connected Learning Lab',
-    scale: '20 to 40 Units · Full Subject Lab',
-    summary: 'Complete classroom computing lab designed for digital literacy, STEM research, and examinations.',
-    specs: ['Managed classroom workstations', 'Local campus Wi-Fi & caching', 'Preventative technician visits'],
+    name: 'Digital Learning Lab',
+    scale: 'Starter, Standard or Premium configurations',
+    summary: 'Computer learning facilities sized around the needs of each institution.',
+    specs: ['5, 10 or 20 learner computer options', 'Teacher laptop and networking', 'Teacher training and technical support'],
   },
   {
-    id: 'solar',
-    name: 'Solar Campus Hub',
-    scale: 'Off-Grid Resilient Deployment',
-    summary: 'Power-independent infrastructure kit built specifically for rural and off-grid schools.',
-    specs: ['Solar battery backup ready', 'Low-bandwidth gateway readiness', 'Dedicated regional spares pool'],
+    id: 'mobile',
+    name: 'Mobile Learning',
+    scale: 'Flexible learning for classrooms and communities',
+    summary: 'Tablet-led learning with secure storage, charging and offline content.',
+    specs: ['10, 20 or 30 learner tablets', 'Charging, storage and protective covers', 'Age-appropriate apps and teacher training'],
+  },
+  {
+    id: 'administration',
+    name: 'Smart Administration',
+    scale: 'Digital tools for school operations',
+    summary: 'Core computers and office tools for reliable administration and recordkeeping.',
+    specs: ['Two laptops or desktops', 'Printer, scanner and copier', 'Data management and backup training'],
   },
 ];
 
@@ -136,64 +149,31 @@ const TRAINING_CARDS = [
 /** Accent colours that cycle through the How It Works step cards. */
 const STEP_ACCENTS = ['#183B63', '#C9A34A', '#183B63', '#C9A34A'];
 
-/** The four integrated pillars shown in the Our Solution section. */
+/** The three pillars shown in the Our Solution section. */
 const SOLUTION_PILLARS = [
   {
     id: 'technology',
     step: '01',
-    label: 'Technology Access',
+    label: 'TEN ACCESS',
     description:
-      'Customised classroom computers, offline content libraries, and resilient campus networking tailored to real budgets.',
+      'Helping schools identify suitable devices, technology packages and practical routes to affordable acquisition or donated refurbished equipment for eligible institutions.',
   },
   {
-    id: 'skills',
+    id: 'connect',
     step: '02',
-    label: 'Digital Skills',
+    label: 'TEN CONNECT',
     description:
-      'Hands-on educator workshops and student fluency programmes ensuring confident daily adoption.',
+      'Connecting companies, foundations, NGOs, individuals and other partners with communities and institutions that need technology access.',
   },
   {
-    id: 'partnerships',
+    id: 'empower',
     step: '03',
-    label: 'Partnerships',
+    label: 'TEN EMPOWER',
     description:
-      'Blending corporate sponsors, foundations, technology OEMs, and community leadership around shared school access.',
-  },
-  {
-    id: 'support',
-    step: '04',
-    label: 'Continuing Support',
-    description:
-      'Ongoing hardware servicing, spare-parts logistics, and preventative maintenance protecting uptime year after year.',
+      'Providing practical digital skills training for teachers, learners and communities, while developing young digital trainers and supporting continued learning.',
   },
 ];
 
-/**
- * Partner logo lockups for the carousel. Artwork lives in /public/partners and
- * renders monochrome, with colour returning on hover so the wall reads evenly.
- */
-function partnerLogo(name: string, src: string) {
-  function PartnerLogo({ className }: { className?: string }) {
-    return (
-      <img
-        src={src}
-        alt={`${name} logo`}
-        loading="lazy"
-        decoding="async"
-        className={`${className ?? ''} grayscale opacity-75 transition duration-300 hover:grayscale-0 hover:opacity-100`}
-      />
-    );
-  }
-  return PartnerLogo;
-}
-
-const PARTNER_LOGOS: Logo[] = [
-  { name: 'LeNoir Foundation', id: 1, img: partnerLogo('LeNoir Foundation', '/src/assets/images/Lenoir logo.png') },
-  { name: 'Eleven Labs', id: 2, img: partnerLogo('Eleven Labs', '/partners/eleven-labs.svg') },
-  { name: 'Typespark Africa', id: 3, img: partnerLogo('Typespark Africa', '/partners/typespark-africa.png') },
-  { name: 'Mosaic Technologies', id: 4, img: partnerLogo('Mosaic Technologies', '/src/assets/images/Mosaic.png') },
-  { name: 'Parvitech Enterprices', id: 5, img: partnerLogo('Parvitech Enterprices', '/partners/parvitech-enterprices.avif') },
-];
 
 export function HomePage() {
   const { navigate, openActionModal } = useRouter();
@@ -326,9 +306,9 @@ export function HomePage() {
           nav={[]}
           eyebrow="Ten World Initiative · Zimbabwe to Africa"
           title="Technology Within Everyone's Reach."
-          subtitle="A Zimbabwean social enterprise working toward 1,000,000 people across Africa by 2035 through affordable computers, digital skills training, and ongoing technical support."
+          subtitle="We make technology more accessible, affordable and impactful for underserved schools and communities across Africa."
           primaryAction={{
-            label: 'Get Technology',
+            label: 'Apply for a Tech Package',
             href: '#hero-section',
             onClick: (e) => {
               e.preventDefault();
@@ -336,7 +316,7 @@ export function HomePage() {
             },
           }}
           secondaryAction={{
-            label: 'Fund Access',
+            label: 'Become a Partner',
             href: '/get-involved',
             onClick: (e) => {
               e.preventDefault();
@@ -378,7 +358,7 @@ export function HomePage() {
                 className="pointer-events-none absolute inset-x-0 top-0 z-20 bg-gradient-to-b from-[#F5F8FC]/95 via-[#F5F8FC]/75 to-transparent px-4 pt-[78px] sm:pt-[88px] pb-8 text-center will-change-transform"
               >
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C9A34A]">
-                  1,000,000 People by 2035 · Our Ambition
+                  1 Million People. One Connected Africa.
                 </p>
                 <h2 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[#183B63]">
                   Starting With Underserved Schools in Zimbabwe
@@ -415,7 +395,7 @@ export function HomePage() {
         />
       </div>
 
-      {/* 1. HERO SECTION, "Technology Within Everyone's Reach." + "1,000,000 PEOPLE BY 2035" */}
+      {/* 1. HERO SECTION, "Technology Within Everyone's Reach." */}
       <section
         id="hero-section"
         ref={heroSectionRef}
@@ -458,8 +438,7 @@ export function HomePage() {
               </h1>
 
               <p className="mt-6 text-[17px] sm:text-[18.5px] leading-[1.68] text-[#64748B] max-w-2xl mx-auto">
-                Connecting schools and underserved communities to affordable technology packages,
-                funding partnerships, digital-skills training, and reliable technical support.
+                From technology packages and digital training to strategic partnerships, we help turn digital opportunity into reality.
               </p>
 
               {/* Prominent Dual Conversion CTAs */}
@@ -471,8 +450,22 @@ export function HomePage() {
                   variant="navy"
                   size="lg"
                 >
-                  <span>Get Technology</span>
+                  <span>Apply for a Tech Package</span>
                   <ArrowRight className="h-4 w-4 text-[#A9D4F5]" />
+                </IOSButton>
+
+                <IOSButton
+                  onClick={() =>
+                    openActionModal({
+                      audience: 'schools',
+                      intent: 'Digital Skills Training Request',
+                    })
+                  }
+                  variant="glass"
+                  size="lg"
+                >
+                  <span>Apply for a Tech Course</span>
+                  <ArrowUpRight className="h-4 w-4 text-[#C9A34A]" />
                 </IOSButton>
 
                 <IOSButton
@@ -482,11 +475,11 @@ export function HomePage() {
                       intent: 'Institutional Funding & Sponsorship',
                     })
                   }
-                  variant="glass"
+                  variant="pale-blue"
                   size="lg"
                 >
-                  <span>Fund Access</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#C9A34A]" />
+                  <span>Become a Partner</span>
+                  <ArrowRight className="h-4 w-4 text-[#C9A34A]" />
                 </IOSButton>
               </div>
 
@@ -506,7 +499,7 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* Layered Photography + Centered "1,000,000 PEOPLE BY 2035" Explicit Ambition Panel */}
+            {/* Layered photography with the approved ambition */}
             <div
               ref={heroMediaRef}
               className="relative w-full max-w-[1040px] mx-auto pb-4 sm:pb-12 will-change-transform"
@@ -534,10 +527,10 @@ export function HomePage() {
                   </span>
                 </div>
                 <p className="mt-3.5 font-[family-name:var(--font-display)] text-3xl sm:text-[2.3rem] font-semibold leading-none tracking-[-0.03em] text-[#183B63] tabular-nums">
-                  1,000,000
+                  1 Million
                 </p>
                 <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#102B49]">
-                  1,000,000 PEOPLE BY 2035
+                  1 Million People. One Connected Africa.
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-[#64748B]">
                   {ORGANISATION.ambitionTarget.disclaimer}
@@ -672,6 +665,11 @@ export function HomePage() {
 
       {/* B2. FULL-SCREEN SCROLL-DRIVEN ARC CARD CAROUSEL */}
       <section aria-label="Barriers to technology access">
+        <div className="px-5 pt-16 text-center sm:px-8 sm:pt-24">
+          <h2 className="text-3xl font-semibold text-[#183B63] sm:text-4xl">
+            Talent Is Everywhere. Opportunity Isn't.
+          </h2>
+        </div>
         <ArcCardCarousel
           items={BARRIER_ARC_ITEMS}
           height="100svh"
@@ -684,7 +682,7 @@ export function HomePage() {
         />
       </section>
 
-      {/* 4. OUR SOLUTION, Four Pillars + Structured Programmes Bento Collage & Dark 2x2 Grid */}
+      {/* 4. Three TWI pillars */}
       <section className="py-20 sm:py-28 bg-[#FFFFFF]">
         <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
           <Reveal>
@@ -694,16 +692,14 @@ export function HomePage() {
                 Our Solution
               </span>
               <h2 className="mt-4 font-[family-name:var(--font-display)] text-[2rem] sm:text-[2.85rem] leading-[1.1] tracking-[-0.01em] text-[#183B63] text-balance">
-                Four integrated <em className="italic">pillars</em> that make access last.
+                Three Ways We Make Technology Accessible.
               </h2>
               <p className="mt-5 mx-auto max-w-2xl text-[15px] sm:text-base leading-[1.75] text-[#64748B]">
-                We combine hardware procurement, digital skills, institutional partnerships, and
-                continuing support into one operating system.
+                TEN ACCESS connects schools with technology, TEN CONNECT brings partners and communities together, and TEN EMPOWER develops practical digital skills.
               </p>
             </div>
 
-            {/* Four integrated pillars, era92-style cards */}
-            <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {SOLUTION_PILLARS.map((pillar, index) => {
                 const accent = STEP_ACCENTS[index % STEP_ACCENTS.length];
                 return (
@@ -740,29 +736,37 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. OUR PARTNERS, Monochrome partner logo wall */}
+      {/* 5. Partnership section */}
       <section className="py-20 sm:py-28 bg-[#F5F8FC] border-y border-[#183B63]/6">
         <div className="mx-auto max-w-[1340px] px-5 sm:px-8">
           <Reveal>
             {/* Editorial intro, centred heading with an emphasised word */}
             <div className="mx-auto max-w-3xl text-center">
               <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C9A34A]">
-                Our Partners
+                Partnerships
               </span>
               <h2 className="mt-4 font-[family-name:var(--font-display)] text-[2rem] sm:text-[2.85rem] leading-[1.1] tracking-[-0.01em] text-[#183B63] text-balance">
-                Backed by <em className="italic">partners</em> who share the mission.
+                Your Partnership. Their Opportunity.
               </h2>
               <p className="mt-5 mx-auto max-w-2xl text-[15px] sm:text-base leading-[1.75] text-[#64748B]">
-                Foundations, corporate sponsors, technology manufacturers, and community
-                organisations work alongside us to turn goodwill into durable classroom
-                infrastructure. Their support carried us from a single rural secondary school to a
-                growing network of connected institutions across Africa.
+                Organisations and individuals can sponsor technology packages, donate usable
+                equipment, support digital skills programmes or collaborate on digital inclusion initiatives.
               </p>
             </div>
 
-            {/* Partner logo carousel, monochrome lockups */}
-            <div className="mt-14 flex justify-center">
-              <LogoCarousel columnCount={3} logos={PARTNER_LOGOS} />
+            <div className="mt-10 flex justify-center">
+              <IOSButton
+                onClick={() =>
+                  openActionModal({
+                    audience: 'funders',
+                    intent: 'Institutional Funding & Sponsorship',
+                  })
+                }
+                variant="navy"
+              >
+                <span>Become a Partner</span>
+                <ArrowRight className="h-4 w-4 text-[#C9A34A]" />
+              </IOSButton>
             </div>
           </Reveal>
         </div>
@@ -1024,12 +1028,11 @@ export function HomePage() {
                 Digital Skills Training
               </span>
               <h2 className="mt-4 text-[2.25rem] sm:text-[3rem] lg:text-[3.35rem] font-semibold leading-[1.09] tracking-[-0.03em] text-[#102B49] text-balance">
-                Empowering Educators and Learners With Real Fluency.
+                Access Technology. Build Skills. Unlock Opportunity.
               </h2>
               <p className="mt-5 text-[16px] leading-[1.7] text-[#64748B] max-w-2xl mx-auto">
-                Structured training tracks that turn classroom devices into confident daily
-                instruction, from educator onboarding and classroom tool integration to learner
-                digital fluency and ongoing peer mentorship.
+                TWI provides practical digital training for teachers, learners and communities.
+                Training is intended to build useful skills, confidence and continued learning.
               </p>
               <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                 <button
@@ -1042,7 +1045,7 @@ export function HomePage() {
                   }
                   className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#102B49] px-7 py-3.5 min-h-[46px] text-[14px] font-medium text-white shadow-[0_14px_28px_-8px_rgba(16,43,73,0.4)] hover:bg-[#183B63] transition-all duration-200 active:scale-[0.97] cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  <span>Request Training</span>
+                  <span>Apply for a Tech Course</span>
                   <ArrowRight className="h-4 w-4 text-[#C9A34A]" />
                 </button>
                 <button
@@ -1212,7 +1215,7 @@ export function HomePage() {
                       className="inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-[#EAF4FC] px-6 py-3 min-h-[44px] text-[12px] font-bold uppercase tracking-[0.1em] text-[#102B49] shadow-[0_14px_28px_-10px_rgba(0,0,0,0.5)] transition-all duration-200 active:scale-[0.97] cursor-pointer whitespace-nowrap"
                     >
                       <Wallet className="h-4 w-4" />
-                      <span>Fund Access</span>
+                      <span>Become a Partner</span>
                     </button>
                     <button
                       type="button"
@@ -1249,11 +1252,10 @@ export function HomePage() {
                   Start Participating Today
                 </span>
                 <h2 className="mt-4 text-3xl sm:text-4xl lg:text-[2.9rem] font-semibold leading-[1.1] tracking-[-0.025em] text-white text-balance">
-                  Bring Sustainable Technology to More Classrooms.
+                  Let's Close the Digital Divide. Together.
                 </h2>
                 <p className="mt-5 text-[16px] sm:text-lg leading-[1.7] text-[#A9D4F5]/85 max-w-2xl mx-auto">
-                  Apply for classroom equipment, request teacher digital-skills training, or fund
-                  technology access starting in Zimbabwe.
+                  Technology can unlock learning, innovation and opportunity. Together, we can bring it within reach of more communities across Africa.
                 </p>
 
                 <div className="mt-9 flex flex-wrap justify-center gap-4">
@@ -1267,7 +1269,7 @@ export function HomePage() {
                     variant="gold"
                     size="lg"
                   >
-                    <span>Get Technology</span>
+                    <span>Apply for a Tech Package</span>
                     <ArrowRight className="h-4 w-4" />
                   </IOSButton>
                   <IOSButton
@@ -1280,7 +1282,7 @@ export function HomePage() {
                     variant="glass"
                     size="lg"
                   >
-                    <span>Fund Access</span>
+                    <span>Become a Partner</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </IOSButton>
                 </div>

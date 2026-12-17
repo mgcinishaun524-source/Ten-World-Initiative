@@ -49,7 +49,7 @@ export function Footer() {
               </span>
               <span className="text-white/30" aria-hidden="true">·</span>
               <span className="text-xs text-[#A9D4F5]">
-                1,000,000 people across Africa (target horizon)
+                1 Million People. One Connected Africa.
               </span>
             </div>
           </div>
@@ -91,7 +91,7 @@ export function Footer() {
               <li>
                 <button type="button" onClick={() => openActionModal({ audience: 'funders', intent: 'Institutional Funding & Sponsorship' })}
                   className="text-sm text-[#A9D4F5]/85 hover:text-white transition-colors cursor-pointer text-left">
-                  Fund Technology Access
+                  Become a Partner
                 </button>
               </li>
               <li>
